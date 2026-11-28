@@ -226,9 +226,9 @@
           <div style="font-family:'Lora',serif;font-weight:700;font-size:20px;color:#000;line-height:1;">Lineup Data</div>
           <div style="display:flex;align-items:center;gap:4px;font-family:'Lora',serif;font-size:10.5px;color:var(--dim);">
             <span>with</span>
-            <select id="lineupWith" style="font-family:'Lora',serif;font-size:10.5px;padding:1px 4px;border:1px solid var(--border);min-width:85px;"><option value="">anyone</option></select>
+            <select id="lineupWithFilter" onchange="applyLineupFilters()" style="font-family:'Lora',serif;font-size:10.5px;padding:1px 4px;border:1px solid var(--border);min-width:85px;"><option value="">anyone</option></select>
             <span>without</span>
-            <select id="lineupWithout" style="font-family:'Lora',serif;font-size:10.5px;padding:1px 4px;border:1px solid var(--border);min-width:85px;"><option value="">anyone</option></select>
+            <select id="lineupWithoutFilter" onchange="applyLineupFilters()" style="font-family:'Lora',serif;font-size:10.5px;padding:1px 4px;border:1px solid var(--border);min-width:85px;"><option value="">anyone</option></select>
           </div>
           <span id="lineupFetchStatus" style="display:none;"></span>
           <input id="minMinsSlider" type="hidden" value="0">

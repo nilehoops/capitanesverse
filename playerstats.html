@@ -619,8 +619,8 @@ async function loadPsPageData() {
         row.poss = Math.round(sidePoss);
         row.pts75 = (m.pts / sidePoss) * 75;
         row.reb75 = (m.reb / sidePoss) * 75;
-        row.oreb75 = (m.oreb / sidePoss) * 75;
-        row.dreb75 = (m.dreb / sidePoss) * 75;
+        row.oreb75 = (m.oreb > 0) ? (m.oreb / sidePoss) * 75 : (row.oreb75 ?? 0);
+        row.dreb75 = (m.dreb > 0) ? (m.dreb / sidePoss) * 75 : (row.dreb75 ?? 0);
         row.ast75 = (m.ast / sidePoss) * 75;
         row.tov75 = (m.tov / sidePoss) * 75;
         row.stl75 = (m.stl / sidePoss) * 75;

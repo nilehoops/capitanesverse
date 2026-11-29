@@ -8254,5 +8254,13 @@
     "mostRecentTeam": "SXF",
     "hasBartStats": true,
     "totalMinutes": 114
+  },
+  {
+    "name": "Juan Reyna III",
+    "norm": "juan reyna",
+    "mostRecentYear": 2027,
+    "mostRecentTeam": "MXC",
+    "hasBartStats": true,
+    "totalMinutes": 23
   }
 ]

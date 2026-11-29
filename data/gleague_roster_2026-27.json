@@ -961,10 +961,6 @@
       "team": "CPS"
     },
     {
-      "name": "Khalifa Diop",
-      "team": "CLC"
-    },
-    {
       "name": "Khamari McGriff",
       "team": "MHU"
     },
@@ -1003,6 +999,10 @@
     {
       "name": "Kyle Mangas",
       "team": "GBO"
+    },
+    {
+      "name": "Kyle Rose",
+      "team": "SLC"
     },
     {
       "name": "LJ Cryer",
@@ -1143,6 +1143,10 @@
     {
       "name": "Miye Oni",
       "team": "SDC"
+    },
+    {
+      "name": "Mohamed Diawara",
+      "team": "WES"
     },
     {
       "name": "Mohamed Wague",
@@ -1893,7 +1897,6 @@
     "kevion nolan": "LTN",
     "keylan boone": "RGV",
     "keyshawn bryant": "CPS",
-    "khalifa diop": "CLC",
     "khamari mcgriff": "MHU",
     "kira lewis jr.": "MHU",
     "kj martin": "IWA",
@@ -1905,6 +1908,7 @@
     "kowacie reeves jr.": "NOB",
     "kylan boswell": "GBO",
     "kyle mangas": "GBO",
+    "kyle rose": "SLC",
     "lamont butler": "CPS",
     "lance terry": "MHU",
     "leaky black": "STO",
@@ -1940,6 +1944,7 @@
     "milos uzan": "MNE",
     "mitchell mascari": "WES",
     "miye oni": "SDC",
+    "mohamed diawara": "WES",
     "mohamed wague": "SLC",
     "myron amey": "GRG",
     "n'faly dante": "WES",
@@ -2070,6 +2075,14 @@
   },
   "nbaReleased": [],
   "transactions": [
+    {
+      "date": "2026-11-28",
+      "team": "CCG",
+      "player": "Lahat Thioune",
+      "pid": 1643308,
+      "type": "Waivers Cleared",
+      "desc": "Waivers Cleared"
+    },
     {
       "date": "2026-11-27",
       "team": "CCG",
@@ -3261,17 +3274,17 @@
       "pid": 1643918,
       "type": "Waivers Cleared",
       "desc": "Waivers Cleared"
-    },
-    {
-      "date": "2026-11-05",
-      "team": "OSC",
-      "player": "Emmitt Matthews, Jr.",
-      "pid": 1642044,
-      "type": "Waivers Cleared",
-      "desc": "Waivers Cleared"
     }
   ],
   "glWaivedPool": [
+    {
+      "date": "2026-11-28",
+      "team": "CCG",
+      "player": "Lahat Thioune",
+      "pid": 1643308,
+      "type": "Waivers Cleared",
+      "desc": "Waivers Cleared"
+    },
     {
       "date": "2026-11-27",
       "team": "CCG",
@@ -3597,14 +3610,6 @@
       "team": "STO",
       "player": "Jaden Henderson",
       "pid": 1643958,
-      "type": "Waivers Cleared",
-      "desc": "Waivers Cleared"
-    },
-    {
-      "date": "2026-11-06",
-      "team": "SLC",
-      "player": "Kyle Rose",
-      "pid": 1642524,
       "type": "Waivers Cleared",
       "desc": "Waivers Cleared"
     },

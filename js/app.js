@@ -4832,7 +4832,7 @@ const GL_LOGO_ID = {
 function glLogoUrl(ab) {
   const code = String(ab || '').toUpperCase();
   const tid = GL_LOGO_ID[code];
-  return tid ? new Array('https:/', '://nba.com', 'logos', 'gleague', tid, 'global', 'L', 'logo.svg').join('/') : '';
+  return tid ? 'https://nba.com' + tid + '/global/L/logo.svg' : '';
 }
 
 function setInlineScSpan(span, btn) {

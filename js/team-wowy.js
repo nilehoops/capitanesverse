@@ -29,7 +29,7 @@
     const photoMap = {}, jerseyMap = {};
     (Array.isArray(idxJson) ? idxJson : Object.values(idxJson || {})).forEach(p => {
       if (p && p.name) {
-        if (p.photoUrl && !String(p.photoUrl).includes('://nba.com')) {
+        if (p.photoUrl && !String(p.photoUrl).includes('nba.com')) {
           photoMap[norm(p.name)] = p.photoUrl;
           photoMap[shortInit(p.name)] = p.photoUrl;
         }

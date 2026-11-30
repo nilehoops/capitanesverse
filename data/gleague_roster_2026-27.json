@@ -129,10 +129,6 @@
       "team": "SDC"
     },
     {
-      "name": "Bogoljub Markovi\u0107",
-      "team": "WIS"
-    },
-    {
       "name": "Boopie Miller",
       "team": "GRG"
     },
@@ -231,6 +227,10 @@
     {
       "name": "Chance McMillian",
       "team": "SCW"
+    },
+    {
+      "name": "Chance Moore",
+      "team": "TEX"
     },
     {
       "name": "Chaney Johnson",
@@ -419,10 +419,6 @@
     {
       "name": "Drake Allen",
       "team": "MCC"
-    },
-    {
-      "name": "Drake Powell",
-      "team": "LIN"
     },
     {
       "name": "Drew Peterson",
@@ -619,10 +615,6 @@
     {
       "name": "Jadin Booth",
       "team": "RGV"
-    },
-    {
-      "name": "Jaeden Zackery",
-      "team": "GBO"
     },
     {
       "name": "Jaehshon Thomas",
@@ -855,10 +847,6 @@
     {
       "name": "Josh Roberts",
       "team": "MNE"
-    },
-    {
-      "name": "Joshua Jefferson",
-      "team": "LIN"
     },
     {
       "name": "Juan Reyna",
@@ -1145,12 +1133,12 @@
       "team": "SDC"
     },
     {
-      "name": "Mohamed Diawara",
-      "team": "WES"
-    },
-    {
       "name": "Mohamed Wague",
       "team": "SLC"
+    },
+    {
+      "name": "Moussa Ciss\u00e9",
+      "team": "TEX"
     },
     {
       "name": "Myron Amey",
@@ -1690,7 +1678,6 @@
     "bez mbeng": "SXF",
     "blake hinson": "STO",
     "blake wesley": "SDC",
-    "bogoljub markovi\u0107": "WIS",
     "boopie miller": "GRG",
     "braden smith": "NOB",
     "brendan hausen": "MHU",
@@ -1715,6 +1702,7 @@
     "carson cooper": "CVL",
     "carter whitt": "RCR",
     "chance mcmillian": "SCW",
+    "chance moore": "TEX",
     "chaney johnson": "LIN",
     "chase ross": "CVL",
     "chris bell": "LTN",
@@ -1763,7 +1751,6 @@
     "dominique daniels, jr.": "LTN",
     "don mchenry": "SXF",
     "drake allen": "MCC",
-    "drake powell": "LIN",
     "drew peterson": "WCB",
     "drew timme": "VAL",
     "duop reath": "VAL",
@@ -1812,7 +1799,6 @@
     "jacksen moni": "SCW",
     "jaden akins": "WES",
     "jadin booth": "RGV",
-    "jaeden zackery": "GBO",
     "jaehshon thomas": "OKL",
     "jaelen house": "SLC",
     "jahmai mashack": "MHU",
@@ -1872,7 +1858,6 @@
     "jorge diaz-graham": "TEX",
     "josh dix": "OKL",
     "josh roberts": "MNE",
-    "joshua jefferson": "LIN",
     "juan reyna": "MXC",
     "jules bernard": "IWA",
     "julian phillips": "RGV",
@@ -1944,8 +1929,8 @@
     "milos uzan": "MNE",
     "mitchell mascari": "WES",
     "miye oni": "SDC",
-    "mohamed diawara": "WES",
     "mohamed wague": "SLC",
+    "moussa ciss\u00e9": "TEX",
     "myron amey": "GRG",
     "n'faly dante": "WES",
     "nate bittle": "RAP",
@@ -3463,14 +3448,6 @@
     },
     {
       "date": "2026-11-07",
-      "team": "SLC",
-      "player": "Chance Moore",
-      "pid": 1643869,
-      "type": "Waivers Cleared",
-      "desc": "Waivers Cleared"
-    },
-    {
-      "date": "2026-11-07",
       "team": "NOB",
       "player": "Yacine Toumi",
       "pid": 1643882,
@@ -3850,6 +3827,14 @@
       "team": "DEL",
       "player": "Jason Thirdkill",
       "pid": 1643990,
+      "type": "Waivers Cleared",
+      "desc": "Waivers Cleared"
+    },
+    {
+      "date": "2026-11-04",
+      "team": "GBO",
+      "player": "Jaeden Zackery",
+      "pid": 1643936,
       "type": "Waivers Cleared",
       "desc": "Waivers Cleared"
     },

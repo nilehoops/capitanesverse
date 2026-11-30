@@ -46,7 +46,7 @@ if lg_dfs:
 
 print(f"2/2 Parsing {SEASON} Exact Possessions, Shots, FTs & Turnovers...")
 df_games = leaguegamefinder.LeagueGameFinder(
-    league_id_nullable=LEAGUE_ID, season_nullable=SEASON
+    league_id_nullable=LEAGUE_ID, season_nullable=SEASON, team_id_nullable=TEAM_ID
 ).get_data_frames()[0]
 mxc_games = df_games[df_games["TEAM_ABBREVIATION"] == TEAM].drop_duplicates(subset=["GAME_ID"]).sort_values("GAME_DATE")
 

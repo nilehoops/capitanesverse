@@ -313,10 +313,6 @@
       "team": "GBO"
     },
     {
-      "name": "DaRon Holmes II",
-      "team": "GRG"
-    },
-    {
       "name": "Daimion Collins",
       "team": "AUS"
     },
@@ -779,10 +775,6 @@
     {
       "name": "Johni Broome",
       "team": "IWA"
-    },
-    {
-      "name": "Johnny Furphy",
-      "team": "NOB"
     },
     {
       "name": "Johnny O'Neil",
@@ -1730,7 +1722,6 @@
     "dane goodwin": "GRG",
     "darin green": "TEX",
     "dariq whitehead": "OKL",
-    "daron holmes ii": "GRG",
     "daveon thomas": "CPS",
     "david jones garcia": "AUS",
     "david muoka": "STO",
@@ -1841,7 +1832,6 @@
     "john ukomadu": "MCC",
     "johnell davis": "OSC",
     "johni broome": "IWA",
-    "johnny furphy": "NOB",
     "johnny o'neil": "LTN",
     "jon elmore": "AUS",
     "jonas aidoo": "SLC",
@@ -2060,6 +2050,22 @@
   },
   "nbaReleased": [],
   "transactions": [
+    {
+      "date": "2026-11-29",
+      "team": "GBO",
+      "player": "Jaeden Zackery",
+      "pid": 1643936,
+      "type": "Waived",
+      "desc": "Waived"
+    },
+    {
+      "date": "2026-11-29",
+      "team": "CCG",
+      "player": "Themus Fulks",
+      "pid": 1643787,
+      "type": "Waivers Cleared",
+      "desc": "Waivers Cleared"
+    },
     {
       "date": "2026-11-28",
       "team": "CCG",
@@ -2750,7 +2756,7 @@
     },
     {
       "date": "2026-11-07",
-      "team": "SLC",
+      "team": "TEX",
       "player": "Chance Moore",
       "pid": 1643869,
       "type": "Waivers Cleared",
@@ -3243,25 +3249,25 @@
       "pid": 1643852,
       "type": "Waivers Cleared",
       "desc": "Waivers Cleared"
-    },
-    {
-      "date": "2026-11-05",
-      "team": "CCG",
-      "player": "Cj White",
-      "pid": 1643952,
-      "type": "Waivers Cleared",
-      "desc": "Waivers Cleared"
-    },
-    {
-      "date": "2026-11-05",
-      "team": "CCG",
-      "player": "Marlon Moore",
-      "pid": 1643918,
-      "type": "Waivers Cleared",
-      "desc": "Waivers Cleared"
     }
   ],
   "glWaivedPool": [
+    {
+      "date": "2026-11-29",
+      "team": "GBO",
+      "player": "Jaeden Zackery",
+      "pid": 1643936,
+      "type": "Waived",
+      "desc": "Waived"
+    },
+    {
+      "date": "2026-11-29",
+      "team": "CCG",
+      "player": "Themus Fulks",
+      "pid": 1643787,
+      "type": "Waivers Cleared",
+      "desc": "Waivers Cleared"
+    },
     {
       "date": "2026-11-28",
       "team": "CCG",
@@ -3269,14 +3275,6 @@
       "pid": 1643308,
       "type": "Waivers Cleared",
       "desc": "Waivers Cleared"
-    },
-    {
-      "date": "2026-11-27",
-      "team": "CCG",
-      "player": "Themus Fulks",
-      "pid": 1643787,
-      "type": "Waived",
-      "desc": "Waived"
     },
     {
       "date": "2026-11-27",
@@ -3827,14 +3825,6 @@
       "team": "DEL",
       "player": "Jason Thirdkill",
       "pid": 1643990,
-      "type": "Waivers Cleared",
-      "desc": "Waivers Cleared"
-    },
-    {
-      "date": "2026-11-04",
-      "team": "GBO",
-      "player": "Jaeden Zackery",
-      "pid": 1643936,
       "type": "Waivers Cleared",
       "desc": "Waivers Cleared"
     },

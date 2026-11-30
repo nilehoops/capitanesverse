@@ -99,15 +99,19 @@ const TEAM_NAMES = { MXC:'Mexico City Capitanes',AUS:'Austin Spurs',BHM:'Birming
 async function loadSeasonData(season) {
   if (cacheBySeason[season]) return cacheBySeason[season];
   document.getElementById('statusMsg').innerHTML = 'Loading ' + season + ' play-by-play...';
-  const [resp, lgResp, mexResp] = await Promise.all([
+  const [resp, lgResp, mexResp, extResp] = await Promise.all([
     fetch('data/shot_charts_' + season + '.json?v=' + Date.now()),
     fetch('data/league_lite_shots_' + season + '.json?v=' + Date.now()).catch(() => null),
-    fetch('data/mex_data_' + season + '.json?v=' + Date.now()).catch(() => null)
+    fetch('data/mex_data_' + season + '.json?v=' + Date.now()).catch(() => null),
+    fetch('data/gleague_game_extremes.json?v=' + Date.now()).catch(() => null)
   ]);
   if (!resp.ok) throw new Error('Failed to load shot_charts_' + season + '.json');
   const data = await resp.json();
   const lgJson = (lgResp && lgResp.ok) ? await lgResp.json() : {};
   const mexJson = (mexResp && mexResp.ok) ? await mexResp.json() : {};
+  const extJson = (extResp && extResp.ok) ? await extResp.json() : {};
+  data._extTeamGames = extJson.teamGames || [];
+  data._extPlayerGames = extJson.playerGames || [];
   data._lgTeams = lgJson.teams || [];
   data._mexPlayers = mexJson.players || [];
   if ((!data.games || !data.games.length) && season === '2026-27' && !params.get('season')) {
@@ -770,6 +774,188 @@ function renderGame(data, gid) {
       if (Math.abs(rimShift) >= 12) candidates.push({ score: Math.abs(rimShift) * 1.4, tag: shortLast(pid) + ' On/Off Rim Share', color: '#c084fc', body: 'With <strong>' + r.name + '</strong> ON, MXC rim share shifted <strong>' + (rimShift >= 0 ? '+' : '') + rimShift.toFixed(0) + '%</strong> (' + onRim.toFixed(0) + '% vs ' + offRim.toFixed(0) + '% OFF; season: ' + (sRimDiff >= 0 ? '+' : '') + sRimDiff.toFixed(0) + '%).' });
     }
   });
+  // 5-Season G League Rare-Game & Player Extreme Detection (2022-23 to 2026-27)
+  const extTms = data._extTeamGames || [], extPls = data._extPlayerGames || [];
+  const thisMxcExt = extTms.find(g => String(g.gid) === String(gid) && g.tm === 'MXC');
+  if (thisMxcExt && extTms.length > 500) {
+    // 1. Compound Team Rare Combos across 6,414 G League team-games
+    const combos = [
+      {
+        title: '5-Season Team Rare Game (Turnovers + 2P%)',
+        hit: thisMxcExt.tov >= 25 && thisMxcExt.fg2Pct <= 38.5,
+        peers: extTms.filter(g => g.gid !== thisMxcExt.gid && g.tov >= 25 && g.fg2Pct <= 40.5),
+        desc: 'MXC finished with <strong>' + thisMxcExt.tov + ' TOV</strong> and <strong>' + thisMxcExt.fg2Pct.toFixed(1) + '% 2P</strong> (' + thisMxcExt.fg2m + '-' + thisMxcExt.fg2a + ')'
+      },
+      {
+        title: '5-Season Team Rare Win (High Turnovers)',
+        hit: thisMxcExt.wl === 'W' && thisMxcExt.tov >= 23,
+        peers: extTms.filter(g => g.gid !== thisMxcExt.gid && g.wl === 'W' && g.tov >= thisMxcExt.tov),
+        desc: 'MXC won despite committing <strong>' + thisMxcExt.tov + ' turnovers</strong>'
+      },
+      {
+        title: '5-Season Team Rare Game (Ball Movement + Security)',
+        hit: thisMxcExt.ast >= 34 && thisMxcExt.tov <= 9,
+        peers: extTms.filter(g => g.gid !== thisMxcExt.gid && g.ast >= 34 && g.tov <= 9),
+        desc: 'MXC dished <strong>' + thisMxcExt.ast + ' AST</strong> with just <strong>' + thisMxcExt.tov + ' TOV</strong>'
+      },
+      {
+        title: '5-Season Team Rare Game (Offensive Glass + Cold Shooting)',
+        hit: thisMxcExt.oreb >= 20 && thisMxcExt.efg <= 43.0,
+        peers: extTms.filter(g => g.gid !== thisMxcExt.gid && g.oreb >= 20 && g.efg <= 43.0),
+        desc: 'MXC grabbed <strong>' + thisMxcExt.oreb + ' OREB</strong> while shooting <strong>' + thisMxcExt.efg.toFixed(1) + '% eFG</strong>'
+      }
+    ];
+    combos.forEach(c => {
+      if (!c.hit) return;
+      const peerRecs = c.peers.filter(p => p.w != null).map(p => p.tm + ' ' + p.szn + ' (' + p.w + '-' + p.l + ')');
+      const ctx = c.peers.length === 0
+        ? ' &mdash; <strong>only team in the last 5 G League seasons</strong> (' + extTms.length.toLocaleString() + ' games) to hit both marks.'
+        : ' &mdash; 1 of just <strong>' + (c.peers.length + 1) + ' instances</strong> in the last 5 seasons' + (peerRecs.length ? ' (others: ' + peerRecs.slice(0, 3).join(', ') + ')' : '') + '.';
+      candidates.push({ score: 95, tag: c.title, color: 'var(--yellow)', body: c.desc + ctx });
+    });
+
+    // 2. Top-5 Single-Metric 5-Season Team Extremes
+    const singleChecks = [
+      { key: 'tov', val: thisMxcExt.tov, hi: true, lbl: 'Turnovers', fmt: v => v + ' TOV' },
+      { key: 'fg2Pct', val: thisMxcExt.fg2Pct, hi: false, lbl: 'Lowest 2P%', fmt: v => v.toFixed(1) + '% 2P' },
+      { key: 'efg', val: thisMxcExt.efg, hi: false, lbl: 'Lowest eFG%', fmt: v => v.toFixed(1) + '% eFG' },
+      { key: 'oreb', val: thisMxcExt.oreb, hi: true, lbl: 'Offensive Rebounds', fmt: v => v + ' OREB' },
+      { key: 'ast', val: thisMxcExt.ast, hi: true, lbl: 'Team Assists', fmt: v => v + ' AST' },
+      { key: 'stl', val: thisMxcExt.stl, hi: true, lbl: 'Team Steals', fmt: v => v + ' STL' },
+      { key: 'blk', val: thisMxcExt.blk, hi: true, lbl: 'Team Blocks', fmt: v => v + ' BLK' },
+      { key: 'fg3m', val: thisMxcExt.fg3m, hi: true, lbl: '3-Pointers Made', fmt: v => v + ' 3PM' }
+    ];
+    singleChecks.forEach(sc => {
+      const sorted = extTms.map(x => Number(x[sc.key])).filter(v => !Number.isNaN(v)).sort((a, b) => sc.hi ? (b - a) : (a - b));
+      const rk = sorted.findIndex(v => sc.hi ? v <= sc.val : v >= sc.val) + 1;
+      if (rk >= 1 && rk <= 5) {
+        candidates.push({
+          score: 88 - rk * 3,
+          tag: '5-Season G League Extreme &middot; ' + sc.lbl,
+          color: '#fbbf24',
+          body: 'MXC posted <strong>' + sc.fmt(sc.val) + '</strong> &mdash; tied for <strong>#' + rk + '</strong> across all <strong>' + extTms.length.toLocaleString() + '</strong> G League team-games since 2022-23.'
+        });
+      }
+    });
+  }
+
+  // 3. 5-Season Player Single-Game Extremes & Compound Stat Lines (MXC Players in this game)
+  const gamePlExts = extPls.filter(p => String(p.gid) === String(gid) && p.tm === 'MXC');
+  gamePlExts.forEach(p => {
+    const pCombos = [
+      { hit: p.pts >= 30 && p.reb >= 10 && p.ast >= 5, fn: x => x.pts >= 30 && x.reb >= 10 && x.ast >= 5, txt: '<strong>' + p.pts + ' PTS / ' + p.reb + ' REB / ' + p.ast + ' AST</strong>' },
+      { hit: p.pts >= 25 && p.reb >= 15, fn: x => x.pts >= 25 && x.reb >= 15, txt: '<strong>' + p.pts + ' PTS / ' + p.reb + ' REB</strong>' },
+      { hit: p.ast >= 13 && p.tov <= 2, fn: x => x.ast >= 13 && x.tov <= 2, txt: '<strong>' + p.ast + ' AST / ' + p.tov + ' TOV</strong>' },
+      { hit: (p.stl + p.blk) >= 7, fn: x => (x.stl + x.blk) >= 7, txt: '<strong>' + p.stl + ' STL / ' + p.blk + ' BLK</strong> (' + (p.stl + p.blk) + ' stocks)' },
+      { hit: p.fg3m >= 8 && p.fg3m / Math.max(1, p.fg3a) >= 0.5, fn: x => x.fg3m >= 8 && (x.fg3m / Math.max(1, x.fg3a)) >= 0.5, txt: '<strong>' + p.fg3m + '-' + p.fg3a + ' 3PT</strong> (' + p.pts + ' PTS)' },
+      { hit: p.tov >= 8, fn: x => x.tov >= 8, txt: '<strong>' + p.tov + ' turnovers</strong>' }
+    ];
+    pCombos.forEach(pc => {
+      if (!pc.hit) return;
+      const cnt = extPls.filter(pc.fn).length;
+      if (cnt <= 25) {
+        candidates.push({
+          score: 84 - Math.min(20, cnt),
+          tag: '5-Season Player Rare Game &middot; ' + p.name,
+          color: '#38bdf8',
+          body: '<strong>' + p.name + '</strong> recorded ' + pc.txt + ' &mdash; 1 of just <strong>' + cnt + ' player-games</strong> across the last 5 G League seasons.'
+        });
+      }
+    });
+  });
+
+  // 4. Multi-Game Stretch Rare Combos (Rolling 2- & 3-Game Windows vs. 5-Season G League Archive)
+  if (thisMxcExt && extTms.length > 500) {
+    const byTeamSzn = new Map();
+    extTms.slice().sort((a, b) => String(a.date).localeCompare(String(b.date))).forEach(g => {
+      const k = g.szn + '_' + g.tm;
+      if (!byTeamSzn.has(k)) byTeamSzn.set(k, []);
+      byTeamSzn.get(k).push(g);
+    });
+    const mxcSeq = byTeamSzn.get(thisMxcExt.szn + '_MXC') || [];
+    const curIdx = mxcSeq.findIndex(g => String(g.gid) === String(gid));
+    if (curIdx >= 1) {
+      const w2 = mxcSeq.slice(curIdx - 1, curIdx + 1);
+      const sumTov2 = w2.reduce((a, b) => a + b.tov, 0);
+      const fg2m2 = w2.reduce((a, b) => a + b.fg2m, 0), fg2a2 = Math.max(1, w2.reduce((a, b) => a + b.fg2a, 0));
+      const pct2_2g = (fg2m2 / fg2a2) * 100;
+      if (sumTov2 >= 46 && pct2_2g <= 42.0) {
+        let archHits = 0;
+        byTeamSzn.forEach(seq => {
+          for (let i = 1; i < seq.length; i++) {
+            const t = seq[i - 1].tov + seq[i].tov;
+            const p2 = ((seq[i - 1].fg2m + seq[i].fg2m) / Math.max(1, seq[i - 1].fg2a + seq[i].fg2a)) * 100;
+            if (t >= 46 && p2 <= 42.0) archHits += 1;
+          }
+        });
+        if (archHits <= 10) {
+          candidates.push({
+            score: 89,
+            tag: '5-Season 2-Game Stretch Rare Combo',
+            color: 'var(--yellow)',
+            body: 'Over their last 2 games (' + w2.at(0).date.slice(5) + ' &amp; ' + w2.at(1).date.slice(5) + '), MXC committed <strong>' + sumTov2 + ' TOV</strong> while shooting <strong>' + pct2_2g.toFixed(1) + '% on 2s</strong> &mdash; 1 of just <strong>' + archHits + ' 2-game stretches</strong> in the last 5 seasons.'
+          });
+        }
+      }
+    }
+    if (curIdx >= 2) {
+      const w3 = mxcSeq.slice(curIdx - 2, curIdx + 1);
+      const pts3 = w3.reduce((a, b) => a + b.pts, 0), ast3 = w3.reduce((a, b) => a + b.ast, 0), tov3 = w3.reduce((a, b) => a + b.tov, 0);
+      if (ast3 >= 95 && tov3 <= 30) {
+        let archHits = 0;
+        byTeamSzn.forEach(seq => {
+          for (let i = 2; i < seq.length; i++) {
+            const a = seq[i - 2].ast + seq[i - 1].ast + seq[i].ast;
+            const t = seq[i - 2].tov + seq[i - 1].tov + seq[i].tov;
+            if (a >= 95 && t <= 30) archHits += 1;
+          }
+        });
+        if (archHits <= 12) {
+          candidates.push({
+            score: 85,
+            tag: '5-Season 3-Game Stretch Rare Combo',
+            color: '#34d399',
+            body: 'Across a 3-game span, MXC totaled <strong>' + ast3 + ' AST</strong> to just <strong>' + tov3 + ' TOV</strong> (' + (pts3 / 3).toFixed(1) + ' PPG) &mdash; 1 of <strong>' + archHits + ' 3-game stretches</strong> since 2022-23.'
+          });
+        }
+      }
+    }
+  }
+
+  // 5. Player 2- & 3-Game Rolling Stretch Rare Combos vs. 5-Season Archive
+  if (gamePlExts.length && extPls.length > 1000) {
+    const byPlSzn = new Map();
+    extPls.slice().sort((a, b) => String(a.date).localeCompare(String(b.date))).forEach(p => {
+      const k = p.szn + '_' + p.pid;
+      if (!byPlSzn.has(k)) byPlSzn.set(k, []);
+      byPlSzn.get(k).push(p);
+    });
+    gamePlExts.forEach(p => {
+      const seq = byPlSzn.get(p.szn + '_' + p.pid) || [];
+      const idx = seq.findIndex(x => String(x.gid) === String(gid));
+      if (idx >= 1) {
+        const g2 = seq.slice(idx - 1, idx + 1);
+        const pts2 = g2.reduce((a, b) => a + b.pts, 0), reb2 = g2.reduce((a, b) => a + b.reb, 0), ast2 = g2.reduce((a, b) => a + b.ast, 0);
+        if (pts2 >= 62 && (reb2 >= 20 || ast2 >= 16)) {
+          let hits = 0;
+          byPlSzn.forEach(s => {
+            for (let i = 1; i < s.length; i++) {
+              if ((s[i - 1].pts + s[i].pts) >= 62 && ((s[i - 1].reb + s[i].reb) >= 20 || (s[i - 1].ast + s[i].ast) >= 16)) hits += 1;
+            }
+          });
+          if (hits <= 15) {
+            candidates.push({
+              score: 86,
+              tag: '5-Season 2-Game Player Stretch &middot; ' + p.name,
+              color: '#38bdf8',
+              body: '<strong>' + p.name + '</strong> totaled <strong>' + pts2 + ' PTS / ' + reb2 + ' REB / ' + ast2 + ' AST</strong> over 2 straight games &mdash; 1 of <strong>' + hits + ' 2-game stretches</strong> in the last 5 seasons.'
+            });
+          }
+        }
+      }
+    });
+  }
+
   const insightSlides = candidates.sort((a, b) => b.score - a.score);
   if (!insightSlides.length) insightSlides.push({ tag: 'Season Baseline Summary', color: '#60a5fa', body: 'MXC shot-clock tempo, spatial shot diet, and lineup splits all tracked within normal season &amp; G League variance.' });
 

@@ -13,6 +13,7 @@ STEPS = [
     ("5. Transactions & Active Roster Sync", [sys.executable, "pipeline/fetch_transactions.py"]),
     ("5b. Sync G League Career Stints Across Database", [sys.executable, "pipeline/sync_gleague_careers.py"]),
     ("6. Preserve MXC Yellow Roster Outlines", [sys.executable, "pipeline/fix_mxc_onroster.py"]),
+    ("7. 5-Season G League Team & Player Extremes", [sys.executable, "pipeline/build_gleague_extremes.py"]),
 ]
 
 t0 = time.time()

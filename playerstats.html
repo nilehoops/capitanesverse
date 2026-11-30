@@ -28,6 +28,9 @@
       <div style="display:flex;border:1px solid var(--border);overflow:hidden;">
         <button class="ps-sbtn" data-s="2026-27" onclick="setPsSeason('2026-27')" style="font-family:'Oswald',sans-serif;font-size:11px;font-weight:700;padding:5px 10px;border:none;cursor:pointer;background:var(--blue);color:#fff;">2026-27</button>
         <button class="ps-sbtn" data-s="2025-26" onclick="setPsSeason('2025-26')" style="font-family:'Oswald',sans-serif;font-size:11px;font-weight:700;padding:5px 10px;border:none;cursor:pointer;background:#fff;color:var(--muted);border-left:1px solid var(--border);">2025-26</button>
+        <button class="ps-sbtn" data-s="2024-25" onclick="setPsSeason('2024-25')" style="font-family:'Oswald',sans-serif;font-size:11px;font-weight:700;padding:5px 10px;border:none;cursor:pointer;background:#fff;color:var(--muted);border-left:1px solid var(--border);">2024-25</button>
+        <button class="ps-sbtn" data-s="2023-24" onclick="setPsSeason('2023-24')" style="font-family:'Oswald',sans-serif;font-size:11px;font-weight:700;padding:5px 10px;border:none;cursor:pointer;background:#fff;color:var(--muted);border-left:1px solid var(--border);">2023-24</button>
+        <button class="ps-sbtn" data-s="2022-23" onclick="setPsSeason('2022-23')" style="font-family:'Oswald',sans-serif;font-size:11px;font-weight:700;padding:5px 10px;border:none;cursor:pointer;background:#fff;color:var(--muted);border-left:1px solid var(--border);">2022-23</button>
       <button id="psLevBtn" onclick="togglePsLowLev()" style="font-family:'Oswald',sans-serif;font-weight:700;font-size:11.5px;padding:4px 9px;border:1px solid var(--border);cursor:pointer;"></button>
       </div>
       <a href="inseason.html" style="background:var(--yellow);color:var(--blue);font-family:'Oswald',sans-serif;font-weight:700;font-size:11px;padding:5px 12px;">← In-Season Dashboard</a>
@@ -46,7 +49,56 @@
       <input id="psFilterInput" type="text" placeholder="Filter player or team..." oninput="renderPsPageTable()" style="font-size:12px;padding:4px 8px;border:1px solid var(--border);font-family:'Lora',serif;">
       <button id="psQueryBtn" class="ps-pill" onclick="togglePsQuery()">+ Query Players</button>
       <button id="psPickerBtn" class="ps-pill" onclick="togglePsPicker()">+ Select Metrics</button>
+      <button id="psExtBtn" class="ps-pill" onclick="toggleExtFinder()" style="background:var(--yellow);color:var(--blue);border-color:var(--blue);">+ 5-Season Game Finder</button>
     </div>
+  </div>
+  <div id="psExtBox" style="display:none;background:var(--surface);border:1.5px solid var(--blue);padding:12px 14px;margin-bottom:12px;">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+      <div style="font-family:'Oswald',sans-serif;font-weight:700;font-size:13px;color:var(--blue);">5-SEASON G LEAGUE GAME &amp; STREAK QUERY ENGINE (2022-23 TO 2026-27)</div>
+      <div id="psExtCount" style="font-family:'Oswald',sans-serif;font-size:11.5px;color:var(--muted);">Loading 5-season archive...</div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px;font-family:'Oswald',sans-serif;font-size:11px;">
+      <select id="extMode" onchange="runExtQuery()" style="padding:4px 6px;border:1px solid var(--border);font-weight:700;">
+        <option value="team">Team Single Games</option>
+        <option value="player">Player Single Games</option>
+        <option value="team2">Team 2-Game Stretches</option>
+        <option value="player2">Player 2-Game Stretches</option>
+      </select>
+      <select id="extSzn" onchange="runExtQuery()" style="padding:4px 6px;border:1px solid var(--border);">
+        <option value="ALL">All 5 Seasons (2022-27)</option>
+        <option value="2026-27">2026-27</option>
+        <option value="2025-26">2025-26</option>
+        <option value="2024-25">2024-25</option>
+        <option value="2023-24">2023-24</option>
+        <option value="2022-23">2022-23</option>
+      </select>
+      <input id="extTeam" type="text" placeholder="Team (e.g. MXC) or Player..." oninput="runExtQuery()" style="padding:4px 7px;border:1px solid var(--border);font-family:'Lora',serif;font-size:11.5px;width:155px;">
+      <select id="extWl" onchange="runExtQuery()" style="padding:4px 6px;border:1px solid var(--border);">
+        <option value="ALL">W &amp; L</option>
+        <option value="W">Wins Only</option>
+        <option value="L">Losses Only</option>
+      </select>
+      <span style="color:var(--muted);">Sort:</span>
+      <select id="extSortKey" onchange="runExtQuery()" style="padding:4px 6px;border:1px solid var(--border);">
+        <option value="pts">PTS</option>
+        <option value="tov">TOV</option>
+        <option value="fg2Pct">2P%</option>
+        <option value="efg">eFG%</option>
+        <option value="reb">REB</option>
+        <option value="oreb">OREB</option>
+        <option value="ast">AST</option>
+        <option value="stl">STL</option>
+        <option value="blk">BLK</option>
+        <option value="fg3m">3PM</option>
+        <option value="date">Date</option>
+      </select>
+      <select id="extSortDir" onchange="runExtQuery()" style="padding:4px 6px;border:1px solid var(--border);">
+        <option value="desc">High &rarr; Low</option>
+        <option value="asc">Low &rarr; High</option>
+      </select>
+    </div>
+    <div id="extRules" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px;"></div>
+    <div id="extTableWrap" style="max-height:360px;overflow:auto;background:#fff;border:1px solid var(--border);"></div>
   </div>
   <div id="psQueryBox" style="display:none;background:var(--surface);border:1px solid var(--border);padding:8px 10px;margin-bottom:10px;"></div>
   <div id="psPickerBox" style="display:none;background:var(--surface);border:1px solid var(--border);padding:8px 10px;margin-bottom:10px;"></div>
@@ -745,6 +797,142 @@ setPsSeason(_psSeason);
   b.style.background = window._psExcludeLowLev ? 'var(--blue)' : '#fff';
   b.style.color = window._psExcludeLowLev ? '#fff' : 'var(--muted)';
 })();
+</script>
+
+<script>
+let _extData = null;
+const EXT_METRICS = [
+  { id: 'pts', lbl: 'PTS' }, { id: 'tov', lbl: 'TOV' }, { id: 'fg2Pct', lbl: '2P%' },
+  { id: 'efg', lbl: 'eFG%' }, { id: 'ts', lbl: 'TS%' }, { id: 'reb', lbl: 'REB' },
+  { id: 'oreb', lbl: 'OREB' }, { id: 'ast', lbl: 'AST' }, { id: 'stl', lbl: 'STL' },
+  { id: 'blk', lbl: 'BLK' }, { id: 'fg3m', lbl: '3PM' }, { id: 'fg3a', lbl: '3PA' }, { id: 'fga', lbl: 'FGA' }
+];
+
+function initExtRules() {
+  const wrap = document.getElementById('extRules');
+  if (!wrap || wrap.children.length) return;
+  const opts = EXT_METRICS.map(m => `<option value="${m.id}">${m.lbl}</option>`).join('');
+  wrap.innerHTML = [0, 1, 2].map(i => `
+    <div style="display:flex;align-items:center;gap:4px;background:#fff;border:1px solid var(--border);padding:3px 6px;font-family:'Oswald',sans-serif;font-size:11px;">
+      <span style="color:var(--muted);">Rule ${i + 1}:</span>
+      <select id="extM${i}" onchange="runExtQuery()" style="border:none;font-weight:700;">
+        <option value="">(None)</option>${opts}
+      </select>
+      <select id="extOp${i}" onchange="runExtQuery()" style="border:none;">
+        <option value=">=">&ge;</option><option value="<=">&le;</option>
+      </select>
+      <input id="extV${i}" type="number" step="0.1" placeholder="val" oninput="runExtQuery()" style="width:52px;border:1px solid var(--border);padding:1px 4px;font-size:11px;">
+    </div>`).join('') + `<button type="button" onclick="[0,1,2].forEach(i=>{document.getElementById('extM'+i).value='';document.getElementById('extV'+i).value='';});runExtQuery();" style="font-family:'Oswald',sans-serif;font-size:11px;padding:4px 8px;border:1px solid var(--border);background:#fff;cursor:pointer;">Reset</button>`;
+}
+
+async function toggleExtFinder() {
+  const box = document.getElementById('psExtBox');
+  if (!box) return;
+  const show = box.style.display === 'none';
+  box.style.display = show ? 'block' : 'none';
+  if (!show) return;
+  initExtRules();
+  if (!_extData) {
+    const r = await fetch('data/gleague_game_extremes.json?v=' + Date.now()).catch(() => null);
+    _extData = (r && r.ok) ? await r.json() : { teamGames: [], playerGames: [] };
+    _extData.team2 = buildRolling2(_extData.teamGames || [], g => g.szn + '_' + g.tm, false);
+    _extData.player2 = buildRolling2(_extData.playerGames || [], p => p.szn + '_' + p.pid, true);
+  }
+  runExtQuery();
+}
+
+function buildRolling2(arr, keyFn, isPlayer) {
+  const byKey = new Map();
+  arr.slice().sort((a, b) => String(a.date).localeCompare(String(b.date))).forEach(x => {
+    const k = keyFn(x);
+    if (!byKey.has(k)) byKey.set(k, []);
+    byKey.get(k).push(x);
+  });
+  const out = [];
+  byKey.forEach(seq => {
+    for (let i = 1; i < seq.length; i++) {
+      const a = seq[i - 1], b = seq[i];
+      const fg2m = (a.fg2m || 0) + (b.fg2m || 0), fg2a = (a.fg2a || 0) + (b.fg2a || 0);
+      out.push({
+        szn: b.szn, date: a.date.slice(5) + ' to ' + b.date.slice(5), tm: b.tm,
+        name: isPlayer ? b.name : (b.tm + ' (2G)'), mu: isPlayer ? (b.tm + ' 2G') : (a.mu + ' / ' + b.mu),
+        wl: (a.wl || '') + (b.wl || ''), pts: (a.pts || 0) + (b.pts || 0),
+        tov: (a.tov || 0) + (b.tov || 0), reb: (a.reb || 0) + (b.reb || 0),
+        oreb: (a.oreb || 0) + (b.oreb || 0), ast: (a.ast || 0) + (b.ast || 0),
+        stl: (a.stl || 0) + (b.stl || 0), blk: (a.blk || 0) + (b.blk || 0),
+        fg3m: (a.fg3m || 0) + (b.fg3m || 0), fg3a: (a.fg3a || 0) + (b.fg3a || 0),
+        fga: (a.fga || 0) + (b.fga || 0),
+        fg2Pct: fg2a > 0 ? Number(((fg2m / fg2a) * 100).toFixed(1)) : Number((((a.fg2Pct || 0) + (b.fg2Pct || 0)) / 2).toFixed(1)),
+        efg: Number((((a.efg || 0) + (b.efg || 0)) / 2).toFixed(1)),
+        ts: Number((((a.ts || 0) + (b.ts || 0)) / 2).toFixed(1)),
+        w: b.w, l: b.l
+      });
+    }
+  });
+  return out;
+}
+
+function runExtQuery() {
+  if (!_extData) return;
+  const mode = document.getElementById('extMode').value;
+  const szn = document.getElementById('extSzn').value;
+  const qTxt = (document.getElementById('extTeam').value || '').trim().toLowerCase();
+  const wl = document.getElementById('extWl').value;
+  const sKey = document.getElementById('extSortKey').value;
+  const sDir = document.getElementById('extSortDir').value;
+  const pool = mode === 'player' ? (_extData.playerGames || []) : mode === 'team2' ? (_extData.team2 || []) : mode === 'player2' ? (_extData.player2 || []) : (_extData.teamGames || []);
+
+  const rules = [0, 1, 2].map(i => ({
+    m: document.getElementById('extM' + i)?.value || '',
+    op: document.getElementById('extOp' + i)?.value || '>=',
+    v: document.getElementById('extV' + i)?.value
+  })).filter(r => r.m && r.v !== '' && !Number.isNaN(Number(r.v)));
+
+  const hits = pool.filter(r => {
+    if (szn !== 'ALL' && r.szn !== szn) return false;
+    if (wl !== 'ALL' && !String(r.wl || '').includes(wl)) return false;
+    if (qTxt && !(String(r.tm || '').toLowerCase().includes(qTxt) || String(r.name || '').toLowerCase().includes(qTxt) || String(r.mu || '').toLowerCase().includes(qTxt))) return false;
+    for (const rl of rules) {
+      const val = Number(r[rl.m]);
+      if (Number.isNaN(val)) return false;
+      if (rl.op === '>=' && val < Number(rl.v)) return false;
+      if (rl.op === '<=' && val > Number(rl.v)) return false;
+    }
+    return true;
+  }).sort((a, b) => {
+    if (sKey === 'date') return sDir === 'asc' ? String(a.date).localeCompare(String(b.date)) : String(b.date).localeCompare(String(a.date));
+    const va = Number(a[sKey] ?? -999), vb = Number(b[sKey] ?? -999);
+    return sDir === 'asc' ? (va - vb) : (vb - va);
+  });
+
+  document.getElementById('psExtCount').textContent = hits.length.toLocaleString() + ' matching records (showing top ' + Math.min(100, hits.length) + ')';
+  const isPl = mode.startsWith('player');
+  const rows = hits.slice(0, 100).map((r, i) => `
+    <tr style="background:${r.tm === 'MXC' ? '#FEF9C3' : (i % 2 ? '#fafafa' : '#fff')};border-bottom:1px solid var(--border);font-size:11.5px;">
+      <td style="padding:4px 6px;">${i + 1}</td>
+      <td style="padding:4px 6px;">${r.szn}</td>
+      <td style="padding:4px 6px;">${r.date}</td>
+      <td style="padding:4px 6px;font-weight:700;">${isPl ? (r.name + ' (' + r.tm + ')') : r.tm}</td>
+      <td style="padding:4px 6px;">${r.mu || ''}</td>
+      <td style="padding:4px 6px;text-align:right;font-weight:700;">${r.pts}</td>
+      <td style="padding:4px 6px;text-align:right;">${isPl ? r.reb : r.oreb}</td>
+      <td style="padding:4px 6px;text-align:right;">${r.ast}</td>
+      <td style="padding:4px 6px;text-align:right;font-weight:700;">${r.tov}</td>
+      <td style="padding:4px 6px;text-align:right;">${isPl ? (r.ts + '%') : (r.fg2Pct + '%')}</td>
+      <td style="padding:4px 6px;text-align:right;">${isPl ? (r.fg3m + '-' + r.fg3a) : (r.efg + '%')}</td>
+      <td style="padding:4px 6px;text-align:right;">${r.w != null ? (r.w + '-' + r.l) : '?'}</td>
+    </tr>`).join('');
+
+  document.getElementById('extTableWrap').innerHTML = `<table style="width:100%;border-collapse:collapse;font-family:'Lora',serif;">
+    <thead><tr style="background:#f1f5f9;font-family:'Oswald',sans-serif;font-size:10.5px;border-bottom:1.5px solid #000;">
+      <th style="padding:4px 6px;text-align:left;">#</th><th style="padding:4px 6px;text-align:left;">Season</th><th style="padding:4px 6px;text-align:left;">Date</th>
+      <th style="padding:4px 6px;text-align:left;">${isPl ? 'Player' : 'Team'}</th><th style="padding:4px 6px;text-align:left;">Matchup</th>
+      <th style="padding:4px 6px;text-align:right;">PTS</th><th style="padding:4px 6px;text-align:right;">${isPl ? 'REB' : 'OREB'}</th>
+      <th style="padding:4px 6px;text-align:right;">AST</th><th style="padding:4px 6px;text-align:right;">TOV</th>
+      <th style="padding:4px 6px;text-align:right;">${isPl ? 'TS%' : '2P%'}</th><th style="padding:4px 6px;text-align:right;">${isPl ? '3PM-A' : 'eFG%'}</th>
+      <th style="padding:4px 6px;text-align:right;">Szn W-L</th>
+    </tr></thead><tbody>${rows}</tbody></table>`;
+}
 </script>
 </body>
 </html>

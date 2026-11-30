@@ -43,7 +43,7 @@ for lid in ["00", "20"]:
         time.sleep(0.3)
     except Exception: pass
 import os as _os, sys as _sys
-for szn in (["2026-27", "2025-26"] if "--full" in _sys.argv or not _os.path.exists("data/league_lite_shots_2025-26.json") else ["2026-27"]):
+for szn in (["2026-27", "2025-26", "2024-25", "2023-24", "2022-23"] if "--full" in _sys.argv else ["2026-27"]):
     path = f"data/league_lite_shots_{szn}.json"
     try: data = json.load(open(path, encoding="utf-8"))
     except Exception: continue

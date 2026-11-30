@@ -4863,8 +4863,7 @@ async function renderLastGameRecap() {
     }
 
     const todayIso = new Date().toLocaleDateString('en-CA');
-      const liveSb = null;
-      .then(r => r.ok ? r.json() : null).catch(() => null);
+    const liveSb = null;
     const liveById = {};
     (liveSb?.scoreboard?.games || []).forEach(lg => {
       if (lg?.gameId) liveById[String(lg.gameId)] = lg;

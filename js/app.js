@@ -4832,7 +4832,7 @@ const GL_LOGO_ID = {
 function glLogoUrl(ab) {
   const code = String(ab || '').toUpperCase();
   const tid = GL_LOGO_ID[code];
-  return tid ? 'https://nba.com' + tid + '/global/L/logo.svg' : '';
+    return tid ? 'https://cdn.nba.com/logos/gleague/' + tid + '/global/L/logo.svg' : '';
 }
 
 function setInlineScSpan(span, btn) {
@@ -4863,7 +4863,7 @@ async function renderLastGameRecap() {
     }
 
     const todayIso = new Date().toLocaleDateString('en-CA');
-    const liveSb = await fetch('https://nba.com' + Date.now())
+      const liveSb = await fetch('https://cdn.nba.com/static/json/liveData/scoreboard/todaysScoreboard_20.json?_=' + Date.now())
       .then(r => r.ok ? r.json() : null).catch(() => null);
     const liveById = {};
     (liveSb?.scoreboard?.games || []).forEach(lg => {
@@ -4936,7 +4936,7 @@ async function renderLastGameRecap() {
     (lite?.teams || new Array()).forEach(tm => {
       (tm.rosterStats || new Array()).forEach(rp => {
         if (rp?.id && rp?.name && !pPhoto[normN(rp.name)]) {
-          regP(rp.name, 'https://nba.com' + rp.id + '.png');
+            regP(rp.name, 'https://ak-static.cms.nba.com/wp-content/uploads/headshots/dleague/' + rp.id + '.png');
         }
       });
     });
@@ -5229,10 +5229,10 @@ const gameDate = g.date || (dateMatch ? dateMatch.at(1) : '');
       try {
         const [sbResp, bxResp] = await Promise.all([
           typeof nbaFetch === 'function' && gameDate
-            ? nbaFetch('https://nba.com' + encodeURIComponent(gameDate)).catch(() => null)
+        ? nbaFetch('https://stats.nba.com/stats/scoreboardv2?DayOffset=0&LeagueID=20&GameDate=' + encodeURIComponent(gameDate)).catch(() => null)
             : Promise.resolve(null),
           typeof nbaFetch === 'function' && gid
-            ? nbaFetch('https://nba.com' + encodeURIComponent(gid) + '&LeagueID=20').catch(() => null)
+        ? nbaFetch('https://stats.nba.com/stats/boxscoresummaryv2?GameID=' + encodeURIComponent(gid) + '&LeagueID=20').catch(() => null)
             : Promise.resolve(null)
         ]);
         const sbData = sbResp && sbResp.ok ? await sbResp.json().catch(() => null) : null;

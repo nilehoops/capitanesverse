@@ -4863,7 +4863,7 @@ async function renderLastGameRecap() {
     }
 
     const todayIso = new Date().toLocaleDateString('en-CA');
-      const liveSb = await fetch('https://cdn.nba.com/static/json/liveData/scoreboard/todaysScoreboard_20.json?_=' + Date.now())
+      const liveSb = null;
       .then(r => r.ok ? r.json() : null).catch(() => null);
     const liveById = {};
     (liveSb?.scoreboard?.games || []).forEach(lg => {
@@ -5229,10 +5229,10 @@ const gameDate = g.date || (dateMatch ? dateMatch.at(1) : '');
       try {
         const [sbResp, bxResp] = await Promise.all([
           typeof nbaFetch === 'function' && gameDate
-        ? nbaFetch('https://stats.nba.com/stats/scoreboardv2?DayOffset=0&LeagueID=20&GameDate=' + encodeURIComponent(gameDate)).catch(() => null)
+        ? (window.NBA_PROXY_URL ? nbaFetch('https://' + '://nba.com' + encodeURIComponent(gameDate)).catch(() => null) : Promise.resolve(null))
             : Promise.resolve(null),
           typeof nbaFetch === 'function' && gid
-        ? nbaFetch('https://stats.nba.com/stats/boxscoresummaryv2?GameID=' + encodeURIComponent(gid) + '&LeagueID=20').catch(() => null)
+        ? (window.NBA_PROXY_URL ? nbaFetch('https://' + '://nba.com' + encodeURIComponent(gid) + '&LeagueID=20').catch(() => null) : Promise.resolve(null))
             : Promise.resolve(null)
         ]);
         const sbData = sbResp && sbResp.ok ? await sbResp.json().catch(() => null) : null;

@@ -49,21 +49,24 @@
       <input id="psFilterInput" type="text" placeholder="Filter player or team..." oninput="renderPsPageTable()" style="font-size:12px;padding:4px 8px;border:1px solid var(--border);font-family:'Lora',serif;">
       <button id="psQueryBtn" class="ps-pill" onclick="togglePsQuery()">+ Query Players</button>
       <button id="psPickerBtn" class="ps-pill" onclick="togglePsPicker()">+ Select Metrics</button>
-      <button id="psExtBtn" class="ps-pill" onclick="toggleExtFinder()" style="background:var(--yellow);color:var(--blue);border-color:var(--blue);">+ 5-Season Game Finder</button>
+      <button id="psExtBtn" class="ps-pill" onclick="toggleExtFinder()" style="background:var(--yellow);color:var(--blue);border-color:var(--blue);">+ Game / Streak Finder</button>
     </div>
   </div>
   <div id="psExtBox" style="display:none;background:var(--surface);border:1.5px solid var(--blue);padding:12px 14px;margin-bottom:12px;">
     <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
-      <div style="font-family:'Oswald',sans-serif;font-weight:700;font-size:13px;color:var(--blue);">5-SEASON G LEAGUE GAME &amp; STREAK QUERY ENGINE (2022-23 TO 2026-27)</div>
+      <div style="font-family:'Oswald',sans-serif;font-weight:700;font-size:13px;color:var(--blue);">GAME / STREAK FINDER (2022-23 TO 2026-27)</div>
       <div id="psExtCount" style="font-family:'Oswald',sans-serif;font-size:11.5px;color:var(--muted);">Loading 5-season archive...</div>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px;font-family:'Oswald',sans-serif;font-size:11px;">
       <select id="extMode" onchange="runExtQuery()" style="padding:4px 6px;border:1px solid var(--border);font-weight:700;">
-        <option value="team">Team Single Games</option>
-        <option value="player">Player Single Games</option>
-        <option value="team2">Team 2-Game Stretches</option>
-        <option value="player2">Player 2-Game Stretches</option>
+        <option value="team">Team</option>
+        <option value="player">Player</option>
       </select>
+      <label style="display:flex;align-items:center;gap:4px;">Span:
+        <input id="extSpanMin" type="number" min="1" value="1" onchange="runExtQuery()" oninput="runExtQuery()" style="width:42px;padding:3px 4px;border:1px solid var(--border);font-weight:700;text-align:center;">
+        <span>to</span>
+        <input id="extSpanMax" type="number" min="1" value="1" placeholder="max" onchange="runExtQuery()" oninput="runExtQuery()" style="width:44px;padding:3px 4px;border:1px solid var(--border);font-weight:700;text-align:center;">G
+      </label>
       <select id="extSzn" onchange="runExtQuery()" style="padding:4px 6px;border:1px solid var(--border);">
         <option value="ALL">All 5 Seasons (2022-27)</option>
         <option value="2026-27">2026-27</option>
@@ -835,13 +838,15 @@ async function toggleExtFinder() {
   if (!_extData) {
     const r = await fetch('data/gleague_game_extremes.json?v=' + Date.now()).catch(() => null);
     _extData = (r && r.ok) ? await r.json() : { teamGames: [], playerGames: [] };
-    _extData.team2 = buildRolling2(_extData.teamGames || [], g => g.szn + '_' + g.tm, false);
-    _extData.player2 = buildRolling2(_extData.playerGames || [], p => p.szn + '_' + p.pid, true);
   }
   runExtQuery();
 }
 
-function buildRolling2(arr, keyFn, isPlayer) {
+function buildRollingN(arr, keyFn, isPlayer, n) {
+  if (n <= 1) return arr;
+  const cacheKey = (isPlayer ? 'p_' : 't_') + n;
+  if (_extData._cache && _extData._cache[cacheKey]) return _extData._cache[cacheKey];
+  if (!_extData._cache) _extData._cache = {};
   const byKey = new Map();
   arr.slice().sort((a, b) => String(a.date).localeCompare(String(b.date))).forEach(x => {
     const k = keyFn(x);
@@ -850,37 +855,53 @@ function buildRolling2(arr, keyFn, isPlayer) {
   });
   const out = [];
   byKey.forEach(seq => {
-    for (let i = 1; i < seq.length; i++) {
-      const a = seq[i - 1], b = seq[i];
-      const fg2m = (a.fg2m || 0) + (b.fg2m || 0), fg2a = (a.fg2a || 0) + (b.fg2a || 0);
+    for (let i = n - 1; i < seq.length; i++) {
+      const win = seq.slice(i - n + 1, i + 1);
+      const first = win.at(0), last = win.at(-1);
+      const sum = k => win.reduce((acc, g) => acc + (g[k] || 0), 0);
+      const avg = k => Number((win.reduce((acc, g) => acc + (g[k] || 0), 0) / n).toFixed(1));
+      const fg2m = sum('fg2m'), fg2a = sum('fg2a');
       out.push({
-        szn: b.szn, date: a.date.slice(5) + ' to ' + b.date.slice(5), tm: b.tm,
-        name: isPlayer ? b.name : (b.tm + ' (2G)'), mu: isPlayer ? (b.tm + ' 2G') : (a.mu + ' / ' + b.mu),
-        wl: (a.wl || '') + (b.wl || ''), pts: (a.pts || 0) + (b.pts || 0),
-        tov: (a.tov || 0) + (b.tov || 0), reb: (a.reb || 0) + (b.reb || 0),
-        oreb: (a.oreb || 0) + (b.oreb || 0), ast: (a.ast || 0) + (b.ast || 0),
-        stl: (a.stl || 0) + (b.stl || 0), blk: (a.blk || 0) + (b.blk || 0),
-        fg3m: (a.fg3m || 0) + (b.fg3m || 0), fg3a: (a.fg3a || 0) + (b.fg3a || 0),
-        fga: (a.fga || 0) + (b.fga || 0),
-        fg2Pct: fg2a > 0 ? Number(((fg2m / fg2a) * 100).toFixed(1)) : Number((((a.fg2Pct || 0) + (b.fg2Pct || 0)) / 2).toFixed(1)),
-        efg: Number((((a.efg || 0) + (b.efg || 0)) / 2).toFixed(1)),
-        ts: Number((((a.ts || 0) + (b.ts || 0)) / 2).toFixed(1)),
-        w: b.w, l: b.l
+        szn: last.szn,
+        date: first.date.slice(5) + ' to ' + last.date.slice(5),
+        tm: last.tm,
+        name: isPlayer ? last.name : (last.tm + ' (' + n + 'G)'),
+        mu: isPlayer ? (last.tm + ' ' + n + 'G') : (first.mu + ' ? ' + last.mu),
+        wl: win.map(g => g.wl || '').join(''),
+        pts: sum('pts'), tov: sum('tov'), reb: sum('reb'), oreb: sum('oreb'),
+        ast: sum('ast'), stl: sum('stl'), blk: sum('blk'),
+        fg3m: sum('fg3m'), fg3a: sum('fg3a'), fga: sum('fga'),
+        fg2Pct: fg2a > 0 ? Number(((fg2m / fg2a) * 100).toFixed(1)) : avg('fg2Pct'),
+        efg: avg('efg'),
+        ts: avg('ts'),
+        w: last.w, l: last.l
       });
     }
   });
+  _extData._cache[cacheKey] = out;
   return out;
 }
 
 function runExtQuery() {
   if (!_extData) return;
   const mode = document.getElementById('extMode').value;
+  const minN = Math.max(1, parseInt(document.getElementById('extSpanMin')?.value || '1', 10) || 1);
+  const rawMax = document.getElementById('extSpanMax')?.value;
   const szn = document.getElementById('extSzn').value;
   const qTxt = (document.getElementById('extTeam').value || '').trim().toLowerCase();
   const wl = document.getElementById('extWl').value;
   const sKey = document.getElementById('extSortKey').value;
   const sDir = document.getElementById('extSortDir').value;
-  const pool = mode === 'player' ? (_extData.playerGames || []) : mode === 'team2' ? (_extData.team2 || []) : mode === 'player2' ? (_extData.player2 || []) : (_extData.teamGames || []);
+  const isPlayer = mode === 'player';
+  const rawPool = isPlayer ? (_extData.playerGames || []) : (_extData.teamGames || []);
+  const keyFn = x => x.szn + '_' + (isPlayer ? x.pid : x.tm);
+  const maxSeqLen = rawMax === '' ? 55 : Math.max(minN, parseInt(rawMax, 10) || minN);
+  let pool = [];
+  for (let n = minN; n <= maxSeqLen; n++) {
+    const chunk = buildRollingN(rawPool, keyFn, isPlayer, n);
+    if (!chunk.length) break;
+    pool = pool.concat(chunk);
+  }
 
   const rules = [0, 1, 2].map(i => ({
     m: document.getElementById('extM' + i)?.value || '',
@@ -906,7 +927,7 @@ function runExtQuery() {
   });
 
   document.getElementById('psExtCount').textContent = hits.length.toLocaleString() + ' matching records (showing top ' + Math.min(100, hits.length) + ')';
-  const isPl = mode.startsWith('player');
+  const isPl = mode === 'player';
   const rows = hits.slice(0, 100).map((r, i) => `
     <tr style="background:${r.tm === 'MXC' ? '#FEF9C3' : (i % 2 ? '#fafafa' : '#fff')};border-bottom:1px solid var(--border);font-size:11.5px;">
       <td style="padding:4px 6px;">${i + 1}</td>

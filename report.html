@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Capitanesverse &mdash; Single Game Report</title>
+<link rel="icon" href="favicon.ico">
+<link href="https://googleapis.com" rel="stylesheet">
+<style>
+  :root { --blue:#1631FF; --yellow:#FBBF24; --bg:#05070c; --card:#0b0f18; --border:#252c3d; --muted:#9ca3af; --good:#3FCF5C; --bad:#f87171; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:#020408; color:#f3f4f6; font-family:'Lora',serif; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .toolbar { position:sticky; top:0; z-index:50; background:#0b0f18; border-bottom:1.5px solid var(--yellow); padding:8px 14px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; font-family:'Oswald',sans-serif; }
+  .btn { background:var(--yellow); color:#07090f; border:none; padding:6px 12px; font-family:'Oswald',sans-serif; font-weight:700; font-size:12px; cursor:pointer; text-decoration:none; display:inline-block; }
+  .btn.sec { background:#182032; color:#fff; border:1px solid #374151; }
+  .sheet { position:relative; overflow:hidden; width:100%; max-width:980px; margin:0 auto; background:var(--bg); border-left:1px solid var(--border); border-right:1px solid var(--border); padding:12px 16px; }
+  #page1 { margin-top:10px; border-top:1px solid var(--border); border-radius:6px 6px 0 0; }
+  #page3 { margin-bottom:14px; border-bottom:1px solid var(--border); border-radius:0 0 6px 6px; }
+  .rpt-title { font-family:'Oswald',sans-serif; font-size:26px; font-weight:700; text-align:center; color:#f3f4f6; letter-spacing:0.5px; margin-bottom:10px; }
+  .hdr-grid { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:12px; margin-bottom:10px; font-family:'Oswald',sans-serif; }
+  .ff-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:8px; }
+  .ff-row { display:grid; grid-template-columns:repeat(4,1fr); gap:5px; }
+  .ff-box { background:#f8fafc; color:#0f172a; border-radius:4px; padding:5px 4px; text-align:center; font-family:'Oswald',sans-serif; }
+  .ff-box.hi { background:#dcfce7; } .ff-box.lo { background:#fee2e2; }
+  .sub-bar { background:#f8fafc; color:#0f172a; border-radius:4px; padding:5px 8px; display:flex; justify-content:space-between; font-family:'Oswald',sans-serif; font-size:11.5px; font-weight:700; margin-bottom:10px; }
+  .courts { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px; }
+  .boxes { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:10px; }
+  .boxes table { font-size:9px; }
+  .boxes th, .boxes td { padding:2px 2.5px; white-space:nowrap; }
+  table { width:100%; border-collapse:collapse; font-family:'Oswald',sans-serif; font-size:10.5px; }
+  th { background:#111827; color:#9ca3af; padding:4px 5px; border-bottom:1px solid #374151; text-align:right; }
+  th:first-child, td:first-child { text-align:left; }
+  td { padding:3.5px 5px; border-bottom:1px solid #182030; text-align:right; }
+  .sec-hdr { font-family:'Oswald',sans-serif; font-size:18px; font-weight:700; text-align:center; color:#fff; margin:8px 0 6px; }
+  .lu-banner { display:grid; grid-template-columns:1fr 1.3fr; border:1.5px solid var(--yellow); margin-bottom:10px; }
+  .lu-left { background:var(--blue); color:#fff; font-family:'Oswald',sans-serif; font-size:28px; font-weight:700; display:flex; align-items:center; justify-content:center; padding:12px; }
+  .lu-right { background:#090d16; padding:10px 12px; font-family:'Oswald',sans-serif; font-size:12px; color:#e5e7eb; line-height:1.55; text-align:center; }
+  .duo-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:10px; font-family:'Oswald',sans-serif; }
+  .ins-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .ins-card { background:#0c111d; border-left:3px solid var(--yellow); padding:7px 9px; font-size:11px; line-height:1.35; }
+  .light-card { background:#f8fafc; color:#0f172a; border-radius:4px; padding:8px; margin-top:8px; }
+  .light-card th { background:#e2e8f0; color:#1e293b; }
+  .light-card td { border-bottom:1px solid #cbd5e1; color:#0f172a; }
+  .rank-strip { display:grid; grid-template-columns:repeat(8,1fr); gap:4px; background:#f8fafc; color:#0f172a; padding:8px 6px; border-radius:4px; text-align:center; font-family:'Oswald',sans-serif; margin-top:6px; }
+  @media (max-width: 740px) {
+    .sheet { padding:10px; margin:6px auto; }
+    .rpt-title { font-size:19px; }
+    .hdr-grid, .ff-grid, .courts, .boxes, .lu-banner, .duo-grid, .ins-grid { grid-template-columns:1fr !important; }
+    .rank-strip { grid-template-columns:repeat(4,1fr); }
+    table { display:block; overflow-x:auto; white-space:nowrap; }
+  }
+  @page { size: 11in 34in; margin: 0.15in; }
+  @media print {
+    html, body { background:#05070c !important; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    .toolbar { display:none !important; }
+    .sheet { margin:0 !important; border:none !important; border-radius:0 !important; max-width:100%; width:100%; padding:8px 12px; page-break-inside:avoid; break-inside:avoid; }
+  }
+  .wm-layer { position:fixed; inset:0; pointer-events:none; z-index:99; overflow:hidden; opacity:0.06; display:grid; grid-template-columns:repeat(3,1fr); gap:60px; padding:40px; }
+  .wm-cell { transform:rotate(-28deg); text-align:center; font-family:'Lora',serif; color:#fff; white-space:nowrap; }
+  .wm-cell b { display:block; font-size:20px; font-weight:700; }
+  .wm-cell span { font-size:10px; font-weight:400; }
+  @media print { .wm-layer { position:fixed; opacity:0.065; } }
+  .sheet { position:relative; }
+  .sheet::after { content:''; position:absolute; inset:0; pointer-events:none; opacity:0.06; background-repeat:repeat; background-size:320px 180px; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='320' height='180'%3E%3Cg transform='rotate(-26 160 90)' fill='%23ffffff' font-family='Georgia,serif' text-anchor='middle'%3E%3Ctext x='160' y='82' font-size='20' font-weight='700'%3ECapitanesverse%3C/text%3E%3Ctext x='160' y='100' font-size='10'%3E2027 MEX Single Game Report, created by Nile G.%3C/text%3E%3C/g%3E%3C/svg%3E"); }
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+    <a class="btn sec" href="inseason.html">&larr; In-Season Hub</a>
+    <a id="advBoxLink" class="btn sec" href="boxscore.html">Advanced Box Score</a>
+    <select id="rptSzn" style="padding:4px 6px;font-family:'Oswald',sans-serif;"><option value="2026-27">2026-27</option><option value="2025-26">2025-26</option></select>
+    <select id="rptGame" style="padding:4px 6px;font-family:'Oswald',sans-serif;max-width:260px;"></select>
+  </div>
+  <button class="btn" onclick="window.print()">Export PDF / Print Report</button>
+</div>
+<div id="page1" class="sheet">Loading Game Report...</div>
+<div id="page2" class="sheet"></div>
+<div id="page3" class="sheet"></div>
+<script>
+const wmLayer = '<svg aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4;"><defs><pattern id="cvWm" width="300" height="175" patternUnits="userSpaceOnUse" patternTransform="rotate(-26)"><text x="150" y="78" fill="#ffffff" fill-opacity="0.065" font-family="Lora,Georgia,serif" font-size="19" font-weight="700" text-anchor="middle">Capitanesverse</text><text x="150" y="94" fill="#ffffff" fill-opacity="0.065" font-family="Lora,Georgia,serif" font-size="9.5" text-anchor="middle">2027 MEX Single Game Report, created by Nile G.</text></pattern></defs><rect width="100%" height="100%" fill="url(#cvWm)"/></svg>';
+const p = new URLSearchParams(location.search);
+let curSzn = p.get('season') || '2026-27';
+let reqGid = p.get('game') || '';
+const TEAM_NAMES = { MXC:'Mexico City Capitanes',AUS:'Austin Spurs',BHM:'Birmingham Squadron',CAP:'Capital City Go-Go',CCG:'Cleveland Charge',CPS:'College Park Skyhawks',DEL:'Delaware Blue Coats',GRG:'Grand Rapids Gold',GBO:'Greensboro Swarm',IWA:'Iowa Wolves',LIN:'Long Island Nets',MNE:'Maine Celtics',MHU:'Memphis Hustle',MCC:'Motor City Cruise',NOB:'Noblesville Boom',OKL:'Oklahoma City Blue',OSC:'Osceola Magic',RAP:'Raptors 905',RGV:'Rio Grande Valley Vipers',RCR:'Rip City Remix',SLC:'Salt Lake City Stars',SCW:'Santa Cruz Warriors',SXF:'Sioux Falls Skyforce',SBL:'South Bay Lakers',STO:'Stockton Kings',TEX:'Texas Legends',VAL:'Valley Suns',WES:'Westchester Knicks',WCB:'Windy City Bulls',WIS:'Wisconsin Herd',SD:'San Diego Clippers',CLC:'Cleveland Charge',IMA:'Noblesville Boom' };
+const ord = n => { const s=['th','st','nd','rd'], v=n%100; return n+(s[(v-20)%10]||s[v]||s[0]); };
+const fmtShort = full => { const pts=String(full||'').split(' '); return pts.length>1 ? `${pts[0][0]}. ${pts.slice(1).join(' ')}` : (full||''); };
+const cache = {};
+
+async function getBundle(szn) {
+  if (cache[szn]) return cache[szn];
+  const [scR, lgR, mxR, exR, idxR] = await Promise.all([
+    fetch(`data/shot_charts_${szn}.json?v=${Date.now()}`),
+    fetch(`data/league_lite_shots_${szn}.json?v=${Date.now()}`).catch(() => null),
+    fetch(`data/mex_data_${szn}.json?v=${Date.now()}`).catch(() => null),
+    fetch(`data/gleague_game_extremes.json?v=${Date.now()}`).catch(() => null),
+    fetch(`data/gleague_player_index.json?v=${Date.now()}`).catch(() => null)
+  ]);
+  const sc = await scR.json();
+  const lg = (lgR && lgR.ok) ? await lgR.json() : {};
+  const mx = (mxR && mxR.ok) ? await mxR.json() : {};
+  const ex = (exR && exR.ok) ? await exR.json() : {};
+  const pIdx = (idxR && idxR.ok) ? await idxR.json() : {};
+  const names = new Map();
+  (Array.isArray(sc.players) ? sc.players : Object.values(sc.players || {})).forEach(v => { if (v && v.id) names.set(Number(v.id), v.name); });
+  (Array.isArray(lg.players) ? lg.players : Object.values(lg.players || {})).forEach(v => { if (v && (v.id || v.pid)) names.set(Number(v.id || v.pid), v.name); });
+  (sc.boxPlayers || []).forEach(v => { if (v && v.pid && v.name) names.set(Number(v.pid), v.name); });
+  (sc.shots || []).forEach(v => { if (v && v.pid && v.shooter) names.set(Number(v.pid), v.shooter); });
+  cache[szn] = { sc, lg, mx, ex, pIdx, names };
+  return cache[szn];
+}
+
+const wmOverlay = () => {
+  let cells = '';
+  for (let r = 0; r < 6; r++) {
+    for (let c = 0; c < 3; c++) {
+      const x = 140 + c * 290, y = 90 + r * 175;
+      cells += `<g transform="translate(${x},${y}) rotate(-26)" fill="#ffffff" fill-opacity="0.065" font-family="Lora,Georgia,serif" text-anchor="middle"><text y="0" font-size="20" font-weight="700">Capitanesverse</text><text y="15" font-size="10">2027 MEX Single Game Report, created by Nile G.</text></g>`;
+    }
+  }
+  return `<svg viewBox="0 0 860 1100" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;">${cells}</svg>`;
+};
+
+function drawCourtSvg(shots) {
+  const court = `<rect x="-250" y="-47.5" width="500" height="470" fill="none" stroke="#334155" stroke-width="2"/><rect x="-80" y="-47.5" width="160" height="190" fill="none" stroke="#334155" stroke-width="1.5"/><circle cx="0" cy="142.5" r="60" fill="none" stroke="#334155" stroke-width="1.5"/><circle cx="0" cy="0" r="7.5" fill="none" stroke="#f59e0b" stroke-width="2"/><line x1="-220" y1="-47.5" x2="-220" y2="92.5" stroke="#334155" stroke-width="1.5"/><line x1="220" y1="-47.5" x2="220" y2="92.5" stroke="#334155" stroke-width="1.5"/><path d="M -220 92.5 A 237.5 237.5 0 0 0 220 92.5" fill="none" stroke="#334155" stroke-width="1.5"/>`;
+  const dots = (shots || []).map(sh => {
+    const x = Number(sh.x || 0), y = Math.min(410, Number(sh.y || 0));
+    return sh.made
+      ? `<circle cx="${x}" cy="${y}" r="4.3" fill="#22c55e" fill-opacity="0.88"/>`
+      : `<text x="${x}" y="${y + 3}" fill="#ef4444" font-size="9" font-weight="700" text-anchor="middle">x</text>`;
+  }).join('');
+  return `<svg viewBox="-255 -52 510 475" style="width:100%;max-height:272px;background:#04060b;border:1px solid #1e293b;display:block;">${court}${dots}</svg>`;
+}
+
+function renderReport(b, gid) {
+  const games = b.sc.games || [];
+  const gm = games.find(g => String(g.id || g.gid) === String(gid)) || games[games.length - 1];
+  if (!gm) return;
+  const gId = String(gm.id || gm.gid);
+  const lbl = String(gm.label || '');
+  const dMatch = lbl.match(/(\d{4}-\d{2}-\d{2})/);
+  const gDate = String(gm.date || (dMatch ? dMatch[1] : '2026-11-29'));
+  const ddmm = gDate.length >= 10 ? `${gDate.slice(8, 10)}/${gDate.slice(5, 7)}` : gDate;
+  const oMatch = lbl.match(/(?:@|vs\.?)\s*([A-Z]{2,4})/);
+  const oppCode = String(gm.opp || (oMatch ? oMatch[1] : 'OPP')).toUpperCase();
+  const oppName = TEAM_NAMES[oppCode] || oppCode;
+  const rptHeaderTitle = `MXC vs ${oppName} Analytic Game Report, ${ddmm}`;
+  document.title = rptHeaderTitle;
+  document.getElementById('advBoxLink').href = `boxscore.html?season=${curSzn}&game=${gId}`;
+
+  const gPoss = (b.sc.poss || []).filter(x => String(x.gid).replace(/^0+/, '') === gId.replace(/^0+/, ''));
+  const gShots = (b.sc.shots || []).filter(x => String(x.gid).replace(/^0+/, '') === gId.replace(/^0+/, ''));
+  const gFts = (b.sc.fts || []).filter(x => String(x.gid).replace(/^0+/, '') === gId.replace(/^0+/, ''));
+  const gTos = (b.sc.turnovers || []).filter(x => String(x.gid).replace(/^0+/, '') === gId.replace(/^0+/, ''));
+  const gEvts = (b.sc.events || []).filter(x => String(x.gid).replace(/^0+/, '') === gId.replace(/^0+/, ''));
+  const gBoxP = (b.sc.boxPlayers || []).filter(x => String(x.gid).replace(/^0+/, '') === gId.replace(/^0+/, ''));
+
+  const sideStats = side => {
+    const sh = gShots.filter(x => x.side === side), ft = gFts.filter(x => x.side === side), to = gTos.filter(x => x.side === side);
+    const bpSide = gBoxP.filter(x => x.side === side), bpOpp = gBoxP.filter(x => x.side !== side);
+    const fga = sh.length, fgm = sh.filter(x => x.made).length, fg3a = sh.filter(x => x.val === 3).length, fg3m = sh.filter(x => x.made && x.val === 3).length;
+    const fg2a = fga - fg3a, fg2m = fgm - fg3m, fta = ft.length, ftm = ft.filter(x => x.made).length;
+    const pts = fg2m * 2 + fg3m * 3 + ftm;
+    const oreb = bpSide.length ? bpSide.reduce((a, x) => a + Number(x.orb || 0), 0) : gPoss.filter(x => x.side === side && x.oreb).length;
+    const dreb = bpSide.length ? bpSide.reduce((a, x) => a + Number(x.drb || 0), 0) : Math.max(0, gPoss.filter(x => x.side !== side && !x.oreb).length - gTos.filter(t => t.side !== side).length);
+    const oppDreb = bpOpp.length ? bpOpp.reduce((a, x) => a + Number(x.drb || 0), 0) : gPoss.filter(x => x.side === side && !x.oreb).length;
+    const oppOreb = bpOpp.length ? bpOpp.reduce((a, x) => a + Number(x.orb || 0), 0) : gPoss.filter(x => x.side !== side && x.oreb).length;
+    const poss = Math.max(1, gPoss.filter(x => x.side === side).length || Math.round(fga + 0.44 * fta + to.length - oreb));
+    const ts2 = fg2a ? ((fg2m / fg2a) * 100).toFixed(1) : '0.0';
+    const ts3 = fg3a ? (((1.5 * fg3m) / fg3a) * 100).toFixed(1) : '0.0';
+    return { sh, fga, fgm, fg2m, fg2a, fg3m, fg3a, ftm, fta, pts, poss, oreb, dreb, ts2, ts3, efg: fga ? ((fgm + 0.5 * fg3m) / fga) * 100 : 0, tovPct: (to.length / poss) * 100, orebPct: (oreb + oppDreb) ? (oreb / (oreb + oppDreb)) * 100 : 0, drebPct: (dreb + oppOreb) ? (dreb / (dreb + oppOreb)) * 100 : 0, ftr: fga ? (fta / fga) * 100 : 0 };
+  };
+  const mS = sideStats('off'), oS = sideStats('def');
+  const maxP = Math.max(4, ...gPoss.map(x => Number(x.p || 4))), totalMins = 48 + Math.max(0, maxP - 4) * 5;
+  const qRows = Array.from({ length: maxP }, (_, i) => i + 1).map(q => ({ lbl: q <= 4 ? `Q${q}` : `OT${q - 4}`, mp: gPoss.filter(x => x.side === 'off' && Number(x.p) === q).reduce((a, x) => a + Number(x.pts || 0), 0), op: gPoss.filter(x => x.side === 'def' && Number(x.p) === q).reduce((a, x) => a + Number(x.pts || 0), 0) }));
+  const sznTms = (b.ex.teamGames || []).filter(x => x.szn === curSzn && String(x.date) <= gDate);
+  const poolTms = sznTms.length >= 10 ? sznTms : (b.ex.teamGames || []).filter(x => x.szn === curSzn);
+  const pctRank = (arr, val, hi = true) => arr.length ? Math.round((arr.filter(v => hi ? v <= val : v >= val).length / arr.length) * 100) : 50;
+  const ffCard = (lbl, val, pct) => `<div class="ff-box ${pct >= 70 ? 'hi' : pct <= 30 ? 'lo' : ''}"><div style="font-size:9px;color:#475569;">${lbl}</div><div style="font-size:15px;font-weight:700;">${val.toFixed(1)}%</div><div style="font-size:9px;color:#64748b;">${ord(pct)}</div></div>`;
+
+  const buildBoxRows = side => {
+    const officialSide = (gBoxP || []).filter(x => x.side === side);
+    const sidePoss = gPoss.filter(x => x.side === side), oppPoss = gPoss.filter(x => x.side !== side);
+    const sideShots = gShots.filter(x => x.side === side), sideFts = gFts.filter(x => x.side === side);
+    const sideTos = gTos.filter(x => x.side === side), oppTos = gTos.filter(x => x.side !== side);
+    const mxcPids = new Set((Array.isArray(b.sc.players) ? b.sc.players : Object.values(b.sc.players || {})).map(x => Number(x.id || x.pid)).filter(Boolean));
+    const isMxcPid = pid => mxcPids.has(Number(pid));
+    const sideEvts = gEvts.filter(e => e.side ? e.side === side : (side === 'off' ? isMxcPid(e.pid) : !isMxcPid(e.pid)));
+    const oppEvts = gEvts.filter(e => e.side ? e.side !== side : (side === 'off' ? !isMxcPid(e.pid) : isMxcPid(e.pid)));
+    const oppTotalPoss = Math.max(1, oppPoss.length);
+    const teamFga = sideShots.length, teamFgm = sideShots.filter(x => x.made).length;
+    const teamFta = sideFts.length, teamTov = sideTos.length;
+    const teamOrb = sideEvts.filter(e => String(e.type).toUpperCase() === 'OREB').length || sidePoss.reduce((s, x) => s + (x.oreb || 0), 0);
+    const teamDrb = sideEvts.filter(e => String(e.type).toUpperCase() === 'DREB').length || oppPoss.reduce((s, x) => s + (x.dreb || 0), 0);
+    const oppOrb = oppEvts.filter(e => String(e.type).toUpperCase() === 'OREB').length || oppPoss.reduce((s, x) => s + (x.oreb || 0), 0);
+    const oppDrb = oppEvts.filter(e => String(e.type).toUpperCase() === 'DREB').length || sidePoss.reduce((s, x) => s + (x.dreb || 0), 0);
+    const opp2pa = gShots.filter(x => x.side !== side && x.val === 2).length;
+    const playersMap = new Map();
+    const ensureP = (pid, fallbackName) => {
+      const id = Number(pid); if (!id) return null;
+      if (!playersMap.has(id)) playersMap.set(id, { id, name: fallbackName || b.names.get(id) || ('#' + id), possOn: 0, offPtsOn: 0, defPtsOn: 0, pts: 0, fgm: 0, fga: 0, fg3m: 0, fg3a: 0, ftm: 0, fta: 0, ast: 0, tov: 0, stl: 0, blk: 0, orb: 0, drb: 0, pm: null, teamFgaOn: 0, teamFtaOn: 0, teamTovOn: 0, oppPossOn: 0 });
+      else if (fallbackName && playersMap.get(id).name.startsWith('#')) playersMap.get(id).name = fallbackName;
+      return playersMap.get(id);
+    };
+    const allGamePoss = gPoss.slice().sort((a, x) => (a.gord || 0) - (x.gord || 0));
+    const totalGamePoss = Math.max(1, allGamePoss.length);
+    if (side === 'off') {
+      for (const ps of allGamePoss) {
+        for (const pid of (Array.isArray(ps.on) ? ps.on : [])) {
+          const p = ensureP(pid); if (!p) continue; p.possOn += 1;
+          if (ps.side === 'off') p.offPtsOn += (ps.pts || 0); else { p.defPtsOn += (ps.pts || 0); p.oppPossOn += 1; }
+        }
+      }
+    }
+    for (const sh of sideShots) {
+      const p = ensureP(sh.pid, sh.shooter); if (!p) continue; p.fga += 1;
+      if (sh.made) { p.fgm += 1; p.pts += sh.val; }
+      if (sh.val === 3) { p.fg3a += 1; if (sh.made) p.fg3m += 1; }
+      if (side === 'off' && Array.isArray(sh.on)) for (const oid of sh.on) { const op = ensureP(oid); if (op) op.teamFgaOn += 1; }
+    }
+    for (const ft of sideFts) {
+      const p = ensureP(ft.pid); if (!p) continue; p.fta += 1; if (ft.made) { p.ftm += 1; p.pts += 1; }
+      if (side === 'off' && Array.isArray(ft.on)) for (const oid of ft.on) { const op = ensureP(oid); if (op) op.teamFtaOn += 1; }
+    }
+    for (const to of sideTos) {
+      const p = ensureP(to.pid, to.player); if (p) p.tov += 1;
+      if (side === 'off' && Array.isArray(to.on)) for (const oid of to.on) { const op = ensureP(oid); if (op) op.teamTovOn += 1; }
+    }
+    if (side === 'def') { for (const oto of oppTos) if (oto.spid) { const sp = ensureP(oto.spid, oto.stealer); if (sp) sp.stl += 1; } }
+    for (const ev of sideEvts) {
+      const p = ensureP(ev.pid); if (!p) continue; const t = String(ev.type || '').toUpperCase();
+      if (t === 'AST') p.ast += 1; else if (t === 'OREB') p.orb += 1; else if (t === 'DREB') p.drb += 1; else if (t === 'BLK') p.blk += 1; else if (t === 'STL') p.stl += 1;
+    }
+    const rawList = Array.from(playersMap.values());
+    const rawWeightSum = side === 'def' ? Math.max(1, rawList.reduce((acc, q) => acc + Math.max(1, q.fga + q.fta * 0.44 + q.tov + q.pts * 0.35), 0)) : 1;
+    return rawList.filter(p => p.possOn > 0 || p.fga > 0 || p.fta > 0 || p.tov > 0 || p.ast > 0 || p.orb > 0 || p.drb > 0).map(p => {
+      const defW = Math.max(1, p.fga + p.fta * 0.44 + p.tov + p.pts * 0.35);
+      const offRec = officialSide.find(o => Number(o.pid) === Number(p.id));
+      if (offRec) { p.ast = offRec.ast; p.orb = offRec.orb; p.drb = offRec.drb; p.stl = offRec.stl; p.blk = offRec.blk; p.pm = offRec.pm; p.pts = offRec.pts; p.fgm = offRec.fgm; p.fga = offRec.fga; p.fg3m = offRec.fg3m; p.fg3a = offRec.fg3a; p.ftm = offRec.ftm; p.fta = offRec.fta; p.tov = offRec.tov; if (offRec.name) p.name = offRec.name; }
+      const min = (offRec && offRec.min > 0) ? offRec.min : (side === 'off' ? Math.max(1, Math.round((p.possOn / totalGamePoss) * totalMins)) : Math.min(44, Math.max(5, Math.round((defW / rawWeightSum) * (totalMins * 5)))));
+      const onFloorShare = Math.min(1, Math.max(0.03, min / totalMins)), fg2m = p.fgm - p.fg3m, fg2a = p.fga - p.fg3a;
+      const tsa = p.fga + 0.44 * p.fta, ts = tsa ? ((p.pts / (2 * tsa)) * 100).toFixed(0) + '%' : '&mdash;';
+      const tmFga = p.teamFgaOn || Math.max(1, teamFga * onFloorShare), tmFta = p.teamFtaOn || Math.max(1, teamFta * onFloorShare), tmTov = p.teamTovOn || Math.max(1, teamTov * onFloorShare);
+      const usgDen = tmFga + 0.44 * tmFta + tmTov, usg = usgDen ? (((p.fga + 0.44 * p.fta + p.tov) / usgDen) * 100).toFixed(1) + '%' : '&mdash;';
+      const indivPoss = p.fga + 0.44 * p.fta + p.tov - p.orb * 0.5, ortg = indivPoss > 0.5 ? (((p.pts + p.ast * 1.5) / indivPoss) * 100).toFixed(0) : '&mdash;';
+      const hasEv = side === 'off' || Boolean(offRec);
+      const orbCh = (teamOrb + oppDrb) * onFloorShare, drbCh = (teamDrb + oppOrb) * onFloorShare;
+      const orPct = (hasEv && orbCh > 0.5) ? ((p.orb / orbCh) * 100).toFixed(0) + '%' : '&mdash;';
+      const drPct = (hasEv && drbCh > 0.5) ? ((p.drb / drbCh) * 100).toFixed(0) + '%' : '&mdash;';
+      const oppPOn = p.oppPossOn || Math.max(1, oppTotalPoss * onFloorShare);
+      const stlPct = hasEv ? ((p.stl / oppPOn) * 100).toFixed(1) + '%' : '&mdash;';
+      const blkPct = (hasEv && opp2pa * onFloorShare > 0.5) ? ((p.blk / (opp2pa * onFloorShare)) * 100).toFixed(1) + '%' : '&mdash;';
+      const pm = p.pm != null ? p.pm : (side === 'off' ? (p.offPtsOn - p.defPtsOn) : null);
+      const pmStr = pm == null ? '&mdash;' : (pm > 0 ? '<span style="color:#3FCF5C;">+' + pm + '</span>' : pm < 0 ? '<span style="color:#f87171;">' + pm + '</span>' : '0');
+      return { min, pts: p.pts, html: '<tr><td style="font-weight:700;">' + fmtShort(p.name) + '</td><td>' + min + '</td><td>' + usg + '</td><td>' + ortg + '</td><td>' + ts + '</td><td>' + p.ast + ':' + p.tov + '</td><td>' + orPct + '</td><td>' + drPct + '</td><td>' + stlPct + '</td><td>' + blkPct + '</td><td>' + fg2m + '-' + fg2a + '</td><td>' + p.fg3m + '-' + p.fg3a + '</td><td>' + p.ftm + '-' + p.fta + '</td><td>' + pmStr + '</td></tr>' };
+    }).sort((a, x) => x.min - a.min || x.pts - a.pts).map(x => x.html).join('');
+  };
+
+const ctxCalc = (arr, tot) => {
+    const fga = arr.length, fgm = arr.filter(x => x.made).length, fg3m = arr.filter(x => x.made && x.val === 3).length, astd = arr.filter(x => x.made && x.astd).length;
+    return {
+      ma: fgm + '-' + fga,
+      efg: fga ? (((fgm + 0.5 * fg3m) / fga) * 100).toFixed(1) + '%' : '&mdash;',
+      sh: tot ? ((fga / tot) * 100).toFixed(1) + '%' : '&mdash;',
+      ast: fgm ? ((astd / fgm) * 100).toFixed(1) + '%' : '&mdash;'
+    };
+  };
+  const ctxRows = [
+    ['All Field Goals', () => true],
+    ['Dunks', x => /dunk/i.test(x.sub || x.act || '')],
+    ['At the Rim (<=4 ft)', x => Number(x.dist || 99) <= 4],
+    ['Other 2-PT (Mid)', x => x.val !== 3 && Number(x.dist || 99) > 4],
+    ['3-Pt Jumpers', x => x.val === 3],
+    ['Transition / Early Clock', x => x.clk === 'early'],
+    ['Half-Court', x => x.clk !== 'early'],
+    ['2nd Chance', x => !!x.oreb]
+  ].map(([lbl, fn]) => {
+    const mc = ctxCalc(mS.sh.filter(fn), mS.fga), oc = ctxCalc(oS.sh.filter(fn), oS.fga);
+    return '<tr><td style="font-weight:700;">' + lbl + '</td><td>' + mc.ma + '</td><td>' + mc.efg + '</td><td>' + mc.sh + '</td><td>' + mc.ast + '</td><td style="border-left:1px solid #334155;">' + oc.ma + '</td><td>' + oc.efg + '</td><td>' + oc.sh + '</td><td>' + oc.ast + '</td></tr>';
+  }).join('');
+
+  const zoneDefs = [
+    ['Restricted Area (<=4 ft)', x => x.val !== 3 && Number(x.dist || 99) <= 4],
+    ['In The Paint (Non-RA)', x => x.val !== 3 && Number(x.dist || 99) > 4 && Number(x.dist || 99) <= 14],
+    ['Mid-Range (15+ ft 2PT)', x => x.val !== 3 && Number(x.dist || 99) > 14],
+    ['Corner 3-Pointers', x => x.val === 3 && Math.abs(Number(x.x || 0)) >= 215 && Number(x.y || 0) <= 92],
+    ['Above the Break 3', x => x.val === 3 && !(Math.abs(Number(x.x || 0)) >= 215 && Number(x.y || 0) <= 92)]
+  ];
+  const zoneRows = zoneDefs.map(([lbl, fn]) => {
+    const mc = ctxCalc(mS.sh.filter(fn), mS.fga), oc = ctxCalc(oS.sh.filter(fn), oS.fga);
+    return '<tr><td style="font-weight:700;">' + lbl + '</td><td>' + mc.ma + '</td><td>' + mc.efg + '</td><td>' + mc.sh + '</td><td>' + mc.ast + '</td><td style="border-left:1px solid #334155;">' + oc.ma + '</td><td>' + oc.efg + '</td><td>' + oc.sh + '</td><td>' + oc.ast + '</td></tr>';
+  }).join('');
+
+  document.getElementById('page1').innerHTML = wmLayer + 
+    '<div class="rpt-title">' + rptHeaderTitle + '</div>'
+    + '<div class="hdr-grid">'
+    + '<div style="text-align:center;"><div style="font-size:16px;color:var(--yellow);font-weight:700;">Mexico City Capitanes</div><div style="font-size:32px;font-weight:700;color:var(--yellow);">' + mS.pts + '</div></div>'
+    + '<div style="text-align:center;"><div style="font-size:12px;color:#e5e7eb;font-weight:700;margin-bottom:3px;">' + gDate + '</div>'
+    + '<table style="font-size:10px;margin:0 auto;"><thead><tr><th></th>' + qRows.map(q => '<th>' + q.lbl + '</th>').join('') + '</tr></thead>'
+    + '<tbody><tr><td>MXC</td>' + qRows.map(q => '<td>' + q.mp + '</td>').join('') + '</tr>'
+    + '<tr><td>' + oppCode + '</td>' + qRows.map(q => '<td>' + q.op + '</td>').join('') + '</tr></tbody></table>'
+    + '<div style="font-size:10px;color:var(--muted);margin-top:3px;">' + mS.poss + ' POSS &middot; Pace: ' + ((mS.poss + oS.poss) / 2).toFixed(1) + '</div></div>'
+    + '<div style="text-align:center;"><div style="font-size:16px;color:#38bdf8;font-weight:700;">' + oppName + '</div><div style="font-size:32px;font-weight:700;color:#38bdf8;">' + oS.pts + '</div></div>'
+    + '</div>'
+    + '<div class="ff-grid">'
+    + '<div class="ff-row">' + ffCard('EFG%', mS.efg, pctRank(poolTms.map(x => x.efg), mS.efg, true)) + ffCard('TOV%', mS.tovPct, pctRank(poolTms.map(x => x.tovPct), mS.tovPct, false)) + ffCard('OREB%', mS.orebPct, pctRank(poolTms.map(x => x.orebPct ?? 28), mS.orebPct, true)) + ffCard('FTR%', mS.ftr, pctRank(poolTms.map(x => x.ftr), mS.ftr, true)) + '</div>'
+    + '<div class="ff-row">' + ffCard('EFG%', oS.efg, pctRank(poolTms.map(x => x.efg), oS.efg, true)) + ffCard('TOV%', oS.tovPct, pctRank(poolTms.map(x => x.tovPct), oS.tovPct, false)) + ffCard('OREB%', oS.orebPct, pctRank(poolTms.map(x => x.orebPct ?? 28), oS.orebPct, true)) + ffCard('FTR%', oS.ftr, pctRank(poolTms.map(x => x.ftr), oS.ftr, true)) + '</div>'
+    + '</div>'
+    + '<div class="ff-grid">'
+    + '<div class="sub-bar" style="font-size:10.5px;line-height:1.35;"><span>2PM-2PA: ' + mS.fg2m + '-' + mS.fg2a + ' &middot; 2PT TS%: ' + mS.ts2 + '%<br>3PM-3PA: ' + mS.fg3m + '-' + mS.fg3a + ' &middot; 3PT TS%: ' + mS.ts3 + '%</span><span style="text-align:right;">3PAr: ' + (mS.fga ? ((mS.fg3a / mS.fga) * 100).toFixed(1) : '0.0') + '%<br>FTr: ' + mS.ftr.toFixed(1) + '%</span></div>'
+    + '<div class="sub-bar" style="font-size:10.5px;line-height:1.35;"><span>2PM-2PA: ' + oS.fg2m + '-' + oS.fg2a + ' &middot; 2PT TS%: ' + oS.ts2 + '%<br>3PM-3PA: ' + oS.fg3m + '-' + oS.fg3a + ' &middot; 3PT TS%: ' + oS.ts3 + '%</span><span style="text-align:right;">3PAr: ' + (oS.fga ? ((oS.fg3a / oS.fga) * 100).toFixed(1) : '0.0') + '%<br>FTr: ' + oS.ftr.toFixed(1) + '%</span></div>'
+    + '</div>'
+    + '<div class="courts">' + drawCourtSvg(mS.sh) + drawCourtSvg(oS.sh) + '</div>'
+    + '<div class="boxes">'
+    + '<table><thead><tr><th>MXC Player</th><th>MIN</th><th>USG%</th><th>ORTG</th><th>TS%</th><th>AST:TOV</th><th>OR%</th><th>DR%</th><th>STL%</th><th>BLK%</th><th>2PT</th><th>3PT</th><th>FT</th><th>+/-</th></tr></thead><tbody>' + buildBoxRows('off') + '</tbody></table>'
+    + '<table><thead><tr><th>' + oppCode + ' Player</th><th>MIN</th><th>USG%</th><th>ORTG</th><th>TS%</th><th>AST:TOV</th><th>OR%</th><th>DR%</th><th>STL%</th><th>BLK%</th><th>2PT</th><th>3PT</th><th>FT</th><th>+/-</th></tr></thead><tbody>' + buildBoxRows('def') + '</tbody></table>'
+    + '</div>'
+    + '<div class="sec-hdr">Play-by-Play Shot &amp; Context Breakdown</div>'
+    + '<table style="margin-bottom:8px;"><thead><tr><th>Split / Context</th><th>MXC FGM-A</th><th>eFG%</th><th>Share</th><th>AST%</th><th style="border-left:1px solid #334155;">' + oppCode + ' FGM-A</th><th>eFG%</th><th>Share</th><th>AST%</th></tr></thead><tbody>' + ctxRows + '</tbody></table>'
+    + '<div class="sec-hdr">Spatial Shooting Zone Breakdown</div>'
+    + '<table><thead><tr><th>Court Zone</th><th>MXC FGM-A</th><th>eFG%</th><th>Share</th><th>AST%</th><th style="border-left:1px solid #334155;">' + oppCode + ' FGM-A</th><th>eFG%</th><th>Share</th><th>AST%</th></tr></thead><tbody>' + zoneRows + '</tbody></table>';
+
+  renderPages2And3(b, gId, gDate, oppCode, gPoss, mS, oS);
+}
+function renderPages2And3(b, gId, gDate, oppCode, gPoss, mS, oS) {
+  const allGames = b.sc.games || [];
+  const validGids = new Set(allGames.filter(g => String(g.date || '') <= gDate).map(g => String(g.id || g.gid)));
+  const sznPossToDate = (b.sc.poss || []).filter(x => validGids.has(String(x.gid)));
+  const chrono = gPoss.slice().sort((a, x) => (Number(a.p || 1) - Number(x.p || 1)) || (Number(a.gord || 0) - Number(x.gord || 0)));
+  const maxP = Math.max(4, ...chrono.map(x => Number(x.p || 4))), totalMins = 48 + Math.max(0, maxP - 4) * 5;
+  const qCnt = new Map(); chrono.forEach(x => qCnt.set(Number(x.p || 1), (qCnt.get(Number(x.p || 1)) || 0) + 1));
+  const qSeen = new Map(); let ms = 0, os = 0, lc = 0, prevL = 0;
+  const pts = [{ pct: 0, mxc: 0, opp: 0, diff: 0, clock: 'Q1 12:00' }];
+  chrono.forEach(ps => {
+    const pv = Math.max(0, Math.min(4, Number(ps.pts || 0))), pN = Number(ps.p || 1);
+    if (ps.side === 'off') ms += pv; else os += pv;
+    const curL = ms > os ? 1 : os > ms ? -1 : prevL;
+    if (prevL !== 0 && curL !== prevL && ms !== os) lc += 1;
+    if (curL !== 0) prevL = curL;
+    const seen = (qSeen.get(pN) || 0) + 1; qSeen.set(pN, seen);
+    const rel = seen / Math.max(1, qCnt.get(pN) || 1), rem = Math.max(0, Math.round((pN <= 4 ? 720 : 300) * (1 - rel)));
+    const clk = `${Math.floor(rem / 60)}:${String(rem % 60).padStart(2, '0')}`, qStart = pN <= 4 ? (pN - 1) * 12 : 48 + (pN - 5) * 5;
+    pts.push({ pct: ((qStart + rel * (pN <= 4 ? 12 : 5)) / totalMins) * 100, mxc: ms, opp: os, diff: ms - os, clock: `${pN <= 4 ? 'Q' + pN : 'OT' + (pN - 4)} ${clk}` });
+  });
+
+  const W = 860, H = 145, pL = 14, pR = 34, pT = 10, pB = 18, pw = W - pL - pR, ph = H - pT - pB;
+  const yMax = Math.max(125, Math.ceil(Math.max(ms, os, 25) / 25) * 25);
+  const toX = v => pL + (v / 100) * pw, toY = v => pT + ((yMax - v) / yMax) * ph;
+  const mPath = pts.map((d, i) => `${i ? 'L' : 'M'} ${toX(d.pct).toFixed(1)} ${toY(d.mxc).toFixed(1)}`).join(' ');
+  const oPath = pts.map((d, i) => `${i ? 'L' : 'M'} ${toX(d.pct).toFixed(1)} ${toY(d.opp).toFixed(1)}`).join(' ');
+  const yGrid = Array.of(0, 25, 50, 75, 100, 125).filter(v => v <= yMax).map(v => `<line x1="${pL}" y1="${toY(v).toFixed(1)}" x2="${W - pR}" y2="${toY(v).toFixed(1)}" stroke="#1e293b" stroke-dasharray="2,3"/><text x="${W - pR + 6}" y="${(toY(v) + 3).toFixed(1)}" fill="#9ca3af" font-size="9" font-family="Oswald">${v}</text>`).join('');
+
+  const inf = Array.of(0); let anc = 0, pk = 0, tr = 0;
+  for (let i = 1; i < pts.length; i++) {
+    const d = pts[i].diff, qChanged = pts[i].clock.slice(0, 2) !== pts[i - 1].clock.slice(0, 2);
+    if (d > pts[pk].diff) pk = i; if (d < pts[tr].diff) tr = i;
+    if (qChanged && (i - 1) > anc) { inf.push(i - 1); anc = i - 1; pk = i; tr = i; }
+    else if ((pts[pk].diff - pts[anc].diff) >= 6 && (pts[pk].diff - d) >= 5 && pk > anc) { inf.push(pk); anc = pk; tr = i; }
+    else if ((pts[anc].diff - pts[tr].diff) >= 6 && (d - pts[tr].diff) >= 5 && tr > anc) { inf.push(tr); anc = tr; pk = i; }
+  }
+  if (inf[inf.length - 1] !== pts.length - 1) inf.push(pts.length - 1);
+  const runs = [];
+  for (let i = 1; i < inf.length; i++) {
+    const a = pts[inf[i - 1]], z = pts[inf[i]];
+    runs.push({ span: a.clock + ' &ndash; ' + z.clock, sPct: a.pct, ePct: z.pct, mp: z.mxc - a.mxc, op: z.opp - a.opp, end: z.diff });
+  }
+  let rbIdx = 0;
+  const runBands = runs.map(r => {
+    const swing = r.mp - r.op;
+    if (Math.abs(swing) < 6) return '';
+    const x1 = toX(r.sPct), x2 = toX(r.ePct), w = Math.max(4, x2 - x1), mid = Math.min(W - pR - 28, Math.max(pL + 28, (x1 + x2) / 2));
+    const by = (rbIdx % 2 === 0) ? (pT + 2) : (pT + 18); rbIdx += 1;
+    const isMxc = swing > 0, col = isMxc ? '#3b82f6' : '#ef4444';
+    const tag = isMxc ? ('MXC ' + r.mp + '-' + r.op) : (oppCode + ' ' + r.op + '-' + r.mp);
+    return '<rect x="' + x1.toFixed(1) + '" y="' + pT + '" width="' + w.toFixed(1) + '" height="' + ph + '" fill="' + col + '" fill-opacity="0.14"/>'
+      + '<rect x="' + (mid - 26).toFixed(1) + '" y="' + by + '" width="52" height="13" rx="2" fill="' + (isMxc ? '#1631FF' : '#991b1b') + '" stroke="' + (isMxc ? '#FBBF24' : '#fca5a5') + '" stroke-width="0.7"/>'
+      + '<text x="' + mid.toFixed(1) + '" y="' + (by + 9.5) + '" fill="#fff" font-size="8" font-weight="700" font-family="Oswald" text-anchor="middle">' + tag + '</text>';
+  }).join('');
+  const qDivs = Array.from({ length: maxP }, (_, qi) => qi + 1).map(q => {
+    const sMin = q <= 4 ? (q - 1) * 12 : 48 + (q - 5) * 5, qMin = q <= 4 ? 12 : 5;
+    const x = toX((sMin / totalMins) * 100), mid = toX(((sMin + qMin / 2) / totalMins) * 100);
+    const lbl = q === 1 ? '1st' : q === 2 ? '2nd' : q === 3 ? '3rd' : q === 4 ? '4th' : ('OT' + (q - 4));
+    return (q > 1 ? '<line x1="' + x.toFixed(1) + '" y1="' + pT + '" x2="' + x.toFixed(1) + '" y2="' + (H - pB) + '" stroke="#334155" stroke-dasharray="2,3"/>' : '')
+      + '<text x="' + mid.toFixed(1) + '" y="' + (H - 5) + '" fill="#9ca3af" font-size="9.5" font-family="Oswald" text-anchor="middle">' + lbl + '</text>';
+  }).join('');
+
+  // Season-to-date Duo & Trio baselines + Game Duos, Trios, Quads
+  const buildUnitStats = possArr => {
+    const dM = new Map(), tM = new Map(), qM = new Map(), u5M = new Map();
+    possArr.forEach(ps => {
+      const ids = [...new Set((Array.isArray(ps.on) ? ps.on : []).map(Number).filter(Boolean))].sort((a, x) => a - x);
+      if (ids.length < 4) return;
+      const pv = Math.max(0, Math.min(4, Number(ps.pts || 0))), off = ps.side === 'off';
+      const add = (m, arr) => {
+        const k = arr.join(',');
+        if (!m.has(k)) m.set(k, { ids: arr, poss: 0, offP: 0, defP: 0, pf: 0, pa: 0 });
+        const u = m.get(k); u.poss += 1;
+        if (off) { u.offP += 1; u.pf += pv; } else { u.defP += 1; u.pa += pv; }
+      };
+      if (ids.length === 5) add(u5M, ids);
+      for (let i = 0; i < ids.length; i++) {
+        for (let j = i + 1; j < ids.length; j++) { add(dM, [ids[i], ids[j]]); for (let k = j + 1; k < ids.length; k++) add(tM, [ids[i], ids[j], ids[k]]); }
+        const q = ids.filter((_, idx) => idx !== i); if (q.length === 4) add(qM, q);
+      }
+    });
+    const fin = m => {
+      const out = new Map();
+      m.forEach((u, k) => {
+        const offR = u.offP > 0 ? (u.pf / u.offP) * 100 : 0;
+        const defR = u.defP > 0 ? (u.pa / u.defP) * 100 : 0;
+        out.set(k, { ...u, offR, defR, net: offR - defR });
+      });
+      return out;
+    };
+    return { dM: fin(dM), tM: fin(tM), qM: fin(qM), u5M: fin(u5M) };
+  };
+  const gmU = buildUnitStats(chrono), sznU = buildUnitStats(sznPossToDate);
+  const rankU = (m, minP) => Array.from(m.values()).filter(u => u.poss >= minP).sort((a, x) => x.net - a.net);
+  const duos = rankU(gmU.dM, 24), trios = rankU(gmU.tM, 20);
+  const quads = Array.from(gmU.qM.values()).filter(u => u.poss >= 8).sort((a, x) => x.poss - a.poss || x.net - a.net);
+  const lineups5 = Array.from(gmU.u5M.values());
+  const tot5Poss = Math.max(1, lineups5.reduce((a, u) => a + u.poss, 0));
+  const wastePoss = lineups5.filter(u => u.poss <= 3).reduce((a, u) => a + u.poss, 0);
+  const wasteNum = (wastePoss / tot5Poss) * 100;
+  const wastePct = wasteNum.toFixed(1);
+  const sustPct = (100 - wasteNum).toFixed(1);
+
+  const parseHtIn = h => { const m = String(h || '').match(/^(\d+)-(\d+)$/); return m ? (Number(m[1]) * 12 + Number(m[2])) : Number(h || 0); };
+  const mxById = new Map((b.mx.players || []).map(x => [Number(x.PLAYER_ID), x]));
+  const idxVals = Object.values(b.pIdx || {});
+  const avgOf = arr => arr.length ? (arr.reduce((a, x) => a + x, 0) / arr.length) : null;
+  const lgAge = avgOf(idxVals.map(x => Number(x.stats?.age || 0)).filter(n => n > 15));
+  const lgHt = avgOf(idxVals.map(x => parseHtIn(x.height)).filter(n => n > 60));
+  const lgWt = avgOf(idxVals.map(x => Number(x.weight || 0)).filter(n => n > 130));
+  const ageV = [], htV = [], wtV = [];
+  chrono.forEach(ps => (Array.isArray(ps.on) ? ps.on : []).forEach(id => {
+    const rec = (b.pIdx || {})[String(id)] || {}, mxP = mxById.get(Number(id)) || {};
+    const a = Number(mxP.AGE || rec.stats?.age || 0), h = parseHtIn(rec.height), w = Number(rec.weight || 0);
+    if (a > 15) ageV.push(a); if (h > 60) htV.push(h); if (w > 130) wtV.push(w);
+  }));
+  const gAge = avgOf(ageV), gHt = avgOf(htV), gWt = avgOf(wtV);
+  const fmtDelta = (v, lgV, u) => (v && lgV) ? `${v.toFixed(1)}${u} (${v - lgV >= 0 ? '+' : ''}${(v - lgV).toFixed(1)} vs lg)` : (v ? `${v.toFixed(1)}${u}` : 'N/A');
+
+  // Guard/Big Duo classifier using player height (Guard <= 77", Big >= 80")
+  const isGuard = id => { const h = parseHtIn(((b.pIdx || {})[String(id)] || {}).height); return h > 0 && h <= 77; };
+  const isBig = id => { const h = parseHtIn(((b.pIdx || {})[String(id)] || {}).height); return h >= 80; };
+  const gbDuos = duos.filter(u => (isGuard(u.ids[0]) && isBig(u.ids[1])) || (isBig(u.ids[0]) && isGuard(u.ids[1])));
+
+  const slotCard = (lbl, u, sznMap, metric, isGood) => {
+    const col = isGood ? '#22c55e' : '#ef4444';
+    if (!u || !Array.isArray(u.ids)) return `<div style="background:#080c14;border:1px solid #1e293b;border-radius:4px;padding:6px;text-align:center;"><div style="font-size:9px;color:#9ca3af;text-transform:uppercase;">${lbl}</div><div style="font-size:11px;color:#64748b;margin-top:3px;">Below min. poss</div></div>`;
+    const su = sznMap.get(u.ids.join(','));
+    const names = u.ids.map(id => fmtShort(b.names.get(id) || ('#' + id))).join(' / ');
+    const val = metric === 'off' ? `${u.offR.toFixed(1)} ORtg` : metric === 'def' ? `${u.defR.toFixed(1)} DRtg` : `${u.net >= 0 ? '+' : ''}${u.net.toFixed(1)} Net`;
+    const sznVal = !su ? '' : metric === 'off' ? `Szn: ${su.offR.toFixed(1)} ORtg (${su.poss}p)` : metric === 'def' ? `Szn: ${su.defR.toFixed(1)} DRtg (${su.poss}p)` : `Szn: ${su.net >= 0 ? '+' : ''}${su.net.toFixed(1)} Net (${su.poss}p)`;
+    return `<div style="background:#080c14;border:1px solid #1e293b;border-radius:4px;padding:6px 5px;text-align:center;">
+      <div style="font-size:9px;color:#9ca3af;letter-spacing:0.4px;text-transform:uppercase;margin-bottom:3px;">${lbl}</div>
+      <div style="font-size:10.5px;font-weight:700;color:#f3f4f6;margin:2px 0;line-height:1.2;">${names}</div>
+      <div style="font-size:13px;font-weight:700;color:${col};line-height:1.15;">${val} <span style="font-size:10px;font-weight:500;">(${u.poss}p)</span></div>
+      ${sznVal ? `<div style="font-size:9.5px;color:#9ca3af;margin-top:2px;">${sznVal}</div>` : ''}
+    </div>`;
+  };
+
+  const triosOffBest = trios.slice().sort((a, x) => x.offR - a.offR)[0];
+  const triosDefBest = trios.slice().sort((a, x) => a.defR - x.defR)[0];
+  const triosOffWorst = trios.slice().sort((a, x) => a.offR - x.offR)[0];
+  const triosDefWorst = trios.slice().sort((a, x) => x.defR - a.defR)[0];
+
+  // Individual On/Off Court Impact Table (min. 20 total possessions)
+  const onOffRows = Array.from(b.names.entries()).map(([pid, full]) => {
+    let onP = 0, onPf = 0, onPa = 0, offP = 0, offPf = 0, offPa = 0;
+    chrono.forEach(ps => {
+      const on = Array.isArray(ps.on) && ps.on.map(Number).includes(pid);
+      const pv = Math.max(0, Math.min(4, Number(ps.pts || 0))), off = ps.side === 'off';
+      if (on) { onP += 1; if (off) onPf += pv; else onPa += pv; }
+      else { offP += 1; if (off) offPf += pv; else offPa += pv; }
+    });
+    if (onP < 20) return null;
+    const onO = (onPf / Math.max(1, onP / 2)) * 100, onD = (onPa / Math.max(1, onP / 2)) * 100, onNet = onO - onD;
+    const offNet = offP >= 8 ? (((offPf - offPa) / Math.max(1, offP / 2)) * 100) : null;
+    const swing = offNet != null ? (onNet - offNet) : null;
+    return { name: fmtShort(full), onP, onO, onD, onNet, offNet, swing };
+  }).filter(Boolean).sort((a, x) => (x.swing ?? x.onNet) - (a.swing ?? a.onNet)).map(r => {
+    const cNet = r.onNet >= 0 ? '#22c55e' : '#ef4444';
+    const cSw = r.swing == null ? '#9ca3af' : r.swing >= 0 ? '#22c55e' : '#ef4444';
+    return `<tr><td style="font-weight:700;">${r.name}</td><td>${r.onP}</td><td>${r.onO.toFixed(1)}</td><td>${r.onD.toFixed(1)}</td><td style="color:${cNet};font-weight:700;">${r.onNet >= 0 ? '+' : ''}${r.onNet.toFixed(1)}</td><td>${r.offNet != null ? ((r.offNet >= 0 ? '+' : '') + r.offNet.toFixed(1)) : '&mdash;'}</td><td style="color:${cSw};font-weight:700;">${r.swing != null ? ((r.swing >= 0 ? '+' : '') + r.swing.toFixed(1)) : '&mdash;'}</td></tr>`;
+  }).join('');
+
+  // Exact 1:1 Boxscore.html Insights Engine (G League + Season Z-Scores, On/Off Shifts, & 5-Season Extremes)
+  const zInfo = (pool, val) => {
+    const clean = (pool || []).filter(v => v != null && !Number.isNaN(v));
+    if (clean.length < 2 || val == null || Number.isNaN(val)) return null;
+    const mean = clean.reduce((a, x) => a + x, 0) / clean.length;
+    const sd = Math.sqrt(clean.reduce((a, x) => a + Math.pow(x - mean, 2), 0) / clean.length);
+    return sd > 0.01 ? { mean, sd, z: (val - mean) / sd } : null;
+  };
+  const candidates = [];
+  const addZ = (zObj, tag, color, body, minZ) => { if (zObj && Math.abs(zObj.z) >= (minZ || 1.25)) candidates.push({ score: Math.abs(zObj.z) * 15, tag, color, body }); };
+  const isRimSh = x => /dunk|layup|tip|hook/i.test(x.sub || '') || Number(x.dist || 99) <= 4;
+
+  const allExtTms = b.ex.teamGames || [];
+  const sznMxcLogs = allExtTms.filter(x => x.szn === curSzn && x.tm === 'MXC');
+  const gOrtg = (ms / Math.max(1, mS.poss)) * 100, gDrtg = (os / Math.max(1, oS.poss)) * 100;
+  const zOrtg = zInfo(sznMxcLogs.map(x => x.ortg), gOrtg), zDrtg = zInfo(sznMxcLogs.map(x => x.drtg), gDrtg);
+
+  const gRim = mS.sh.filter(isRimSh), g3s = mS.sh.filter(x => x.val === 3);
+  const gC3 = g3s.filter(x => Math.abs(Number(x.x || 0)) >= 215 && Number(x.y || 0) <= 92);
+  const gEarly = mS.sh.filter(x => x.clk === 'early'), gLate = mS.sh.filter(x => x.clk === 'late');
+  const gRimShare = (gRim.length / Math.max(1, mS.fga)) * 100, g3Par = (g3s.length / Math.max(1, mS.fga)) * 100;
+  const gCornerRate = g3s.length ? (gC3.length / g3s.length) * 100 : null;
+  const gEarlyRate = (gEarly.length / Math.max(1, mS.fga)) * 100, gLateRate = (gLate.length / Math.max(1, mS.fga)) * 100;
+  const mAvgDist = mS.sh.length ? (mS.sh.reduce((a, x) => a + Number(x.dist || 0), 0) / mS.sh.length) : 0;
+  const oAvgDist = oS.sh.length ? (oS.sh.reduce((a, x) => a + Number(x.dist || 0), 0) / oS.sh.length) : 0;
+  const mTos = (b.sc.turnovers || []).filter(x => String(x.gid) === gId && x.side === 'off');
+  const mLiveTo = mTos.filter(x => Number(x.live) === 1).length, mDeadTo = mTos.length - mLiveTo;
+  const gLiveRate = (mLiveTo / Math.max(1, mS.poss)) * 100;
+
+  const sMxcSh = (b.sc.shots || []).filter(x => x.side === 'off');
+  const s3All = sMxcSh.filter(x => x.val === 3);
+  const sRimShare = sMxcSh.length ? (sMxcSh.filter(isRimSh).length / sMxcSh.length) * 100 : gRimShare;
+  const s3Par = sMxcSh.length ? (s3All.length / sMxcSh.length) * 100 : g3Par;
+  const sCornerRate = s3All.length ? (s3All.filter(x => Math.abs(Number(x.x || 0)) >= 215 && Number(x.y || 0) <= 92).length / s3All.length) * 100 : (gCornerRate || 0);
+
+  const lgTms = Array.isArray(b.lg.teams) ? b.lg.teams : Object.values(b.lg.teams || {});
+  const lgRimPool = lgTms.map(tm => Number((tm.offStats || {}).rimFreq || (tm.offStats || {}).rimShare || tm.rimFreq || 0)).filter(v => v > 0);
+  const lg3ParPool = lgTms.map(tm => Number((tm.offStats || {}).threePar || tm.threePar || 0)).filter(v => v > 0);
+  const lgRimShare = lgRimPool.length ? (lgRimPool.reduce((a, x) => a + x, 0) / lgRimPool.length) : sRimShare;
+  const lg3Par = lg3ParPool.length ? (lg3ParPool.reduce((a, x) => a + x, 0) / lg3ParPool.length) : s3Par;
+  const zLgRim = zInfo(lgRimPool, gRimShare), zLg3Par = zInfo(lg3ParPool, g3Par);
+
+  const rimPool = [], threePool = [], cornerPool = [], earlyPool = [], latePool = [], distPool = [], livePool = [], sustPool = [];
+  allGames.map(g => String(g.id || g.gid)).forEach(id => {
+    const sh = (b.sc.shots || []).filter(x => String(x.gid) === id && x.side === 'off');
+    const ps = (b.sc.poss || []).filter(x => String(x.gid) === id);
+    const to = (b.sc.turnovers || []).filter(x => String(x.gid) === id && x.side === 'off');
+    if (sh.length < 20) return;
+    const s3 = sh.filter(x => x.val === 3);
+    rimPool.push((sh.filter(isRimSh).length / sh.length) * 100);
+    threePool.push((s3.length / sh.length) * 100);
+    if (s3.length) cornerPool.push((s3.filter(x => Math.abs(Number(x.x || 0)) >= 215 && Number(x.y || 0) <= 92).length / s3.length) * 100);
+    earlyPool.push((sh.filter(x => x.clk === 'early').length / sh.length) * 100);
+    latePool.push((sh.filter(x => x.clk === 'late').length / sh.length) * 100);
+    distPool.push(sh.reduce((a, x) => a + Number(x.dist || 0), 0) / sh.length);
+    const offP = ps.filter(x => x.side === 'off').length;
+    if (offP > 0) livePool.push((to.filter(x => Number(x.live) === 1).length / offP) * 100);
+    const u5 = new Map(); ps.forEach(x => { const k = (x.on || []).slice().sort().join(','); if (k) u5.set(k, (u5.get(k) || 0) + 1); });
+    const tot5 = Array.from(u5.values()).reduce((a, x) => a + x, 0);
+    const wst = Array.from(u5.values()).filter(v => v <= 3).reduce((a, x) => a + x, 0);
+    if (tot5 > 0) sustPool.push(100 - (wst / tot5) * 100);
+  });
+  const zRim = zInfo(rimPool, gRimShare), z3P = zInfo(threePool, g3Par), zCor = zInfo(cornerPool, gCornerRate);
+  const zEar = zInfo(earlyPool, gEarlyRate), zLat = zInfo(latePool, gLateRate), zDist = zInfo(distPool, mAvgDist);
+  const zLive = zInfo(livePool, gLiveRate), zSust = zInfo(sustPool, Number(sustPct));
+
+  addZ(zOrtg, 'Offensive Rating vs. Season', zOrtg && zOrtg.z > 0 ? '#FBBF24' : '#fb7185', 'MXC posted <strong>' + gOrtg.toFixed(1) + ' ORtg</strong> vs their <strong>' + zOrtg?.mean.toFixed(1) + '</strong> season avg (' + (zOrtg?.z >= 0 ? '+' : '') + zOrtg?.z.toFixed(1) + '&sigma;).');
+  addZ(zDrtg, 'Defensive Rating vs. Season', zDrtg && zDrtg.z < 0 ? '#34d399' : '#f87171', 'MXC allowed <strong>' + gDrtg.toFixed(1) + ' DRtg</strong> vs their <strong>' + zDrtg?.mean.toFixed(1) + '</strong> season avg (' + (zDrtg?.z >= 0 ? '+' : '') + zDrtg?.z.toFixed(1) + '&sigma;).');
+  addZ(zSust, 'Lineup Continuity (Lineup Studies)', zSust && zSust.z > 0 ? '#22c55e' : '#fb7185', '<strong>' + sustPct + '%</strong> of possessions went to sustained 5-man units (&ge;4p) vs <strong>' + zSust?.mean.toFixed(1) + '%</strong> MXC season avg (' + (zSust?.z >= 0 ? '+' : '') + zSust?.z.toFixed(1) + '&sigma;).');
+  addZ(zLgRim || zRim, 'Rim Attempt Share', '#60a5fa', '<strong>' + gRimShare.toFixed(1) + '%</strong> of MXC FGA came at the rim vs <strong>' + sRimShare.toFixed(1) + '%</strong> MXC season avg and <strong>' + lgRimShare.toFixed(1) + '%</strong> G League avg.');
+  addZ(zLg3Par || z3P, '3-Point Attempt Rate', '#38bdf8', 'MXC posted a <strong>' + g3Par.toFixed(1) + '% 3PAr</strong> vs <strong>' + s3Par.toFixed(1) + '%</strong> MXC season avg and <strong>' + lg3Par.toFixed(1) + '%</strong> G League avg.');
+  addZ(zCor, 'Corner 3-Point Share', '#60a5fa', '<strong>' + (gCornerRate || 0).toFixed(1) + '%</strong> of MXC 3s came from the corners (' + gC3.filter(x => x.made).length + '-' + gC3.length + ') vs <strong>' + sCornerRate.toFixed(1) + '%</strong> season avg.');
+  addZ(zDist, 'Average Shot Distance', '#93c5fd', 'Average shot distance was <strong>' + mAvgDist.toFixed(1) + ' ft</strong> vs <strong>' + zDist?.mean.toFixed(1) + ' ft</strong> MXC season avg (' + oppCode + ': ' + oAvgDist.toFixed(1) + ' ft).');
+  addZ(zLat, 'Late-Clock Shot Share', '#f59e0b', '<strong>' + gLateRate.toFixed(1) + '%</strong> of MXC FGA came with &le;6s left (' + gLate.filter(x => x.made).length + '-' + gLate.length + ') vs <strong>' + zLat?.mean.toFixed(1) + '%</strong> season avg.');
+  addZ(zEar, 'Early-Clock Shot Share', '#fbbf24', 'Early-clock (&le;8s) shots accounted for <strong>' + gEarlyRate.toFixed(1) + '%</strong> of MXC FGA vs <strong>' + zEar?.mean.toFixed(1) + '%</strong> season avg.');
+  addZ(zLive, 'Live-Ball Turnovers', zLive && zLive.z > 0 ? '#f87171' : '#34d399', 'MXC had <strong>' + mLiveTo + ' live-ball TOs</strong> (' + gLiveRate.toFixed(1) + '% of poss vs <strong>' + zLive?.mean.toFixed(1) + '%</strong> season avg) &middot; ' + mDeadTo + ' dead-ball.');
+
+  // Duo season consistency vs game deviation (1:1 Boxscore.html)
+  const duoFloor = Math.max(8, Math.round(chrono.length * 0.08));
+  const allDuosSorted = Array.from(gmU.dM.values()).filter(u => u.poss >= duoFloor).sort((a, x) => x.net - a.net);
+  [allDuosSorted[0], allDuosSorted[allDuosSorted.length - 1]].forEach((duo, idx) => {
+    if (!duo || !Array.isArray(duo.ids) || duo.poss < duoFloor) return;
+    const su = sznU.dM.get(duo.ids.join(','));
+    const sameDir = su && (duo.net * su.net > 0) && su.poss >= duoFloor * 2;
+    if (Math.abs(duo.net) >= 15 || sameDir) {
+      candidates.push({
+        score: Math.abs(duo.net) * 0.5 + (sameDir ? 18 : 0),
+        tag: idx === 0 ? 'Top 2-Man Lineup' : 'Worst 2-Man Lineup',
+        color: idx === 0 ? '#22c55e' : '#ef4444',
+        body: '<strong>' + duo.ids.map(id => fmtShort(b.names.get(id) || ('#' + id))).join(' / ') + '</strong> posted <strong>' + (duo.net >= 0 ? '+' : '') + duo.net.toFixed(1) + ' Net</strong> in ' + duo.poss + 'p' + (su && su.poss >= duoFloor ? ' (season: <strong>' + (su.net >= 0 ? '+' : '') + su.net.toFixed(1) + ' Net</strong> in ' + su.poss + 'p)' : '') + '.'
+      });
+    }
+  });
+
+  // Player On/Off Rim Share shifts (>=12%, 1:1 Boxscore.html)
+  const onOffFloor = Math.max(12, Math.round(chrono.length * 0.12));
+  Array.from(b.names.entries()).forEach(([pid, full]) => {
+    const pOn = chrono.filter(ps => Array.isArray(ps.on) && ps.on.map(Number).includes(pid)).length;
+    if (pOn < onOffFloor || (chrono.length - pOn) < onOffFloor) return;
+    const onSh = mS.sh.filter(x => Array.isArray(x.on) && x.on.map(Number).includes(pid));
+    const offSh = mS.sh.filter(x => !Array.isArray(x.on) || !x.on.map(Number).includes(pid));
+    if (onSh.length >= 8 && offSh.length >= 8) {
+const onRim = (onSh.filter(isRimSh).length / onSh.length) * 100, offRim = (offSh.filter(isRimSh).length / offSh.length) * 100;
+const rimShift = onRim - offRim;
+const sOn = sMxcSh.filter(x => Array.isArray(x.on) && x.on.map(Number).includes(pid)), sOff = sMxcSh.filter(x => !Array.isArray(x.on) || !x.on.map(Number).includes(pid));
+const sRimDiff = (sOn.length && sOff.length) ? ((sOn.filter(isRimSh).length / sOn.length) - (sOff.filter(isRimSh).length / sOff.length)) * 100 : 0;
+if (Math.abs(rimShift) >= 12) candidates.push({ score: Math.abs(rimShift) * 1.4, tag: fmtShort(full) + ' On/Off Rim Share', color: '#c084fc', body: 'With ' + full + ' ON, MXC rim share shifted ' + (rimShift >= 0 ? '+' : '') + rimShift.toFixed(0) + '% (' + onRim.toFixed(0) + '% vs ' + offRim.toFixed(0) + '% OFF; season: ' + (sRimDiff >= 0 ? '+' : '') + sRimDiff.toFixed(0) + '%).' });
+}
+});
+// 5-Season G League Rare Team & 2-Game Player Stretch Insights (1:1 Boxscore.html)
+const normGid = x => String(x || '').replace(/^0+/, '');
+const thisExt = allExtTms.find(x => normGid(x.gid) === normGid(gId) && x.tm === 'MXC');
+if (thisExt && allExtTms.length > 500) {
+const combos = [
+{ title: '5-Season Team Rare Game (Turnovers + 2P%)', hit: thisExt.tov >= 25 && thisExt.fg2Pct <= 38.5, peers: allExtTms.filter(g => normGid(g.gid) !== normGid(thisExt.gid) && g.tov >= 25 && g.fg2Pct <= 40.5), desc: 'MXC finished with ' + thisExt.tov + ' TOV and ' + thisExt.fg2Pct.toFixed(1) + '% 2P (' + thisExt.fg2m + '-' + thisExt.fg2a + ')' },
+{ title: '5-Season Team Rare Win (High Turnovers)', hit: thisExt.wl === 'W' && thisExt.tov >= 23, peers: allExtTms.filter(g => normGid(g.gid) !== normGid(thisExt.gid) && g.wl === 'W' && g.tov >= thisExt.tov), desc: 'MXC won despite committing ' + thisExt.tov + ' turnovers' },
+{ title: '5-Season Team Rare Game (Ball Movement + Security)', hit: thisExt.ast >= 34 && thisExt.tov <= 9, peers: allExtTms.filter(g => normGid(g.gid) !== normGid(thisExt.gid) && g.ast >= 34 && g.tov <= 9), desc: 'MXC dished ' + thisExt.ast + ' AST with just ' + thisExt.tov + ' TOV' },
+{ title: '5-Season Team Rare Game (Offensive Glass + Cold Shooting)', hit: thisExt.oreb >= 20 && thisExt.efg <= 43.0, peers: allExtTms.filter(g => normGid(g.gid) !== normGid(thisExt.gid) && g.oreb >= 20 && g.efg <= 43.0), desc: 'MXC grabbed ' + thisExt.oreb + ' OREB while shooting ' + thisExt.efg.toFixed(1) + '% eFG' }
+];
+combos.forEach(c => {
+if (!c.hit) return;
+const peerRecs = c.peers.filter(p => p.w != null).map(p => p.tm + ' ' + p.szn + ' (' + p.w + '-' + p.l + ')');
+const ctx = c.peers.length === 0 ? ' ? only team in the last 5 G League seasons (' + allExtTms.length.toLocaleString() + ' games) to hit both marks.' : ' ? 1 of just ' + (c.peers.length + 1) + ' instances in the last 5 seasons' + (peerRecs.length ? ' (others: ' + peerRecs.slice(0, 3).join(', ') + ')' : '') + '.';
+candidates.push({ score: 95, tag: c.title, color: '#FBBF24', body: c.desc + ctx });
+});
+[
+{ key: 'tov', val: thisExt.tov, hi: true, lbl: 'Turnovers', fmt: v => v + ' TOV' },
+{ key: 'fg2Pct', val: thisExt.fg2Pct, hi: false, lbl: 'Lowest 2P%', fmt: v => v.toFixed(1) + '% 2P' },
+{ key: 'efg', val: thisExt.efg, hi: false, lbl: 'Lowest eFG%', fmt: v => v.toFixed(1) + '% eFG' },
+{ key: 'oreb', val: thisExt.oreb, hi: true, lbl: 'Offensive Rebounds', fmt: v => v + ' OREB' },
+{ key: 'ast', val: thisExt.ast, hi: true, lbl: 'Team Assists', fmt: v => v + ' AST' }
+].forEach(ck => {
+const better = allExtTms.filter(g => ck.hi ? (g[ck.key] > ck.val) : (g[ck.key] < ck.val)).length;
+if (better < 5) candidates.push({ score: 90 - better * 2, tag: '5-Season Team Extreme (' + ck.lbl + ')', color: '#FBBF24', body: 'MXC recorded ' + ck.fmt(ck.val) + ' ? #' + (better + 1) + ' across ' + allExtTms.length.toLocaleString() + ' G League games since 2022-23.' });
+});
+}
+const gamePlExts = (b.ex.playerGames || []).filter(x => normGid(x.gid) === normGid(gId) && x.tm === 'MXC');
+const byPlSzn = new Map();
+(b.ex.playerGames || []).forEach(p => { const k = p.szn + '' + p.pid; if (!byPlSzn.has(k)) byPlSzn.set(k, []); byPlSzn.get(k).push(p); });
+byPlSzn.forEach(arr => arr.sort((a, x) => String(a.date).localeCompare(String(x.date))));
+gamePlExts.forEach(p => {
+const seq = byPlSzn.get(p.szn + '' + p.pid) || [];
+const idx = seq.findIndex(x => normGid(x.gid) === normGid(gId));
+if (idx >= 1) {
+const g2 = seq.slice(idx - 1, idx + 1);
+const pts2 = g2.reduce((a, x) => a + x.pts, 0), reb2 = g2.reduce((a, x) => a + x.reb, 0), ast2 = g2.reduce((a, x) => a + x.ast, 0);
+if (pts2 >= 62 && (reb2 >= 20 || ast2 >= 16)) {
+let hits = 0;
+byPlSzn.forEach(sq => { for (let i = 1; i < sq.length; i++) if ((sq[i - 1].pts + sq[i].pts) >= 62 && ((sq[i - 1].reb + sq[i].reb) >= 20 || (sq[i - 1].ast + sq[i].ast) >= 16)) hits += 1; });
+if (hits <= 15) candidates.push({ score: 86, tag: '5-Season 2-Game Stretch ? ' + p.name, color: '#38bdf8', body: '' + p.name + ' totaled ' + pts2 + ' PTS / ' + reb2 + ' REB / ' + ast2 + ' AST over 2 straight games ? 1 of ' + hits + ' 2-game stretches in the last 5 seasons.' });
+}
+}
+});
+if (!candidates.length) candidates.push({ score: 10, tag: 'Season Baseline Summary', color: '#60a5fa', body: 'MXC shot-clock tempo, spatial shot diet, and lineup splits tracked within normal season & G League variance.' });
+const insList = candidates.sort((a, x) => x.score - a.score).slice(0, 4).map(c => '' + c.tag + ': ' + c.body);
+  const top5Rows = Array.from(gmU.u5M.values()).sort((a, x) => x.poss - a.poss || x.net - a.net).slice(0, 5).map(u => {
+    const pm = u.pf - u.pa;
+    const names = u.ids.map(id => fmtShort(b.names.get(id) || ('#' + id))).join(' - ');
+    return '<tr><td style="font-weight:700;">' + names + '</td><td>' + u.poss + '</td><td>' + u.pf + '</td><td>' + u.pa + '</td><td style="color:' + (pm >= 0 ? '#3FCF5C' : '#f87171') + ';">' + (pm >= 0 ? '+' : '') + pm + '</td><td>' + u.offR.toFixed(1) + '</td><td>' + u.defR.toFixed(1) + '</td><td style="color:' + (u.net >= 0 ? '#3FCF5C' : '#f87171') + ';font-weight:700;">' + (u.net >= 0 ? '+' : '') + u.net.toFixed(1) + '</td></tr>';
+  }).join('');
+
+  document.getElementById('page2').innerHTML = wmLayer +
+    '<div style="font-family:Oswald;font-size:12px;font-weight:700;margin-bottom:4px;">GAME FLOW</div>'
+    + '<div style="display:flex;justify-content:space-between;align-items:center;font-family:Oswald;margin-bottom:4px;">'
+    + '<div><span style="background:var(--blue);color:var(--yellow);padding:2px 6px;font-weight:700;">MXC</span> <strong style="font-size:20px;">' + ms + '</strong> <span style="color:#60a5fa;font-size:11px;">--</span></div>'
+    + '<div style="text-align:center;"><strong>' + lc + '</strong><div style="font-size:10px;color:var(--muted);">Lead Changes</div></div>'
+    + '<div><span style="font-size:11px;">&mdash;</span> <strong style="font-size:20px;">' + os + '</strong> <span style="background:#1e293b;padding:2px 6px;font-weight:700;">' + oppCode + '</span></div>'
+    + '</div>'
+    + '<s' + 'vg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:140px;display:block;background:#04060b;border:1px solid #1e293b;">'
+    + yGrid + qDivs + runBands
+    + '<path d="' + mPath + '" fill="none" stroke="#60a5fa" stroke-width="2.2" stroke-dasharray="3,3"/>'
+    + '<path d="' + oPath + '" fill="none" stroke="#f8fafc" stroke-width="2.2"/>'
+    + '</s' + 'vg>'
+    + '<table style="margin:6px 0 8px;"><thead><tr><th>RUN WINDOW</th>'
+    + runs.map(r => '<th style="text-align:center;">' + r.span + '</th>').join('')
+    + '<th>GAME</th></tr></thead><tbody>'
+    + '<tr><td>MXC points</td>' + runs.map(r => '<td style="text-align:center;">' + r.mp + '</td>').join('') + '<td><strong>' + ms + '</strong></td></tr>'
+    + '<tr><td>' + oppCode + ' points</td>' + runs.map(r => '<td style="text-align:center;">' + r.op + '</td>').join('') + '<td><strong>' + os + '</strong></td></tr>'
+    + '<tr><td>Margin</td>' + runs.map(r => '<td style="text-align:center;color:' + (r.end > 0 ? '#3FCF5C' : '#f87171') + ';">' + (r.end > 0 ? '+' : '') + r.end + '</td>').join('') + '<td><strong>' + (ms - os > 0 ? '+' : '') + (ms - os) + '</strong></td></tr>'
+    + '</tbody></table>'
+    + '<div class="lu-banner"><div class="lu-left">Lineup Data</div><div class="lu-right">'
+    + '<div><a href="lineupstudies.html" style="color:var(--yellow);text-decoration:underline;">' + sustPct + '% sustained possessions &middot; ' + wastePct + '% Lineup Waste (Lineup Studies)</a></div>'
+    + '<div>Age: <strong>' + fmtDelta(gAge, lgAge, 'y') + '</strong> &middot; Ht: <strong>' + fmtDelta(gHt, lgHt, '"') + '</strong> &middot; Wt: <strong>' + fmtDelta(gWt, lgWt, 'lb') + '</strong></div>'
+    + '</div></div>'
+    + '<div class="duo-grid">'
+    + '<div><div class="sec-hdr" style="color:#22c55e;font-size:15px;">Best Duos <span style="font-size:10px;color:#9ca3af;">(min. 24p)</span></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">' + slotCard('Overall (Net/Poss)', duos[0], sznU.dM, 'net', true) + slotCard('Guard / Big (Net/Poss)', gbDuos[0], sznU.dM, 'net', true) + '</div>'
+    + '<div class="sec-hdr" style="color:#22c55e;font-size:15px;">Best Trios <span style="font-size:10px;color:#9ca3af;">(min. 20p)</span></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">' + slotCard('Best Offense (ORtg/Poss)', triosOffBest, sznU.tM, 'off', true) + slotCard('Best Defense (DRtg/Poss)', triosDefBest, sznU.tM, 'def', true) + '</div></div>'
+    + '<div><div class="sec-hdr" style="color:#ef4444;font-size:15px;">Worst Duos <span style="font-size:10px;color:#9ca3af;">(min. 24p)</span></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">' + slotCard('Overall (Net/Poss)', duos[duos.length - 1], sznU.dM, 'net', false) + slotCard('Guard / Big (Net/Poss)', gbDuos[gbDuos.length - 1], sznU.dM, 'net', false) + '</div>'
+    + '<div class="sec-hdr" style="color:#ef4444;font-size:15px;">Worst Trios <span style="font-size:10px;color:#9ca3af;">(min. 20p)</span></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">' + slotCard('Worst Offense (ORtg/Poss)', triosOffWorst, sznU.tM, 'off', false) + slotCard('Worst Defense (DRtg/Poss)', triosDefWorst, sznU.tM, 'def', false) + '</div></div>'
+    + '</div>'
+    + (onOffRows ? '<table style="margin-bottom:8px;"><thead><tr><th>Player On/Off Impact (min. 20p)</th><th>On Poss</th><th>On ORtg</th><th>On DRtg</th><th>On Net</th><th>Off Net</th><th>On/Off Swing</th></tr></thead><tbody>' + onOffRows + '</tbody></table>' : '')
+    + (top5Rows ? '<table style="margin-bottom:8px;"><thead><tr><th>Top 5-Man Lineups (Most Frequent)</th><th>Poss</th><th>PF</th><th>PA</th><th>+/-</th><th>ORtg</th><th>DRtg</th><th>NetRtg</th></tr></thead><tbody>' + top5Rows + '</tbody></table>' : '')
+    + '<div style="font-family:Oswald;font-size:15px;font-weight:700;color:var(--yellow);margin:6px 0 4px;">GAME INSIGHTS</div>'
+    + '<div class="ins-grid">' + insList.map(t => '<div class="ins-card">' + t + '</div>').join('') + '</div>';
+
+  // Page 3: 4-Man Quads + Season Stats + League Leaderboards + Cumulative 31-Team Ranks THROUGH gDate
+const sznLogToDate = allExtTms.filter(x => x.szn === curSzn && String(x.date) <= gDate);
+const byTm = new Map();
+sznLogToDate.forEach(g => {
+if (!byTm.has(g.tm)) byTm.set(g.tm, { tm: g.tm, gp: 0, pts: 0, poss: 0, tov: 0, oreb: 0, dreb: 0, oppOreb: 0, oppDreb: 0, oppPts: 0, oppPoss: 0, fgm: 0, fga: 0, fg3m: 0, fg3a: 0 });
+const t = byTm.get(g.tm); t.gp += 1; t.pts += g.pts; t.poss += g.poss; t.tov += g.tov; t.oreb += g.oreb; t.dreb += g.dreb;
+t.oppOreb += Math.round((g.dreb / Math.max(0.01, (g.drebPct || 72) / 100)) - g.dreb);
+t.oppDreb += Math.round((g.oreb / Math.max(0.01, (g.orebPct || 28) / 100)) - g.oreb);
+t.oppPts += Math.round((g.drtg || 110) * (g.poss / 100)); t.fgm += g.fgm; t.fga += g.fga; t.fg3m += g.fg3m; t.fg3a += g.fg3a;
+});
+const tmList = Array.from(byTm.values()).map(t => {
+const ortg = (t.pts / Math.max(1, t.poss)) * 100, drtg = (t.oppPts / Math.max(1, t.poss)) * 100;
+return { tm: t.tm, ortg, drtg, net: ortg - drtg, tovPct: (t.tov / Math.max(1, t.poss)) * 100, orebPct: (t.oreb / Math.max(1, t.oreb + t.oppDreb)) * 100, drebPct: (t.dreb / Math.max(1, t.dreb + t.oppOreb)) * 100, fg3ar: (t.fg3a / Math.max(1, t.fga)) * 100, efg: ((t.fgm + 0.5 * t.fg3m) / Math.max(1, t.fga)) * 100 };
+});
+const rkOf = (key, hi = true) => {
+    const sortedT = tmList.slice().sort((a, x) => hi ? (x[key] - a[key]) : (a[key] - x[key]));
+    const idx = sortedT.findIndex(x => x.tm === 'MXC');
+    const row = idx >= 0 ? sortedT[idx] : null;
+    return { rk: idx >= 0 ? (idx + 1) : 16, val: row ? row[key] : null };
+  };
+  const rankBadges = [
+    ['Offensive Rating', rkOf('ortg', true), v => v != null ? v.toFixed(1) : '&mdash;'],
+    ['TOV%', rkOf('tovPct', false), v => v != null ? v.toFixed(1) + '%' : '&mdash;'],
+    ['OREB%', rkOf('orebPct', true), v => v != null ? v.toFixed(1) + '%' : '&mdash;'],
+    ['DREB%', rkOf('drebPct', true), v => v != null ? v.toFixed(1) + '%' : '&mdash;'],
+    ['Defensive Rating', rkOf('drtg', false), v => v != null ? v.toFixed(1) : '&mdash;'],
+    ['Net RTG', rkOf('net', true), v => v != null ? ((v >= 0 ? '+' : '') + v.toFixed(1)) : '&mdash;'],
+    ['3PAr', rkOf('fg3ar', true), v => v != null ? v.toFixed(1) + '%' : '&mdash;'],
+    ['eFG%', rkOf('efg', true), v => v != null ? v.toFixed(1) + '%' : '&mdash;']
+  ].map(([lbl, obj, fmt]) => `<div><div style="font-size:19px;font-weight:700;line-height:1.1;color:${obj.rk <= 10 ? '#1d4ed8' : '#dc2626'};">${ord(obj.rk)}</div><div style="font-size:9px;color:#334155;font-weight:700;">${lbl}</div><div style="font-size:10.5px;color:#0f172a;font-weight:700;">${fmt(obj.val)}</div></div>`).join('');
+
+  const allSznPoss = b.sc.poss || [];
+  const allSznShots = b.sc.shots || [];
+  const mxcPlayers = (b.mx.players || []).slice().sort((a, x) => Number(x.MIN || 0) * Number(x.GP || 1) - Number(a.MIN || 0) * Number(a.GP || 1));
+  const sznRows = mxcPlayers.slice(0, 13).map(pl => {
+    const pid = Number(pl.PLAYER_ID);
+    const bio = (b.pIdx || {})[String(pid)] || {};
+    const ht = bio.height || '&mdash;';
+    let onOffP = 0, onOffPts = 0, offOffP = 0, offOffPts = 0, onDefP = 0, onDefPts = 0, offDefP = 0, offDefPts = 0;
+    allSznPoss.forEach(px => {
+      const on = Array.isArray(px.on) && px.on.map(Number).includes(pid);
+      const pts = Number(px.pts || 0);
+      if (px.side === 'off') { if (on) { onOffP++; onOffPts += pts; } else { offOffP++; offOffPts += pts; } }
+      else { if (on) { onDefP++; onDefPts += pts; } else { offDefP++; offDefPts += pts; } }
+    });
+    const poss = (onOffP + onDefP) || Math.round(Number(pl.POSS || 0));
+    const p75 = Math.max(1, (onOffP || (poss / 2)) / 75);
+    const onNet = (onOffP > 0 && onDefP > 0) ? ((onOffPts / onOffP) * 100 - (onDefPts / onDefP) * 100) : Number(pl.NET_RATING || 0);
+    const offNet = (offOffP >= 10 && offDefP >= 10) ? ((offOffPts / offOffP) * 100 - (offDefPts / offDefP) * 100) : null;
+    const onOff = offNet != null ? (onNet - offNet) : null;
+    const pts = Number(pl.PTS || 0), ast = Number(pl.AST || 0), tov = Number(pl.TOV || 0);
+    const orb = Number(pl.OREB || pl.ORB || 0), drb = Number(pl.DREB || pl.DRB || 0);
+    const stl = Number(pl.STL || 0), blk = Number(pl.BLK || 0), pf = Number(pl.PF || 0);
+    const fgm = Number(pl.FGM || 0), fga = Number(pl.FGA || 0), fg3m = Number(pl.FG3M || 0), fg3a = Number(pl.FG3A || 0);
+    const ftm = Number(pl.FTM || 0), fta = Number(pl.FTA || 0), fg2m = fgm - fg3m, fg2a = fga - fg3a;
+    const dreRaw = 0.79 * pts - 0.72 * fg2a - 0.55 * fg3a - 0.16 * fta + 0.13 * orb + 0.40 * drb + 0.54 * ast + 1.68 * stl + 0.76 * blk - 1.36 * tov - 0.11 * pf;
+    const dre = dreRaw / p75;
+    const pShots = allSznShots.filter(x => Number(x.pid) === pid);
+    const unastM = pShots.filter(x => x.made && !x.astd).length;
+    const offScripts = (unastM * 1.15 + ast * 0.75 + (fta * 0.35) - tov * 0.65) / p75;
+    const astTo = tov > 0 ? (ast / tov).toFixed(2) : (ast > 0 ? ast.toFixed(2) : '&mdash;');
+    const cNet = onNet >= 0 ? '#16a34a' : '#dc2626';
+    const cOO = onOff == null ? '#64748b' : onOff >= 0 ? '#16a34a' : '#dc2626';
+    const cDre = dre >= 0 ? '#16a34a' : '#dc2626';
+    return `<tr>
+      <td style="font-weight:700;color:#1d4ed8;">${fmtShort(pl.PLAYER_NAME || pl.Player || '')}</td>
+      <td>MXC</td><td>${ht}</td><td>${poss}</td>
+      <td style="color:${cDre};font-weight:700;">${dre >= 0 ? '+' : ''}${dre.toFixed(1)}</td>
+      <td>${offScripts.toFixed(3)}</td>
+      <td>${(pts / p75).toFixed(1)}</td><td>${(ast / p75).toFixed(1)}</td><td>${(tov / p75).toFixed(1)}</td><td>${astTo}</td>
+      <td>${(orb / p75).toFixed(1)}</td><td>${(drb / p75).toFixed(1)}</td>
+      <td style="color:${cNet};font-weight:700;">${onNet >= 0 ? '+' : ''}${onNet.toFixed(1)}</td>
+      <td style="color:${cOO};font-weight:700;">${onOff != null ? ((onOff >= 0 ? '+' : '') + onOff.toFixed(1)) : '&mdash;'}</td>
+      <td>${fg2a ? ((fg2m / fg2a) * 100).toFixed(0) + '%' : '&mdash;'}</td>
+      <td>${fg3a ? ((fg3m / fg3a) * 100).toFixed(0) + '%' : '&mdash;'}</td>
+      <td>${fga ? ((fg3a / fga) * 100).toFixed(0) + '%' : '&mdash;'}</td>
+      <td>${fga ? ((fta / fga) * 100).toFixed(0) + '%' : '&mdash;'}</td>
+      <td>${fta ? ((ftm / fta) * 100).toFixed(0) + '%' : '&mdash;'}</td>
+      <td>${((stl + blk) / p75).toFixed(1)}</td>
+    </tr>`;
+  }).join('');
+
+  // Unified 31-Team Offense, Defense, & Off/Def Shot Zone Freq/Efficiency Rank Badges
+  const lgTeams31 = Array.isArray(b.lg.teams) ? b.lg.teams : Object.values(b.lg.teams || {});
+  const rkLg = (arr, hi = true) => {
+    const valid = arr.filter(x => x.val != null && !Number.isNaN(x.val)).slice().sort((a, x) => hi ? (x.val - a.val) : (a.val - x.val));
+    const idx = valid.findIndex(x => x.tm === 'MXC');
+    return { rk: idx >= 0 ? (idx + 1) : 16, val: idx >= 0 ? valid[idx].val : null };
+  };
+  const defBadges = [
+    ['Opp TS%', rkLg(lgTeams31.map(t => ({ tm: t.abbrev, val: Number(t.defStats?.tsPct ?? NaN) })), false), v => v != null ? v.toFixed(1) + '%' : '&mdash;'],
+    ['Opp 2P%', rkLg(lgTeams31.map(t => ({ tm: t.abbrev, val: Number(t.defStats?.fg2Pct ?? NaN) })), false), v => v != null ? v.toFixed(1) + '%' : '&mdash;'],
+    ['Opp 3P%', rkLg(lgTeams31.map(t => ({ tm: t.abbrev, val: Number(t.defStats?.fg3Pct ?? NaN) })), false), v => v != null ? v.toFixed(1) + '%' : '&mdash;'],
+    ['Opp 3PAr', rkLg(lgTeams31.map(t => ({ tm: t.abbrev, val: Number(t.defStats?.threePar ?? NaN) })), false), v => v != null ? v.toFixed(1) + '%' : '&mdash;'],
+    ['Opp FTr', rkLg(lgTeams31.map(t => ({ tm: t.abbrev, val: Number(t.defStats?.ftr ?? NaN) })), false), v => v != null ? v.toFixed(1) + '%' : '&mdash;'],
+    ['Forced TOV%', rkLg(lgTeams31.map(t => ({ tm: t.abbrev, val: Number(t.defStats?.tovPct ?? NaN) })), true), v => v != null ? v.toFixed(1) + '%' : '&mdash;']
+  ].map(([lbl, obj, fmt]) => `<div><div style="font-size:17px;font-weight:700;line-height:1.1;color:${obj.rk <= 10 ? '#1d4ed8' : '#dc2626'};">${ord(obj.rk)}</div><div style="font-size:8.5px;color:#334155;font-weight:700;">${lbl}</div><div style="font-size:9.5px;color:#0f172a;font-weight:700;">${fmt(obj.val)}</div></div>`).join('');
+
+  const zGroups = [
+    ['Rim', ['Restricted Area']],
+    ['Paint (Non-RA)', ['Paint (Non-RA)']],
+    ['Mid-Range', ['Left Baseline Mid', 'Left Elbow / Wing Mid', 'Center Mid-Range', 'Right Elbow / Wing Mid', 'Right Baseline Mid']],
+    ['Corner 3', ['Left Corner 3', 'Right Corner 3']],
+    ['ATB 3', ['Left Wing 3', 'Center / Top 3', 'Right Wing 3']]
+  ];
+  const zoneMetrics = (tmObj, sideKey, keys) => {
+    const zMap = tmObj[sideKey] || {};
+    let totA = 0, m = 0, a = 0;
+    Object.values(zMap).forEach(pair => { if (Array.isArray(pair)) totA += Number(pair[1] || 0); });
+    keys.forEach(k => { const pair = zMap[k]; if (Array.isArray(pair)) { m += Number(pair[0] || 0); a += Number(pair[1] || 0); } });
+    return { freq: totA > 0 ? (a / totA) * 100 : null, pct: a > 0 ? (m / a) * 100 : null };
+  };
+  const makeZoneBadges = (sideKey, prefix, hiEff) => zGroups.map(([lbl, keys]) => {
+    const fObj = rkLg(lgTeams31.map(t => ({ tm: t.abbrev, val: zoneMetrics(t, sideKey, keys).freq })), true);
+    const eObj = rkLg(lgTeams31.map(t => ({ tm: t.abbrev, val: zoneMetrics(t, sideKey, keys).pct })), hiEff);
+    const cF = fObj.rk <= 10 ? '#1d4ed8' : '#334155';
+    const cE = eObj.rk <= 10 ? '#1d4ed8' : '#dc2626';
+    const vals = (fObj.val != null && eObj.val != null) ? `${fObj.val.toFixed(0)}% / ${eObj.val.toFixed(1)}%` : '&mdash;';
+    return `<div><div style="font-size:14px;font-weight:700;line-height:1.15;"><span style="color:${cF};">${ord(fObj.rk)}</span> <span style="color:#64748b;">/</span> <span style="color:${cE};">${ord(eObj.rk)}</span></div><div style="font-size:8.5px;color:#334155;font-weight:700;">${prefix}${lbl} (Freq/FG%)</div><div style="font-size:9.5px;color:#0f172a;font-weight:700;">${vals}</div></div>`;
+  }).join('');
+  const offZoneBadges = makeZoneBadges('zones', 'Off ', true);
+  const defZoneBadges = makeZoneBadges('defZones', 'Def ', false);
+
+  document.getElementById('page3').innerHTML = wmLayer + 
+    '<div style="font-family:Oswald;font-size:15px;font-weight:700;color:var(--yellow);margin-bottom:6px;">4-MAN LINEUP QUADS SUMMARY (MOST FREQUENT)</div>'
+    + '<table><thead><tr><th>4-Man Lineup Quad</th><th>Poss</th><th>Pts For</th><th>Pts Ag</th><th>+/-</th><th>ORtg</th><th>DRtg</th><th>NetRtg</th></tr></thead><tbody>'
+    + quads.slice(0, 10).map(u => {
+        const pm = u.pf - u.pa;
+        const names = u.ids.map(id => fmtShort(b.names.get(id) || ('#' + id))).join(' - ');
+        return '<tr><td style="font-weight:700;">' + names + '</td><td>' + u.poss + '</td><td>' + u.pf + '</td><td>' + u.pa + '</td>'
+          + '<td style="color:' + (pm >= 0 ? '#3FCF5C' : '#f87171') + ';">' + (pm >= 0 ? '+' : '') + pm + '</td>'
+          + '<td>' + u.offR.toFixed(1) + '</td><td>' + u.defR.toFixed(1) + '</td>'
+          + '<td style="color:' + (u.net >= 0 ? '#3FCF5C' : '#f87171') + ';">' + (u.net >= 0 ? '+' : '') + u.net.toFixed(1) + '</td></tr>';
+      }).join('')
+    + '</tbody></table>'
+    + '<div style="font-family:Oswald;font-size:15px;font-weight:700;color:var(--yellow);margin:10px 0 4px;">Season Stats / Ranks</div>'
+    + '<div class="light-card"><table><thead><tr><th>PLAYER</th><th>TEAM</th><th>HT</th><th>POSS</th><th>DRE</th><th>OFF-SCRIPTS</th><th>PTS/75</th><th>AST/75</th><th>TOV/75</th><th>AST/TO</th><th>OREB/75</th><th>DREB/75</th><th>NET</th><th>ON/OFF</th><th>2P%</th><th>3P%</th><th>3PAr</th><th>FTr</th><th>FT%</th><th>STKS/75</th></tr></thead><tbody>' + sznRows + '</tbody></table></div>'
+    + '<div style="font-family:Oswald;font-size:15px;font-weight:700;color:var(--yellow);margin:8px 0 4px;">Team Stats / Ranks (Through ' + gDate + ')</div>'
+    + '<div class="rank-strip" style="margin-bottom:4px;">' + rankBadges + '</div>'
+    + '<div class="rank-strip" style="grid-template-columns:repeat(6,1fr);margin-bottom:4px;">' + defBadges + '</div>'
+    + '<div class="rank-strip" style="grid-template-columns:repeat(5,1fr);margin-bottom:4px;">' + offZoneBadges + '</div>'
+    + '<div class="rank-strip" style="grid-template-columns:repeat(5,1fr);">' + defZoneBadges + '</div>';
+}
+
+async function initReport() {
+  const sSel = document.getElementById('rptSzn'), gSel = document.getElementById('rptGame');
+  sSel.value = curSzn;
+  const loadSzn = async (szn, targetGid) => {
+    curSzn = szn;
+    const b = await getBundle(szn);
+    const games = (b.sc.games || []).slice().reverse();
+    gSel.innerHTML = games.map(g => `<option value="${g.id || g.gid}">${g.label || `${g.date || ''} vs ${g.opp || ''}`}</option>`).join('');
+    const chosen = (targetGid && games.some(g => String(g.id || g.gid) === String(targetGid))) ? targetGid : (games?.id || games?.gid || '');
+    gSel.value = chosen;
+    renderReport(b, chosen);
+  };
+  sSel.onchange = () => loadSzn(sSel.value, '');
+  gSel.onchange = async () => renderReport(await getBundle(curSzn), gSel.value);
+  await loadSzn(curSzn, reqGid);
+}
+initReport();
+</script>
+</body>
+</html>

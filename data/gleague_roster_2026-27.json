@@ -129,6 +129,10 @@
       "team": "SDC"
     },
     {
+      "name": "Bogoljub Markovi\u0107",
+      "team": "WIS"
+    },
+    {
       "name": "Boopie Miller",
       "team": "GRG"
     },
@@ -213,10 +217,6 @@
       "team": "RGV"
     },
     {
-      "name": "Cameron Parker",
-      "team": "WIS"
-    },
-    {
       "name": "Carson Cooper",
       "team": "CVL"
     },
@@ -275,6 +275,10 @@
     {
       "name": "Colin Castleton",
       "team": "OSC"
+    },
+    {
+      "name": "Conor Enright",
+      "team": "NOB"
     },
     {
       "name": "Corey Camper",
@@ -857,6 +861,10 @@
       "team": "LTN"
     },
     {
+      "name": "Justin Edwards",
+      "team": "DEL"
+    },
+    {
       "name": "Justin Harmon",
       "team": "SLC"
     },
@@ -1129,10 +1137,6 @@
       "team": "SLC"
     },
     {
-      "name": "Moussa Ciss\u00e9",
-      "team": "TEX"
-    },
-    {
       "name": "Myron Amey",
       "team": "GRG"
     },
@@ -1371,10 +1375,6 @@
     {
       "name": "Solomon Washington",
       "team": "LTN"
-    },
-    {
-      "name": "Stephen Thompson",
-      "team": "IWA"
     },
     {
       "name": "Steve Settle III",
@@ -1670,6 +1670,7 @@
     "bez mbeng": "SXF",
     "blake hinson": "STO",
     "blake wesley": "SDC",
+    "bogoljub markovi\u0107": "WIS",
     "boopie miller": "GRG",
     "braden smith": "NOB",
     "brendan hausen": "MHU",
@@ -1690,7 +1691,6 @@
     "cameron hildreth": "NOB",
     "cameron martin": "IWA",
     "cameron matthews": "RGV",
-    "cameron parker": "WIS",
     "carson cooper": "CVL",
     "carter whitt": "RCR",
     "chance mcmillian": "SCW",
@@ -1707,6 +1707,7 @@
     "cj huntley": "VAL",
     "coleman hawkins": "GRG",
     "colin castleton": "OSC",
+    "conor enright": "NOB",
     "corey camper": "VAL",
     "cormac ryan": "WIS",
     "cris carroll": "DEL",
@@ -1852,6 +1853,7 @@
     "jules bernard": "IWA",
     "julian phillips": "RGV",
     "julian reese": "LTN",
+    "justin edwards": "DEL",
     "justin harmon": "SLC",
     "kadary richmond": "CLC",
     "kalifa sakho": "WIS",
@@ -1920,7 +1922,6 @@
     "mitchell mascari": "WES",
     "miye oni": "SDC",
     "mohamed wague": "SLC",
-    "moussa ciss\u00e9": "TEX",
     "myron amey": "GRG",
     "n'faly dante": "WES",
     "nate bittle": "RAP",
@@ -1981,7 +1982,6 @@
     "shammah scott": "CLC",
     "skal labissiere": "CCG",
     "solomon washington": "LTN",
-    "stephen thompson": "IWA",
     "steve settle iii": "CCG",
     "steven crowl": "GRG",
     "steven jamerson": "MNE",
@@ -3329,14 +3329,6 @@
       "team": "SXF",
       "player": "A.J. Staton-McCray",
       "pid": 1643894,
-      "type": "Waivers Cleared",
-      "desc": "Waivers Cleared"
-    },
-    {
-      "date": "2026-11-21",
-      "team": "MCC",
-      "player": "Conor Enright",
-      "pid": 1643928,
       "type": "Waivers Cleared",
       "desc": "Waivers Cleared"
     },

@@ -9,6 +9,7 @@
 <style>
   :root { --blue:#1631FF; --yellow:#FBBF24; --bg:#05070c; --card:#0b0f18; --border:#252c3d; --muted:#9ca3af; --good:#3FCF5C; --bad:#f87171; }
   * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { max-width:100vw; overflow-x:hidden; }
   body { background:#020408; color:#f3f4f6; font-family:'Lora',serif; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
   .toolbar { position:sticky; top:0; z-index:50; background:#0b0f18; border-bottom:1.5px solid var(--yellow); padding:8px 14px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; font-family:'Oswald',sans-serif; }
   .btn { background:var(--yellow); color:#07090f; border:none; padding:6px 12px; font-family:'Oswald',sans-serif; font-weight:700; font-size:12px; cursor:pointer; text-decoration:none; display:inline-block; }
@@ -42,26 +43,117 @@
   .light-card th { background:#e2e8f0; color:#1e293b; }
   .light-card td { border-bottom:1px solid #cbd5e1; color:#0f172a; }
   .rank-strip { display:grid; grid-template-columns:repeat(8,1fr); gap:4px; background:#f8fafc; color:#0f172a; padding:8px 6px; border-radius:4px; text-align:center; font-family:'Oswald',sans-serif; margin-top:6px; }
-  @media (max-width: 740px) {
-    .sheet { padding:10px; margin:6px auto; }
-    .rpt-title { font-size:19px; }
-    .hdr-grid, .ff-grid, .courts, .boxes, .lu-banner, .duo-grid, .ins-grid { grid-template-columns:1fr !important; }
-    .rank-strip { grid-template-columns:repeat(4,1fr); }
-    table { display:block; overflow-x:auto; white-space:nowrap; }
+  @media screen and (max-width: 860px) {
+    html, body { max-width: 100%; overflow-x: hidden; background: #05070c; }
+    .toolbar { flex-direction: column; align-items: stretch; padding: 10px; gap: 6px; }
+    .toolbar select, .toolbar button, .toolbar a { width: 100%; font-size: 13px !important; padding: 9px 10px !important; text-align: center; }
+    .sheet { width: 100%; max-width: 100%; padding: 12px 10px; margin: 0 !important; border: none !important; border-radius: 0 !important; }
+    .rpt-title { font-size: 19px; line-height: 1.25; margin-bottom: 10px; }
+    .hdr-grid, .ff-grid, .courts, .boxes, .lu-banner, .duo-grid, .ins-grid { grid-template-columns: 1fr !important; gap: 10px; }
+    .hdr-grid > div { text-align: center !important; }
+    .ff-box { padding: 7px 4px; }
+    .sub-bar { flex-direction: column; gap: 4px; font-size: 12.5px; padding: 8px 10px; }
+    .sub-bar span { text-align: left !important; }
+    .sec-hdr { font-size: 17px; margin: 12px 0 6px; }
+    .lu-left { font-size: 22px; padding: 10px; }
+    .lu-right { font-size: 13px; padding: 10px; line-height: 1.5; }
+    .duo-grid > div > div[style*="grid-template-columns"] { grid-template-columns: 1fr 1fr !important; gap: 6px; }
+    .ins-card { font-size: 12.5px; line-height: 1.45; padding: 9px 10px; }
+    .rank-strip { display: grid !important; grid-template-columns: repeat(2, 1fr) !important; gap: 8px; padding: 8px; }
+    .rank-strip > div { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 4px; padding: 6px 4px; }
+    .boxes, .light-card { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table { display: block; width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; white-space: nowrap; font-size: 11.5px !important; }
+    .boxes table, .light-card table { font-size: 11.5px !important; }
+    th, td { padding: 5px 6px !important; }
+    th:first-child, td:first-child { position: sticky; left: 0; z-index: 2; background: #0b0f18; }
+    .light-card th:first-child { background: #e2e8f0; }
+    .light-card td:first-child { background: #f8fafc; }
+    svg { max-width: 100%; height: auto; }
   }
-  @page { size: 11in 34in; margin: 0.15in; }
+  /* Clean White Front-Office Report Theme (Eliminates White-Space Contrast in PDF & Mobile) */
+  :root { --bg:#ffffff; --card:#f8fafc; --border:#cbd5e1; --muted:#475569; --good:#15803d; --bad:#b91c1c; }
+  html, body { background:#ffffff !important; color:#0f172a !important; }
+  .sheet { background:#ffffff !important; color:#0f172a !important; border-color:#cbd5e1 !important; }
+  .rpt-title, .sec-hdr { color:#0f172a !important; }
+  .ff-box, .sub-bar, .light-card, .rank-strip { background:#f8fafc !important; border:1px solid #cbd5e1 !important; color:#0f172a !important; }
+  .ff-box.hi { background:#dcfce7 !important; border-color:#86efac !important; }
+  .ff-box.lo { background:#fee2e2 !important; border-color:#fca5a5 !important; }
+  .lu-right { background:#f8fafc !important; color:#0f172a !important; }
+  .ins-card { background:#f8fafc !important; color:#0f172a !important; border:1px solid #cbd5e1; border-left:3.5px solid #1631FF !important; }
+  table { color:#0f172a !important; }
+  th { background:#e2e8f0 !important; color:#1e293b !important; border-bottom:1.5px solid #94a3b8 !important; }
+  td { border-bottom:1px solid #e2e8f0 !important; color:#0f172a !important; }
+  .duo-grid div[style*="background:#080c14"] { background:#f8fafc !important; border-color:#cbd5e1 !important; }
+  .duo-grid div[style*="color:#f3f4f6"] { color:#0f172a !important; }
+  .duo-grid div[style*="color:#9ca3af"] { color:#475569 !important; }
+  .duo-grid div[style*="color:#22c55e"] { color:#15803d !important; }
+  .duo-grid div[style*="color:#ef4444"] { color:#b91c1c !important; }
+  td[style*="color:#3FCF5C"], td[style*="color:#22c55e"] { color:#15803d !important; }
+  td[style*="color:#f87171"], td[style*="color:#ef4444"] { color:#b91c1c !important; }
+  div[style*="color:var(--yellow)"] { color:#1631FF !important; }
+  @media screen and (max-width: 860px) {
+    html, body { background:#ffffff !important; }
+    th:first-child, td:first-child { background:#f8fafc !important; }
+    .light-card th:first-child { background:#e2e8f0 !important; }
+  }
   @media print {
-    html, body { background:#05070c !important; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
-    .toolbar { display:none !important; }
-    .sheet { margin:0 !important; border:none !important; border-radius:0 !important; max-width:100%; width:100%; padding:8px 12px; page-break-inside:avoid; break-inside:avoid; }
+    @page { size: letter portrait; margin: 0.25in; }
+    html, body, .sheet { background: #ffffff !important; color: #0f172a !important; width: 100% !important; max-width: 100% !important; margin: 0 !important; padding: 4px 6px !important; border: none !important; }
+    .toolbar, #statusMsg { display: none !important; height: 0 !important; visibility: hidden !important; }
+    .hdr-grid { grid-template-columns: 1fr auto 1fr !important; }
+    .ff-grid, .courts, .boxes, .duo-grid, .ins-grid { grid-template-columns: 1fr 1fr !important; gap: 6px !important; }
+    .lu-banner { grid-template-columns: 1fr 1.3fr !important; }
+    .rank-strip { grid-template-columns: repeat(8, 1fr) !important; }
+    table { display: table !important; width: 100% !important; overflow: visible !important; font-size: 8.5px !important; }
+    .boxes table { font-size: 7.2px !important; }
+    .boxes th, .boxes td { padding: 1.5px 1.5px !important; }
+    .light-card { padding: 4px !important; overflow: visible !important; }
+    .light-card table { font-size: 6.8px !important; }
+    .light-card th, .light-card td { padding: 1.5px 1.5px !important; white-space: nowrap !important; }
+    th:first-child, td:first-child { position: static !important; }
   }
-  .wm-layer { position:fixed; inset:0; pointer-events:none; z-index:99; overflow:hidden; opacity:0.06; display:grid; grid-template-columns:repeat(3,1fr); gap:60px; padding:40px; }
-  .wm-cell { transform:rotate(-28deg); text-align:center; font-family:'Lora',serif; color:#fff; white-space:nowrap; }
-  .wm-cell b { display:block; font-size:20px; font-weight:700; }
-  .wm-cell span { font-size:10px; font-weight:400; }
-  @media print { .wm-layer { position:fixed; opacity:0.065; } }
-  .sheet { position:relative; }
-  .sheet::after { content:''; position:absolute; inset:0; pointer-events:none; opacity:0.06; background-repeat:repeat; background-size:320px 180px; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='320' height='180'%3E%3Cg transform='rotate(-26 160 90)' fill='%23ffffff' font-family='Georgia,serif' text-anchor='middle'%3E%3Ctext x='160' y='82' font-size='20' font-weight='700'%3ECapitanesverse%3C/text%3E%3Ctext x='160' y='100' font-size='10'%3E2027 MEX Single Game Report, created by Nile G.%3C/text%3E%3C/g%3E%3C/svg%3E"); }
+  /* High-Contrast Ultra-Readable Typography Overrides */
+  body, .sheet, table, td, th, div, span { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+  .rpt-title { font-size: 26px !important; font-weight: 700 !important; color: #090d16 !important; letter-spacing: 0.3px; }
+  .sec-hdr { font-size: 17px !important; font-weight: 700 !important; color: #090d16 !important; border-bottom: 2px solid #1631FF; padding-bottom: 3px; margin: 12px 0 7px !important; text-align: left !important; }
+  .ff-box { border: 1.5px solid #cbd5e1 !important; padding: 7px 5px !important; }
+  .ff-box div { color: #090d16 !important; font-weight: 700 !important; }
+  .sub-bar { font-size: 12.5px !important; font-weight: 700 !important; color: #090d16 !important; border: 1.5px solid #cbd5e1 !important; }
+  th { background: #1e293b !important; color: #ffffff !important; font-weight: 700 !important; letter-spacing: 0.3px; }
+  .light-card th { background: #1e293b !important; color: #ffffff !important; }
+  td { color: #090d16 !important; font-weight: 600 !important; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .ins-card { font-size: 12px !important; line-height: 1.45 !important; color: #090d16 !important; font-weight: 500 !important; border: 1.5px solid #cbd5e1 !important; border-left: 4px solid #1631FF !important; }
+  .rank-strip > div { background: #ffffff !important; border: 1.5px solid #cbd5e1 !important; border-radius: 5px; padding: 6px 4px !important; }
+  
+  @media print {
+    .duo-grid > div, .rank-strip, tr { break-inside: avoid !important; page-break-inside: avoid !important; }
+    .sec-hdr { break-after: avoid !important; page-break-after: avoid !important; }
+  }
+  @media print {
+    .duo-grid { gap: 5px !important; margin-top: 3px !important; }
+    .duo-grid > div { padding: 4px 5px !important; font-size: 9px !important; line-height: 1.2 !important; }
+    .duo-grid img, .duo-grid div[style*="border-radius:50%"] { width: 26px !important; height: 26px !important; }
+    #page3 .sec-hdr { margin: 5px 0 3px !important; font-size: 11px !important; }
+    #page3 .light-card { padding: 4px 6px !important; margin-bottom: 4px !important; }
+    #page3 table { font-size: 6.3px !important; }
+    #page3 th, #page3 td { padding: 1.5px 1.5px !important; }
+    #page3 .rank-strip { gap: 4px !important; margin-bottom: 4px !important; }
+    #page3 .rank-strip > div { padding: 3px 4px !important; }
+  }
+  .duo-grid { margin-top: 6px !important; break-before: avoid !important; page-break-before: avoid !important; }
+  #page3 > .light-card table th, #page3 > .light-card table td,
+  #page3 table:last-of-type th, #page3 table:last-of-type td {
+    padding: 2.5px 3px !important;
+    white-space: nowrap !important;
+    font-size: 8px !important;
+  }
+  #page3 .light-card { padding: 5px !important; width: 100% !important; box-sizing: border-box !important; overflow: hidden !important; }
+  #page3 .light-card table { width: 100% !important; max-width: 100% !important; table-layout: auto !important; font-size: 6.4px !important; }
+  #page3 .light-card th, #page3 .light-card td { padding: 2px 1.2px !important; letter-spacing: -0.01em !important; }
+  #page3 .light-card sup { font-size: 5px !important; }
+  #page3 .rank-strip { display: flex !important; flex-wrap: nowrap !important; justify-content: center !important; gap: 6px !important; width: 100% !important; }
+  #page3 .rank-strip > div { flex: 1 1 0 !important; max-width: 150px !important; }
 </style>
 </head>
 <body>
@@ -78,7 +170,8 @@
 <div id="page2" class="sheet"></div>
 <div id="page3" class="sheet"></div>
 <script>
-const wmLayer = '<svg aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4;"><defs><pattern id="cvWm" width="300" height="175" patternUnits="userSpaceOnUse" patternTransform="rotate(-26)"><text x="150" y="78" fill="#ffffff" fill-opacity="0.065" font-family="Lora,Georgia,serif" font-size="19" font-weight="700" text-anchor="middle">Capitanesverse</text><text x="150" y="94" fill="#ffffff" fill-opacity="0.065" font-family="Lora,Georgia,serif" font-size="9.5" text-anchor="middle">2027 MEX Single Game Report, created by Nile G.</text></pattern></defs><rect width="100%" height="100%" fill="url(#cvWm)"/></svg>';
+window.__allExtTms = [];
+const wmLayer = '<svg aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4;"><defs><pattern id="cvWm" width="300" height="175" patternUnits="userSpaceOnUse" patternTransform="rotate(-26)"><text x="150" y="78" fill="#0f172a" fill-opacity="0.065" font-family="Lora,Georgia,serif" font-size="19" font-weight="700" text-anchor="middle">Capitanesverse</text><text x="150" y="94" fill="#0f172a" fill-opacity="0.065" font-family="Lora,Georgia,serif" font-size="9.5" text-anchor="middle">2027 MEX Single Game Report, created by Nile G.</text></pattern></defs><rect width="100%" height="100%" fill="url(#cvWm)"/></svg>';
 const p = new URLSearchParams(location.search);
 let curSzn = p.get('season') || '2026-27';
 let reqGid = p.get('game') || '';
@@ -89,18 +182,20 @@ const cache = {};
 
 async function getBundle(szn) {
   if (cache[szn]) return cache[szn];
-  const [scR, lgR, mxR, exR, idxR] = await Promise.all([
+  const [scR, lgR, mxR, exR, idxR, rosR] = await Promise.all([
     fetch(`data/shot_charts_${szn}.json?v=${Date.now()}`),
     fetch(`data/league_lite_shots_${szn}.json?v=${Date.now()}`).catch(() => null),
     fetch(`data/mex_data_${szn}.json?v=${Date.now()}`).catch(() => null),
     fetch(`data/gleague_game_extremes.json?v=${Date.now()}`).catch(() => null),
-    fetch(`data/gleague_player_index.json?v=${Date.now()}`).catch(() => null)
+    fetch(`data/gleague_player_index.json?v=${Date.now()}`).catch(() => null),
+    fetch(`data/players_index.json?v=${Date.now()}`).catch(() => null)
   ]);
   const sc = await scR.json();
   const lg = (lgR && lgR.ok) ? await lgR.json() : {};
   const mx = (mxR && mxR.ok) ? await mxR.json() : {};
   const ex = (exR && exR.ok) ? await exR.json() : {};
   const pIdx = (idxR && idxR.ok) ? await idxR.json() : {};
+  const ros = (rosR && rosR.ok) ? await rosR.json() : {};
   const names = new Map();
   (Array.isArray(sc.players) ? sc.players : Object.values(sc.players || {})).forEach(v => { if (v && v.id) names.set(Number(v.id), v.name); });
   (Array.isArray(lg.players) ? lg.players : Object.values(lg.players || {})).forEach(v => { if (v && (v.id || v.pid)) names.set(Number(v.id || v.pid), v.name); });
@@ -115,21 +210,54 @@ const wmOverlay = () => {
   for (let r = 0; r < 6; r++) {
     for (let c = 0; c < 3; c++) {
       const x = 140 + c * 290, y = 90 + r * 175;
-      cells += `<g transform="translate(${x},${y}) rotate(-26)" fill="#ffffff" fill-opacity="0.065" font-family="Lora,Georgia,serif" text-anchor="middle"><text y="0" font-size="20" font-weight="700">Capitanesverse</text><text y="15" font-size="10">2027 MEX Single Game Report, created by Nile G.</text></g>`;
+      cells += `<g transform="translate(${x},${y}) rotate(-26)" fill="#0f172a" fill-opacity="0.065" font-family="Lora,Georgia,serif" text-anchor="middle"><text y="0" font-size="20" font-weight="700">Capitanesverse</text><text y="15" font-size="10">2027 MEX Single Game Report, created by Nile G.</text></g>`;
     }
   }
   return `<svg viewBox="0 0 860 1100" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;">${cells}</svg>`;
 };
 
+const HS_MAP = {"andersson-garcia": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/4702431.png", "andersson garcia": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/4702431.png", "boo-buie": "https://a.espncdn.com/combiner/i?img=/i/headshots/mens-college-basketball/players/full/4592712.png", "boo buie": "https://a.espncdn.com/combiner/i?img=/i/headshots/mens-college-basketball/players/full/4592712.png", "felipe-haase": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/4278110.png", "felipe haase": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/4278110.png", "james-bouknight": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/4431712.png", "james bouknight": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/4431712.png", "lj-figueroa": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/4397125.png", "lj figueroa": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/4397125.png", "rj-melendez": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/4683738.png", "rj melendez": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/4683738.png", "chad-baker-mazara": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/4700877.png", "chad bakermazara": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/4700877.png", "daniel-rivera": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5105982.png", "daniel rivera": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5105982.png", "david-sloan": "https://a.espncdn.com/combiner/i?img=/i/headshots/mens-college-basketball/players/full/4592212.png", "david sloan": "https://a.espncdn.com/combiner/i?img=/i/headshots/mens-college-basketball/players/full/4592212.png", "quinn-denker": "https://a.espncdn.com/combiner/i?img=/i/headshots/mens-college-basketball/players/full/5176300.png", "quinn denker": "https://a.espncdn.com/combiner/i?img=/i/headshots/mens-college-basketball/players/full/5176300.png", "rafael-castro": "https://cdn.nba.com/headshots/nba/latest/1040x760/1643572.png", "rafael castro": "https://cdn.nba.com/headshots/nba/latest/1040x760/1643572.png", "tae-dozier": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/4901934.png", "tae dozier": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/4901934.png", "zeke-mayo": "https://a.espncdn.com/combiner/i?img=/i/headshots/mens-college-basketball/players/full/4897251.png&w=350&h=254", "zeke mayo": "https://a.espncdn.com/combiner/i?img=/i/headshots/mens-college-basketball/players/full/4897251.png&w=350&h=254", "terri-miller-jr": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5175976.png", "terri miller jr": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5175976.png", "manny-camper": "https://a.espncdn.com/combiner/i?img=/i/headshots/mens-college-basketball/players/full/4279751.png&w=350&h=254", "manny camper": "https://a.espncdn.com/combiner/i?img=/i/headshots/mens-college-basketball/players/full/4279751.png&w=350&h=254"};
 function drawCourtSvg(shots) {
-  const court = `<rect x="-250" y="-47.5" width="500" height="470" fill="none" stroke="#334155" stroke-width="2"/><rect x="-80" y="-47.5" width="160" height="190" fill="none" stroke="#334155" stroke-width="1.5"/><circle cx="0" cy="142.5" r="60" fill="none" stroke="#334155" stroke-width="1.5"/><circle cx="0" cy="0" r="7.5" fill="none" stroke="#f59e0b" stroke-width="2"/><line x1="-220" y1="-47.5" x2="-220" y2="92.5" stroke="#334155" stroke-width="1.5"/><line x1="220" y1="-47.5" x2="220" y2="92.5" stroke="#334155" stroke-width="1.5"/><path d="M -220 92.5 A 237.5 237.5 0 0 0 220 92.5" fill="none" stroke="#334155" stroke-width="1.5"/>`;
-  const dots = (shots || []).map(sh => {
-    const x = Number(sh.x || 0), y = Math.min(410, Number(sh.y || 0));
-    return sh.made
-      ? `<circle cx="${x}" cy="${y}" r="4.3" fill="#22c55e" fill-opacity="0.88"/>`
-      : `<text x="${x}" y="${y + 3}" fill="#ef4444" font-size="9" font-weight="700" text-anchor="middle">x</text>`;
+  const cx = 250, by = 52.5;
+  const marks = (shots || []).map(sh => {
+    const x = cx + Number(sh.x || 0), y = by + Number(sh.y || 0);
+    if (x < 6 || x > 494 || y < 6 || y > 464) return '';
+    if (Number(sh.made) === 1) {
+      return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5.5" fill="#22c55e" fill-opacity="0.92" stroke="#052e16" stroke-width="1.3"/>`;
+    }
+    const r = 4.6;
+    return `<g stroke="#ef4444" stroke-width="2.2" stroke-linecap="round"><line x1="${(x - r).toFixed(1)}" y1="${(y - r).toFixed(1)}" x2="${(x + r).toFixed(1)}" y2="${(y + r).toFixed(1)}"/><line x1="${(x + r).toFixed(1)}" y1="${(y - r).toFixed(1)}" x2="${(x - r).toFixed(1)}" y2="${(y + r).toFixed(1)}"/></g>`;
   }).join('');
-  return `<svg viewBox="-255 -52 510 475" style="width:100%;max-height:272px;background:#04060b;border:1px solid #1e293b;display:block;">${court}${dots}</svg>`;
+
+  return `<svg viewBox="0 0 500 470" style="width:100%;height:auto;max-height:300px;background:#080e1a;border:1.5px solid #1e293b;border-radius:6px;display:block;">
+    <rect x="0" y="0" width="500" height="470" fill="#080e1a"/>
+    <rect x="4" y="4" width="492" height="462" fill="none" stroke="#475569" stroke-width="2"/>
+    <!-- Outer 16ft Paint & Inner 12ft Lane -->
+    <rect x="170" y="4" width="160" height="190" fill="#0f172a" fill-opacity="0.65" stroke="#64748b" stroke-width="1.8"/>
+    <rect x="190" y="4" width="120" height="190" fill="none" stroke="#475569" stroke-width="1.3"/>
+    <!-- Lane Hash Marks -->
+    <g stroke="#64748b" stroke-width="1.6">
+      <line x1="163" y1="74" x2="170" y2="74"/><line x1="330" y1="74" x2="337" y2="74"/>
+      <line x1="163" y1="86" x2="170" y2="86"/><line x1="330" y1="86" x2="337" y2="86"/>
+      <line x1="163" y1="116" x2="170" y2="116"/><line x1="330" y1="116" x2="337" y2="116"/>
+      <line x1="163" y1="146" x2="170" y2="146"/><line x1="330" y1="146" x2="337" y2="146"/>
+    </g>
+    <!-- Free Throw Circle (Solid Top, Dashed Bottom) -->
+    <path d="M 190 194 A 60 60 0 0 0 310 194" fill="none" stroke="#64748b" stroke-width="1.7"/>
+    <path d="M 190 194 A 60 60 0 0 1 310 194" fill="none" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6,6"/>
+    <!-- Restricted Area 4ft Arc -->
+    <path d="M 210 52.5 A 40 40 0 0 0 290 52.5" fill="none" stroke="#64748b" stroke-width="1.6"/>
+    <!-- 3-Point Corner Lines & 23.75ft Arc -->
+    <line x1="30" y1="4" x2="30" y2="141" stroke="#64748b" stroke-width="1.9"/>
+    <line x1="470" y1="4" x2="470" y2="141" stroke="#64748b" stroke-width="1.9"/>
+    <path d="M 30 141 A 237.5 237.5 0 0 0 470 141" fill="none" stroke="#64748b" stroke-width="1.9"/>
+    <!-- Half-Court Circle -->
+    <path d="M 190 466 A 60 60 0 0 1 310 466" fill="none" stroke="#64748b" stroke-width="1.7"/>
+    <!-- Backboard & Rim -->
+    <line x1="220" y1="40" x2="280" y2="40" stroke="#e2e8f0" stroke-width="3"/>
+    <circle cx="250" cy="52.5" r="7.5" fill="none" stroke="#f97316" stroke-width="2.4"/>
+    ${marks}
+  </svg>`;
 }
 
 function renderReport(b, gid) {
@@ -140,7 +268,7 @@ function renderReport(b, gid) {
   const lbl = String(gm.label || '');
   const dMatch = lbl.match(/(\d{4}-\d{2}-\d{2})/);
   const gDate = String(gm.date || (dMatch ? dMatch[1] : '2026-11-29'));
-  const ddmm = gDate.length >= 10 ? `${gDate.slice(8, 10)}/${gDate.slice(5, 7)}` : gDate;
+  const ddmm = gDate.length >= 10 ? `${gDate.slice(5, 7)}/${gDate.slice(8, 10)}` : gDate;
   const oMatch = lbl.match(/(?:@|vs\.?)\s*([A-Z]{2,4})/);
   const oppCode = String(gm.opp || (oMatch ? oMatch[1] : 'OPP')).toUpperCase();
   const oppName = TEAM_NAMES[oppCode] || oppCode;
@@ -176,7 +304,7 @@ function renderReport(b, gid) {
   const sznTms = (b.ex.teamGames || []).filter(x => x.szn === curSzn && String(x.date) <= gDate);
   const poolTms = sznTms.length >= 10 ? sznTms : (b.ex.teamGames || []).filter(x => x.szn === curSzn);
   const pctRank = (arr, val, hi = true) => arr.length ? Math.round((arr.filter(v => hi ? v <= val : v >= val).length / arr.length) * 100) : 50;
-  const ffCard = (lbl, val, pct) => `<div class="ff-box ${pct >= 70 ? 'hi' : pct <= 30 ? 'lo' : ''}"><div style="font-size:9px;color:#475569;">${lbl}</div><div style="font-size:15px;font-weight:700;">${val.toFixed(1)}%</div><div style="font-size:9px;color:#64748b;">${ord(pct)}</div></div>`;
+  const ffCard = (lbl, val, pct) => `<div class="ff-box ${pct >= 70 ? 'hi' : pct <= 30 ? 'lo' : ''}"><div style="font-size:9px;color:#475569;">${lbl}</div><div style="font-size:15px;font-weight:700;">${val.toFixed(1)}%</div><div style="font-size:9px;color:#64748b;">${ord(pct)} %ile</div></div>`;
 
   const buildBoxRows = side => {
     const officialSide = (gBoxP || []).filter(x => x.side === side);
@@ -252,7 +380,7 @@ function renderReport(b, gid) {
       const blkPct = (hasEv && opp2pa * onFloorShare > 0.5) ? ((p.blk / (opp2pa * onFloorShare)) * 100).toFixed(1) + '%' : '&mdash;';
       const pm = p.pm != null ? p.pm : (side === 'off' ? (p.offPtsOn - p.defPtsOn) : null);
       const pmStr = pm == null ? '&mdash;' : (pm > 0 ? '<span style="color:#3FCF5C;">+' + pm + '</span>' : pm < 0 ? '<span style="color:#f87171;">' + pm + '</span>' : '0');
-      return { min, pts: p.pts, html: '<tr><td style="font-weight:700;">' + fmtShort(p.name) + '</td><td>' + min + '</td><td>' + usg + '</td><td>' + ortg + '</td><td>' + ts + '</td><td>' + p.ast + ':' + p.tov + '</td><td>' + orPct + '</td><td>' + drPct + '</td><td>' + stlPct + '</td><td>' + blkPct + '</td><td>' + fg2m + '-' + fg2a + '</td><td>' + p.fg3m + '-' + p.fg3a + '</td><td>' + p.ftm + '-' + p.fta + '</td><td>' + pmStr + '</td></tr>' };
+      return { min, pts: p.pts, html: '<tr><td style="font-weight:700;">' + fmtShort(p.name) + '</td><td>' + min + '</td><td style="font-weight:700;">' + p.pts + '</td><td>' + usg + '</td><td>' + ortg + '</td><td>' + ts + '</td><td>' + p.ast + ':' + p.tov + '</td><td>' + orPct + '</td><td>' + drPct + '</td><td>' + stlPct + '</td><td>' + blkPct + '</td><td>' + fg2m + '-' + fg2a + '</td><td>' + p.fg3m + '-' + p.fg3a + '</td><td>' + p.ftm + '-' + p.fta + '</td><td>' + pmStr + '</td></tr>' };
     }).sort((a, x) => x.min - a.min || x.pts - a.pts).map(x => x.html).join('');
   };
 
@@ -268,11 +396,11 @@ const ctxCalc = (arr, tot) => {
   const ctxRows = [
     ['All Field Goals', () => true],
     ['Dunks', x => /dunk/i.test(x.sub || x.act || '')],
-    ['At the Rim (<=4 ft)', x => Number(x.dist || 99) <= 4],
-    ['Other 2-PT (Mid)', x => x.val !== 3 && Number(x.dist || 99) > 4],
+    ['At the Rim (<=4 ft)', x => Number((x.d ?? x.dist) || 99) <= 4],
+    ['Other 2-PT (Mid)', x => x.val !== 3 && Number((x.d ?? x.dist) || 99) > 4],
     ['3-Pt Jumpers', x => x.val === 3],
-    ['Transition / Early Clock', x => x.clk === 'early'],
-    ['Half-Court', x => x.clk !== 'early'],
+    ['Transition / Early Clock', x => (x.sc ?? x.clk) === 'early'],
+    ['Half-Court', x => (x.sc ?? x.clk) !== 'early'],
     ['2nd Chance', x => !!x.oreb]
   ].map(([lbl, fn]) => {
     const mc = ctxCalc(mS.sh.filter(fn), mS.fga), oc = ctxCalc(oS.sh.filter(fn), oS.fga);
@@ -280,9 +408,9 @@ const ctxCalc = (arr, tot) => {
   }).join('');
 
   const zoneDefs = [
-    ['Restricted Area (<=4 ft)', x => x.val !== 3 && Number(x.dist || 99) <= 4],
-    ['In The Paint (Non-RA)', x => x.val !== 3 && Number(x.dist || 99) > 4 && Number(x.dist || 99) <= 14],
-    ['Mid-Range (15+ ft 2PT)', x => x.val !== 3 && Number(x.dist || 99) > 14],
+    ['Restricted Area (<=4 ft)', x => x.val !== 3 && Number((x.d ?? x.dist) || 99) <= 4],
+    ['In The Paint (Non-RA)', x => x.val !== 3 && Number((x.d ?? x.dist) || 99) > 4 && Number((x.d ?? x.dist) || 99) <= 14],
+    ['Mid-Range (15+ ft 2PT)', x => x.val !== 3 && Number((x.d ?? x.dist) || 99) > 14],
     ['Corner 3-Pointers', x => x.val === 3 && Math.abs(Number(x.x || 0)) >= 215 && Number(x.y || 0) <= 92],
     ['Above the Break 3', x => x.val === 3 && !(Math.abs(Number(x.x || 0)) >= 215 && Number(x.y || 0) <= 92)]
   ];
@@ -290,6 +418,18 @@ const ctxCalc = (arr, tot) => {
     const mc = ctxCalc(mS.sh.filter(fn), mS.fga), oc = ctxCalc(oS.sh.filter(fn), oS.fga);
     return '<tr><td style="font-weight:700;">' + lbl + '</td><td>' + mc.ma + '</td><td>' + mc.efg + '</td><td>' + mc.sh + '</td><td>' + mc.ast + '</td><td style="border-left:1px solid #334155;">' + oc.ma + '</td><td>' + oc.efg + '</td><td>' + oc.sh + '</td><td>' + oc.ast + '</td></tr>';
   }).join('');
+
+  const TEAM_COLORS = {
+    MXC:'#1631FF', AUS:'#1F2937', BHM:'#003DA5', CAP:'#C8102E', CCG:'#860038', CPS:'#007A33',
+    DEL:'#006BB6', GRG:'#0E2240', GBO:'#00788C', IWA:'#0C2340', LIN:'#18181B', MNE:'#007A33',
+    MHU:'#5D76A9', MCC:'#C8102E', NOB:'#002D62', OKL:'#007AC1', OSC:'#0077C0', RAP:'#CE1141',
+    RGV:'#CE1141', RCR:'#E03A3E', SLC:'#002B5C', SCW:'#1D428A', SXF:'#98002E', SBL:'#552583',
+    STO:'#5A2D81', TEX:'#00538C', VAL:'#1D1160', WES:'#006BB6', WCB:'#CE1141', WIS:'#00471B',
+    SD:'#C8102E', CLC:'#860038', IMA:'#002D62'
+  };
+  const oppBg = TEAM_COLORS[oppCode] || '#1e3a8a';
+  const ocH = document.getElementById('oppCourtHdr'); if (ocH) ocH.textContent = (oppName || oppCode) + ' ? Shot Chart';
+  window.__allExtTms = (b.ex && b.ex.teamGames) ? b.ex.teamGames : [];
 
   document.getElementById('page1').innerHTML = wmLayer + 
     '<div class="rpt-title">' + rptHeaderTitle + '</div>'
@@ -310,10 +450,10 @@ const ctxCalc = (arr, tot) => {
     + '<div class="sub-bar" style="font-size:10.5px;line-height:1.35;"><span>2PM-2PA: ' + mS.fg2m + '-' + mS.fg2a + ' &middot; 2PT TS%: ' + mS.ts2 + '%<br>3PM-3PA: ' + mS.fg3m + '-' + mS.fg3a + ' &middot; 3PT TS%: ' + mS.ts3 + '%</span><span style="text-align:right;">3PAr: ' + (mS.fga ? ((mS.fg3a / mS.fga) * 100).toFixed(1) : '0.0') + '%<br>FTr: ' + mS.ftr.toFixed(1) + '%</span></div>'
     + '<div class="sub-bar" style="font-size:10.5px;line-height:1.35;"><span>2PM-2PA: ' + oS.fg2m + '-' + oS.fg2a + ' &middot; 2PT TS%: ' + oS.ts2 + '%<br>3PM-3PA: ' + oS.fg3m + '-' + oS.fg3a + ' &middot; 3PT TS%: ' + oS.ts3 + '%</span><span style="text-align:right;">3PAr: ' + (oS.fga ? ((oS.fg3a / oS.fga) * 100).toFixed(1) : '0.0') + '%<br>FTr: ' + oS.ftr.toFixed(1) + '%</span></div>'
     + '</div>'
-    + '<div class="courts">' + drawCourtSvg(mS.sh) + drawCourtSvg(oS.sh) + '</div>'
+    + '<div id="insightsSlot" style="margin:8px 0 14px;"></div><div class="courts">' + drawCourtSvg(mS.sh) + drawCourtSvg(oS.sh) + '</div>'
     + '<div class="boxes">'
-    + '<table><thead><tr><th>MXC Player</th><th>MIN</th><th>USG%</th><th>ORTG</th><th>TS%</th><th>AST:TOV</th><th>OR%</th><th>DR%</th><th>STL%</th><th>BLK%</th><th>2PT</th><th>3PT</th><th>FT</th><th>+/-</th></tr></thead><tbody>' + buildBoxRows('off') + '</tbody></table>'
-    + '<table><thead><tr><th>' + oppCode + ' Player</th><th>MIN</th><th>USG%</th><th>ORTG</th><th>TS%</th><th>AST:TOV</th><th>OR%</th><th>DR%</th><th>STL%</th><th>BLK%</th><th>2PT</th><th>3PT</th><th>FT</th><th>+/-</th></tr></thead><tbody>' + buildBoxRows('def') + '</tbody></table>'
+    + '<table><thead><tr><th>MXC Player</th><th>MIN</th><th>PTS</th><th>USG%</th><th>ORTG</th><th>TS%</th><th>A:TO</th><th>OR%</th><th>DR%</th><th>STL%</th><th>BLK%</th><th>2PT</th><th>3PT</th><th>FT</th><th>+/-</th></tr></thead><tbody>' + buildBoxRows('off') + '</tbody></table>'
+    + '<table><thead><tr><th>' + oppCode + ' Player</th><th>MIN</th><th>PTS</th><th>USG%</th><th>ORTG</th><th>TS%</th><th>A:TO</th><th>OR%</th><th>DR%</th><th>STL%</th><th>BLK%</th><th>2PT</th><th>3PT</th><th>FT</th><th>+/-</th></tr></thead><tbody>' + buildBoxRows('def') + '</tbody></table>'
     + '</div>'
     + '<div class="sec-hdr">Play-by-Play Shot &amp; Context Breakdown</div>'
     + '<table style="margin-bottom:8px;"><thead><tr><th>Split / Context</th><th>MXC FGM-A</th><th>eFG%</th><th>Share</th><th>AST%</th><th style="border-left:1px solid #334155;">' + oppCode + ' FGM-A</th><th>eFG%</th><th>Share</th><th>AST%</th></tr></thead><tbody>' + ctxRows + '</tbody></table>'
@@ -323,6 +463,13 @@ const ctxCalc = (arr, tot) => {
   renderPages2And3(b, gId, gDate, oppCode, gPoss, mS, oS);
 }
 function renderPages2And3(b, gId, gDate, oppCode, gPoss, mS, oS) {
+  const gid = gId;
+  const szn = b.szn || new URLSearchParams(location.search).get('season') || '2026-27';
+  const oppName = oppCode;
+  const TEAM_COLORS = { MXC:'#1631FF', AUS:'#1F2937', BHM:'#003DA5', CAP:'#C8102E', CCG:'#860038', CPS:'#007A33', DEL:'#006BB6', GRG:'#0E2240', GBO:'#00788C', IWA:'#0C2340', LIN:'#18181B', MNE:'#007A33', MHU:'#5D76A9', MCC:'#C8102E', NOB:'#002D62', OKL:'#007AC1', OSC:'#0077C0', RAP:'#CE1141', RGV:'#CE1141', RCR:'#E03A3E', SLC:'#002B5C', SCW:'#1D428A', SXF:'#98002E', SBL:'#552583', STO:'#5A2D81', TEX:'#00538C', VAL:'#1D1160', WES:'#006BB6', WCB:'#CE1141', WIS:'#00471B', SD:'#C8102E', CLC:'#860038', IMA:'#002D62' };
+  const oppBg = TEAM_COLORS[oppCode] || '#1e3a8a';
+  const ocH = document.getElementById('oppCourtHdr'); if (ocH) ocH.textContent = (oppName || oppCode) + ' ? Shot Chart';
+
   const allGames = b.sc.games || [];
   const validGids = new Set(allGames.filter(g => String(g.date || '') <= gDate).map(g => String(g.id || g.gid)));
   const sznPossToDate = (b.sc.poss || []).filter(x => validGids.has(String(x.gid)));
@@ -370,10 +517,10 @@ function renderPages2And3(b, gId, gDate, oppCode, gPoss, mS, oS) {
     if (Math.abs(swing) < 6) return '';
     const x1 = toX(r.sPct), x2 = toX(r.ePct), w = Math.max(4, x2 - x1), mid = Math.min(W - pR - 28, Math.max(pL + 28, (x1 + x2) / 2));
     const by = (rbIdx % 2 === 0) ? (pT + 2) : (pT + 18); rbIdx += 1;
-    const isMxc = swing > 0, col = isMxc ? '#3b82f6' : '#ef4444';
+    const isMxc = swing > 0, col = isMxc ? '#3b82f6' : '#b91c1c';
     const tag = isMxc ? ('MXC ' + r.mp + '-' + r.op) : (oppCode + ' ' + r.op + '-' + r.mp);
     return '<rect x="' + x1.toFixed(1) + '" y="' + pT + '" width="' + w.toFixed(1) + '" height="' + ph + '" fill="' + col + '" fill-opacity="0.14"/>'
-      + '<rect x="' + (mid - 26).toFixed(1) + '" y="' + by + '" width="52" height="13" rx="2" fill="' + (isMxc ? '#1631FF' : '#991b1b') + '" stroke="' + (isMxc ? '#FBBF24' : '#fca5a5') + '" stroke-width="0.7"/>'
+      + '<rect x="' + (mid - 26).toFixed(1) + '" y="' + by + '" width="52" height="13" rx="2" fill="' + (isMxc ? '#1631FF' : '#991b1b') + '" stroke="' + (isMxc ? '#b45309' : '#fca5a5') + '" stroke-width="0.7"/>'
       + '<text x="' + mid.toFixed(1) + '" y="' + (by + 9.5) + '" fill="#fff" font-size="8" font-weight="700" font-family="Oswald" text-anchor="middle">' + tag + '</text>';
   }).join('');
   const qDivs = Array.from({ length: maxP }, (_, qi) => qi + 1).map(q => {
@@ -447,17 +594,30 @@ function renderPages2And3(b, gId, gDate, oppCode, gPoss, mS, oS) {
   const gbDuos = duos.filter(u => (isGuard(u.ids[0]) && isBig(u.ids[1])) || (isBig(u.ids[0]) && isGuard(u.ids[1])));
 
   const slotCard = (lbl, u, sznMap, metric, isGood) => {
-    const col = isGood ? '#22c55e' : '#ef4444';
-    if (!u || !Array.isArray(u.ids)) return `<div style="background:#080c14;border:1px solid #1e293b;border-radius:4px;padding:6px;text-align:center;"><div style="font-size:9px;color:#9ca3af;text-transform:uppercase;">${lbl}</div><div style="font-size:11px;color:#64748b;margin-top:3px;">Below min. poss</div></div>`;
+    const col = isGood ? '#15803d' : '#b91c1c';
+    const ring = isGood ? '#15803d' : '#b91c1c';
+    if (!u || !Array.isArray(u.ids)) return `<div style="background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:6px;padding:8px;text-align:center;"><div style="font-size:10px;font-weight:700;color:#334155;text-transform:uppercase;">${lbl}</div><div style="font-size:11px;color:#64748b;margin-top:4px;">Below min. poss</div></div>`;
     const su = sznMap.get(u.ids.join(','));
     const names = u.ids.map(id => fmtShort(b.names.get(id) || ('#' + id))).join(' / ');
+    const imgs = u.ids.map((id, idx) => {
+      const rec = (b.pIdx || {})[String(id)] || {};
+      const normK = x => String(x || '').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9\s]/g,'').trim();
+      const fullN = normK(b.names.get(id));
+      const shortN = normK(fmtShort(b.names.get(id)));
+      const lastN = fullN.split(/\s+/).filter(w => !['jr','sr','ii','iii','iv'].includes(w)).pop() || '';
+      const src = rec.headshot || rec.photo || HS_MAP[String(id)] || HS_MAP[fullN] || HS_MAP[shortN] || `https://nba.com{id}.png`;
+      const fb = `https://cdn.nba.com/headshots/nba/latest/260x190/${id}.png`;
+      const ini = (fmtShort(b.names.get(id) || '') || '#').split(/\s+/).map(w => w).join('').slice(0, 2).toUpperCase();
+      return `<div style="position:relative;width:44px;height:44px;border-radius:50%;overflow:hidden;background:#e2e8f0;border:2px solid ${ring};margin-left:${idx ? '-10px' : '0'};display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#1e293b;flex-shrink:0;"><img src="${src}" alt="" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='${fb}';}else{this.style.display='none';}" onload="if(this.nextElementSibling)this.nextElementSibling.style.display='none';" style="width:100%;height:100%;object-fit:cover;object-position:top center;position:relative;z-index:2;"><span style="position:absolute;z-index:1;">${ini}</span></div>`;
+    }).join('');
     const val = metric === 'off' ? `${u.offR.toFixed(1)} ORtg` : metric === 'def' ? `${u.defR.toFixed(1)} DRtg` : `${u.net >= 0 ? '+' : ''}${u.net.toFixed(1)} Net`;
     const sznVal = !su ? '' : metric === 'off' ? `Szn: ${su.offR.toFixed(1)} ORtg (${su.poss}p)` : metric === 'def' ? `Szn: ${su.defR.toFixed(1)} DRtg (${su.poss}p)` : `Szn: ${su.net >= 0 ? '+' : ''}${su.net.toFixed(1)} Net (${su.poss}p)`;
-    return `<div style="background:#080c14;border:1px solid #1e293b;border-radius:4px;padding:6px 5px;text-align:center;">
-      <div style="font-size:9px;color:#9ca3af;letter-spacing:0.4px;text-transform:uppercase;margin-bottom:3px;">${lbl}</div>
-      <div style="font-size:10.5px;font-weight:700;color:#f3f4f6;margin:2px 0;line-height:1.2;">${names}</div>
-      <div style="font-size:13px;font-weight:700;color:${col};line-height:1.15;">${val} <span style="font-size:10px;font-weight:500;">(${u.poss}p)</span></div>
-      ${sznVal ? `<div style="font-size:9.5px;color:#9ca3af;margin-top:2px;">${sznVal}</div>` : ''}
+    return `<div style="background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:6px;padding:7px 6px;text-align:center;">
+      <div style="font-size:10px;font-weight:700;color:#334155;letter-spacing:0.4px;text-transform:uppercase;margin-bottom:4px;">${lbl}</div>
+      <div style="display:flex;justify-content:center;align-items:center;margin-bottom:4px;">${imgs}</div>
+      <div style="font-size:11.5px;font-weight:700;color:#0f172a;margin:2px 0;line-height:1.2;">${names}</div>
+      <div style="font-size:13.5px;font-weight:700;color:${col};line-height:1.15;">${val} <span style="font-size:10.5px;font-weight:600;">(${u.poss}p)</span></div>
+      ${sznVal ? `<div style="font-size:10px;font-weight:600;color:#334155;margin-top:2px;">${sznVal}</div>` : ''}
     </div>`;
   };
 
@@ -466,23 +626,26 @@ function renderPages2And3(b, gId, gDate, oppCode, gPoss, mS, oS) {
   const triosOffWorst = trios.slice().sort((a, x) => a.offR - x.offR)[0];
   const triosDefWorst = trios.slice().sort((a, x) => x.defR - a.defR)[0];
 
-  // Individual On/Off Court Impact Table (min. 20 total possessions)
+  // Individual On/Off Court Impact Table (game-scale possessions matching 96-poss pace, sorted most -> least)
   const onOffRows = Array.from(b.names.entries()).map(([pid, full]) => {
-    let onP = 0, onPf = 0, onPa = 0, offP = 0, offPf = 0, offPa = 0;
+    let onOffP = 0, onDefP = 0, onPf = 0, onPa = 0, offOffP = 0, offDefP = 0, offPf = 0, offPa = 0;
     chrono.forEach(ps => {
       const on = Array.isArray(ps.on) && ps.on.map(Number).includes(pid);
       const pv = Math.max(0, Math.min(4, Number(ps.pts || 0))), off = ps.side === 'off';
-      if (on) { onP += 1; if (off) onPf += pv; else onPa += pv; }
-      else { offP += 1; if (off) offPf += pv; else offPa += pv; }
+      if (on) { if (off) { onOffP++; onPf += pv; } else { onDefP++; onPa += pv; } }
+      else { if (off) { offOffP++; offPf += pv; } else { offDefP++; offPa += pv; } }
     });
-    if (onP < 20) return null;
-    const onO = (onPf / Math.max(1, onP / 2)) * 100, onD = (onPa / Math.max(1, onP / 2)) * 100, onNet = onO - onD;
-    const offNet = offP >= 8 ? (((offPf - offPa) / Math.max(1, offP / 2)) * 100) : null;
+    const onGameP = Math.round((onOffP + onDefP) / 2);
+    if (onGameP < 10) return null;
+    const onO = onOffP > 0 ? (onPf / onOffP) * 100 : 0;
+    const onD = onDefP > 0 ? (onPa / onDefP) * 100 : 0;
+    const onNet = onO - onD;
+    const offNet = (offOffP >= 4 && offDefP >= 4) ? ((offPf / offOffP) * 100 - (offPa / offDefP) * 100) : null;
     const swing = offNet != null ? (onNet - offNet) : null;
-    return { name: fmtShort(full), onP, onO, onD, onNet, offNet, swing };
-  }).filter(Boolean).sort((a, x) => (x.swing ?? x.onNet) - (a.swing ?? a.onNet)).map(r => {
-    const cNet = r.onNet >= 0 ? '#22c55e' : '#ef4444';
-    const cSw = r.swing == null ? '#9ca3af' : r.swing >= 0 ? '#22c55e' : '#ef4444';
+    return { name: fmtShort(full), onP: onGameP, onO, onD, onNet, offNet, swing };
+  }).filter(Boolean).sort((a, x) => x.onP - a.onP || x.onNet - a.onNet).map(r => {
+    const cNet = r.onNet >= 0 ? '#15803d' : '#b91c1c';
+    const cSw = r.swing == null ? '#475569' : r.swing >= 0 ? '#15803d' : '#b91c1c';
     return `<tr><td style="font-weight:700;">${r.name}</td><td>${r.onP}</td><td>${r.onO.toFixed(1)}</td><td>${r.onD.toFixed(1)}</td><td style="color:${cNet};font-weight:700;">${r.onNet >= 0 ? '+' : ''}${r.onNet.toFixed(1)}</td><td>${r.offNet != null ? ((r.offNet >= 0 ? '+' : '') + r.offNet.toFixed(1)) : '&mdash;'}</td><td style="color:${cSw};font-weight:700;">${r.swing != null ? ((r.swing >= 0 ? '+' : '') + r.swing.toFixed(1)) : '&mdash;'}</td></tr>`;
   }).join('');
 
@@ -495,164 +658,148 @@ function renderPages2And3(b, gId, gDate, oppCode, gPoss, mS, oS) {
     return sd > 0.01 ? { mean, sd, z: (val - mean) / sd } : null;
   };
   const candidates = [];
-  const addZ = (zObj, tag, color, body, minZ) => { if (zObj && Math.abs(zObj.z) >= (minZ || 1.25)) candidates.push({ score: Math.abs(zObj.z) * 15, tag, color, body }); };
-  const isRimSh = x => /dunk|layup|tip|hook/i.test(x.sub || '') || Number(x.dist || 99) <= 4;
+  (() => {
+    const allPoss = b.sc.poss || [], allShots = b.sc.shots || [];
+    // gPoss already passed in
+    const gMxcPoss = Math.max(1, gPoss.filter(x => x.side === 'off').length);
+    const mSh = allShots.filter(x => Number(x.g || x.gid) === Number(gid) && x.side === 'off');
+    const oSh = allShots.filter(x => Number(x.g || x.gid) === Number(gid) && x.side === 'def');
+    const mFga = Math.max(1, mSh.length);
+    const isRimSh = x => Number((x.d ?? x.dist) || 99) <= 4 || String(x.zone || '').includes('Restricted');
+    const is3Sh = x => Number(x.val || 0) === 3 || String(x.zone || '').includes('3');
+    const isC3Sh = x => is3Sh(x) && Number(x.y || 999) <= 92 && Math.abs(Number(x.x || 0)) >= 220;
+    const mRim = mSh.filter(isRimSh), m3All = mSh.filter(is3Sh), mC3 = mSh.filter(isC3Sh);
+    const mLate = mSh.filter(x => (x.sc ?? x.clk) != null && Number((x.sc ?? x.clk)) <= 6), mEarly = mSh.filter(x => (x.sc ?? x.clk) != null && Number((x.sc ?? x.clk)) >= 16);
+    const mAvgDist = mSh.reduce((a, x) => a + Number((x.d ?? x.dist) || 0), 0) / mFga, oAvgDist = oSh.reduce((a, x) => a + Number((x.d ?? x.dist) || 0), 0) / Math.max(1, oSh.length);
+    const gTos = (b.sc.tos || []).filter(x => Number(x.g || x.gid) === Number(gid)); const mLiveTo = gTos.filter(x => x.side === 'off' && x.live).length, mDeadTo = gPoss.filter(x => x.side === 'off' && x.tov && !x.liveTo).length;
 
-  const allExtTms = b.ex.teamGames || [];
-  const sznMxcLogs = allExtTms.filter(x => x.szn === curSzn && x.tm === 'MXC');
-  const gOrtg = (ms / Math.max(1, mS.poss)) * 100, gDrtg = (os / Math.max(1, oS.poss)) * 100;
-  const zOrtg = zInfo(sznMxcLogs.map(x => x.ortg), gOrtg), zDrtg = zInfo(sznMxcLogs.map(x => x.drtg), gDrtg);
-
-  const gRim = mS.sh.filter(isRimSh), g3s = mS.sh.filter(x => x.val === 3);
-  const gC3 = g3s.filter(x => Math.abs(Number(x.x || 0)) >= 215 && Number(x.y || 0) <= 92);
-  const gEarly = mS.sh.filter(x => x.clk === 'early'), gLate = mS.sh.filter(x => x.clk === 'late');
-  const gRimShare = (gRim.length / Math.max(1, mS.fga)) * 100, g3Par = (g3s.length / Math.max(1, mS.fga)) * 100;
-  const gCornerRate = g3s.length ? (gC3.length / g3s.length) * 100 : null;
-  const gEarlyRate = (gEarly.length / Math.max(1, mS.fga)) * 100, gLateRate = (gLate.length / Math.max(1, mS.fga)) * 100;
-  const mAvgDist = mS.sh.length ? (mS.sh.reduce((a, x) => a + Number(x.dist || 0), 0) / mS.sh.length) : 0;
-  const oAvgDist = oS.sh.length ? (oS.sh.reduce((a, x) => a + Number(x.dist || 0), 0) / oS.sh.length) : 0;
-  const mTos = (b.sc.turnovers || []).filter(x => String(x.gid) === gId && x.side === 'off');
-  const mLiveTo = mTos.filter(x => Number(x.live) === 1).length, mDeadTo = mTos.length - mLiveTo;
-  const gLiveRate = (mLiveTo / Math.max(1, mS.poss)) * 100;
-
-  const sMxcSh = (b.sc.shots || []).filter(x => x.side === 'off');
-  const s3All = sMxcSh.filter(x => x.val === 3);
-  const sRimShare = sMxcSh.length ? (sMxcSh.filter(isRimSh).length / sMxcSh.length) * 100 : gRimShare;
-  const s3Par = sMxcSh.length ? (s3All.length / sMxcSh.length) * 100 : g3Par;
-  const sCornerRate = s3All.length ? (s3All.filter(x => Math.abs(Number(x.x || 0)) >= 215 && Number(x.y || 0) <= 92).length / s3All.length) * 100 : (gCornerRate || 0);
-
-  const lgTms = Array.isArray(b.lg.teams) ? b.lg.teams : Object.values(b.lg.teams || {});
-  const lgRimPool = lgTms.map(tm => Number((tm.offStats || {}).rimFreq || (tm.offStats || {}).rimShare || tm.rimFreq || 0)).filter(v => v > 0);
-  const lg3ParPool = lgTms.map(tm => Number((tm.offStats || {}).threePar || tm.threePar || 0)).filter(v => v > 0);
-  const lgRimShare = lgRimPool.length ? (lgRimPool.reduce((a, x) => a + x, 0) / lgRimPool.length) : sRimShare;
-  const lg3Par = lg3ParPool.length ? (lg3ParPool.reduce((a, x) => a + x, 0) / lg3ParPool.length) : s3Par;
-  const zLgRim = zInfo(lgRimPool, gRimShare), zLg3Par = zInfo(lg3ParPool, g3Par);
-
-  const rimPool = [], threePool = [], cornerPool = [], earlyPool = [], latePool = [], distPool = [], livePool = [], sustPool = [];
-  allGames.map(g => String(g.id || g.gid)).forEach(id => {
-    const sh = (b.sc.shots || []).filter(x => String(x.gid) === id && x.side === 'off');
-    const ps = (b.sc.poss || []).filter(x => String(x.gid) === id);
-    const to = (b.sc.turnovers || []).filter(x => String(x.gid) === id && x.side === 'off');
-    if (sh.length < 20) return;
-    const s3 = sh.filter(x => x.val === 3);
-    rimPool.push((sh.filter(isRimSh).length / sh.length) * 100);
-    threePool.push((s3.length / sh.length) * 100);
-    if (s3.length) cornerPool.push((s3.filter(x => Math.abs(Number(x.x || 0)) >= 215 && Number(x.y || 0) <= 92).length / s3.length) * 100);
-    earlyPool.push((sh.filter(x => x.clk === 'early').length / sh.length) * 100);
-    latePool.push((sh.filter(x => x.clk === 'late').length / sh.length) * 100);
-    distPool.push(sh.reduce((a, x) => a + Number(x.dist || 0), 0) / sh.length);
-    const offP = ps.filter(x => x.side === 'off').length;
-    if (offP > 0) livePool.push((to.filter(x => Number(x.live) === 1).length / offP) * 100);
-    const u5 = new Map(); ps.forEach(x => { const k = (x.on || []).slice().sort().join(','); if (k) u5.set(k, (u5.get(k) || 0) + 1); });
-    const tot5 = Array.from(u5.values()).reduce((a, x) => a + x, 0);
-    const wst = Array.from(u5.values()).filter(v => v <= 3).reduce((a, x) => a + x, 0);
-    if (tot5 > 0) sustPool.push(100 - (wst / tot5) * 100);
-  });
-  const zRim = zInfo(rimPool, gRimShare), z3P = zInfo(threePool, g3Par), zCor = zInfo(cornerPool, gCornerRate);
-  const zEar = zInfo(earlyPool, gEarlyRate), zLat = zInfo(latePool, gLateRate), zDist = zInfo(distPool, mAvgDist);
-  const zLive = zInfo(livePool, gLiveRate), zSust = zInfo(sustPool, Number(sustPct));
-
-  addZ(zOrtg, 'Offensive Rating vs. Season', zOrtg && zOrtg.z > 0 ? '#FBBF24' : '#fb7185', 'MXC posted <strong>' + gOrtg.toFixed(1) + ' ORtg</strong> vs their <strong>' + zOrtg?.mean.toFixed(1) + '</strong> season avg (' + (zOrtg?.z >= 0 ? '+' : '') + zOrtg?.z.toFixed(1) + '&sigma;).');
-  addZ(zDrtg, 'Defensive Rating vs. Season', zDrtg && zDrtg.z < 0 ? '#34d399' : '#f87171', 'MXC allowed <strong>' + gDrtg.toFixed(1) + ' DRtg</strong> vs their <strong>' + zDrtg?.mean.toFixed(1) + '</strong> season avg (' + (zDrtg?.z >= 0 ? '+' : '') + zDrtg?.z.toFixed(1) + '&sigma;).');
-  addZ(zSust, 'Lineup Continuity (Lineup Studies)', zSust && zSust.z > 0 ? '#22c55e' : '#fb7185', '<strong>' + sustPct + '%</strong> of possessions went to sustained 5-man units (&ge;4p) vs <strong>' + zSust?.mean.toFixed(1) + '%</strong> MXC season avg (' + (zSust?.z >= 0 ? '+' : '') + zSust?.z.toFixed(1) + '&sigma;).');
-  addZ(zLgRim || zRim, 'Rim Attempt Share', '#60a5fa', '<strong>' + gRimShare.toFixed(1) + '%</strong> of MXC FGA came at the rim vs <strong>' + sRimShare.toFixed(1) + '%</strong> MXC season avg and <strong>' + lgRimShare.toFixed(1) + '%</strong> G League avg.');
-  addZ(zLg3Par || z3P, '3-Point Attempt Rate', '#38bdf8', 'MXC posted a <strong>' + g3Par.toFixed(1) + '% 3PAr</strong> vs <strong>' + s3Par.toFixed(1) + '%</strong> MXC season avg and <strong>' + lg3Par.toFixed(1) + '%</strong> G League avg.');
-  addZ(zCor, 'Corner 3-Point Share', '#60a5fa', '<strong>' + (gCornerRate || 0).toFixed(1) + '%</strong> of MXC 3s came from the corners (' + gC3.filter(x => x.made).length + '-' + gC3.length + ') vs <strong>' + sCornerRate.toFixed(1) + '%</strong> season avg.');
-  addZ(zDist, 'Average Shot Distance', '#93c5fd', 'Average shot distance was <strong>' + mAvgDist.toFixed(1) + ' ft</strong> vs <strong>' + zDist?.mean.toFixed(1) + ' ft</strong> MXC season avg (' + oppCode + ': ' + oAvgDist.toFixed(1) + ' ft).');
-  addZ(zLat, 'Late-Clock Shot Share', '#f59e0b', '<strong>' + gLateRate.toFixed(1) + '%</strong> of MXC FGA came with &le;6s left (' + gLate.filter(x => x.made).length + '-' + gLate.length + ') vs <strong>' + zLat?.mean.toFixed(1) + '%</strong> season avg.');
-  addZ(zEar, 'Early-Clock Shot Share', '#fbbf24', 'Early-clock (&le;8s) shots accounted for <strong>' + gEarlyRate.toFixed(1) + '%</strong> of MXC FGA vs <strong>' + zEar?.mean.toFixed(1) + '%</strong> season avg.');
-  addZ(zLive, 'Live-Ball Turnovers', zLive && zLive.z > 0 ? '#f87171' : '#34d399', 'MXC had <strong>' + mLiveTo + ' live-ball TOs</strong> (' + gLiveRate.toFixed(1) + '% of poss vs <strong>' + zLive?.mean.toFixed(1) + '%</strong> season avg) &middot; ' + mDeadTo + ' dead-ball.');
-
-  // Duo season consistency vs game deviation (1:1 Boxscore.html)
-  const duoFloor = Math.max(8, Math.round(chrono.length * 0.08));
-  const allDuosSorted = Array.from(gmU.dM.values()).filter(u => u.poss >= duoFloor).sort((a, x) => x.net - a.net);
-  [allDuosSorted[0], allDuosSorted[allDuosSorted.length - 1]].forEach((duo, idx) => {
-    if (!duo || !Array.isArray(duo.ids) || duo.poss < duoFloor) return;
-    const su = sznU.dM.get(duo.ids.join(','));
-    const sameDir = su && (duo.net * su.net > 0) && su.poss >= duoFloor * 2;
-    if (Math.abs(duo.net) >= 15 || sameDir) {
+    const byGid = new Map();
+    allPoss.forEach(ps => { const k = String(ps.gid).replace(/^0+/, ''); if (!byGid.has(k)) byGid.set(k, []); byGid.get(k).push(ps); });
+    const rimPool = [], threeParPool = [], cornerPool = [], distPool = [], latePool = [], earlyPool = [], liveToPool = [];
+    byGid.forEach((gp, k) => {
+      const op = gp.filter(x => x.side === 'off');
+      if (op.length >= 40) liveToPool.push((op.filter(x => x.liveTo).length / op.length) * 100);
+      const gs = allShots.filter(x => String(x.gid).replace(/^0+/, '') === k && x.side === 'off');
+      if (gs.length >= 30) {
+        rimPool.push((gs.filter(isRimSh).length / gs.length) * 100);
+        const g3 = gs.filter(is3Sh); threeParPool.push((g3.length / gs.length) * 100);
+        if (g3.length >= 8) cornerPool.push((gs.filter(isC3Sh).length / g3.length) * 100);
+        distPool.push(gs.reduce((a, x) => a + Number((x.d ?? x.dist) || 0), 0) / gs.length);
+        latePool.push((gs.filter(x => (x.sc ?? x.clk) != null && Number((x.sc ?? x.clk)) <= 6).length / gs.length) * 100);
+        earlyPool.push((gs.filter(x => (x.sc ?? x.clk) != null && Number((x.sc ?? x.clk)) >= 16).length / gs.length) * 100);
+      }
+    });
+    const zInfo = (pool, val) => { if (!pool || pool.length < 3 || val == null || Number.isNaN(val)) return null; const m = pool.reduce((a, x) => a + x, 0) / pool.length; const sd = Math.sqrt(pool.reduce((a, x) => a + Math.pow(x - m, 2), 0) / pool.length); return sd > 0.001 ? { mean: m, z: (val - m) / sd } : null; };
+    const addZ = (zObj, tag, color, body) => { if (zObj && Math.abs(zObj.z) >= 0.90) candidates.push({ score: Math.abs(zObj.z) * 15, tag, color, body }); };
+    const gRim = (mRim.length / mFga) * 100, g3P = (m3All.length / mFga) * 100, gC3 = m3All.length ? (mC3.length / m3All.length) * 100 : null;
+    const gLate = (mLate.length / mFga) * 100, gEarly = (mEarly.length / mFga) * 100, gLive = (mLiveTo / gMxcPoss) * 100;
+    const zRim = zInfo(rimPool, gRim), z3P = zInfo(threeParPool, g3P), zC3 = zInfo(cornerPool, gC3), zDist = zInfo(distPool, mAvgDist), zLate = zInfo(latePool, gLate), zEarly = zInfo(earlyPool, gEarly), zLive = zInfo(liveToPool, gLive);
+    if (zRim) addZ(zRim, 'Rim Attempt Share', '#1d4ed8', `<strong>${gRim.toFixed(1)}%</strong> of MXC FGA came at the rim vs <strong>${zRim.mean.toFixed(1)}%</strong> MXC season avg (${zRim.z >= 0 ? '+' : ''}${zRim.z.toFixed(1)}&sigma;).`);
+    if (z3P) addZ(z3P, '3-Point Attempt Rate', '#0369a1', `MXC posted a <strong>${g3P.toFixed(1)}% 3PAr</strong> vs <strong>${z3P.mean.toFixed(1)}%</strong> MXC season avg (${z3P.z >= 0 ? '+' : ''}${z3P.z.toFixed(1)}&sigma;).`);
+    if (zC3) addZ(zC3, 'Corner 3-Point Share', '#1d4ed8', `<strong>${(gC3 || 0).toFixed(1)}%</strong> of MXC 3s came from the corners (${mC3.filter(x => x.made).length}-${mC3.length}) vs <strong>${zC3.mean.toFixed(1)}%</strong> season avg.`);
+    if (zDist) addZ(zDist, 'Average Shot Distance', '#1e40af', `Average shot distance was <strong>${mAvgDist.toFixed(1)} ft</strong> vs <strong>${zDist.mean.toFixed(1)} ft</strong> MXC season avg (${oppCode}: ${oAvgDist.toFixed(1)} ft).`);
+    if (zLate) addZ(zLate, 'Late-Clock Shot Share', '#b45309', `<strong>${gLate.toFixed(1)}%</strong> of MXC FGA came with &le;6s left (${mLate.filter(x => x.made).length}-${mLate.length}) vs <strong>${zLate.mean.toFixed(1)}%</strong> season avg.`);
+    if (zEarly) addZ(zEarly, 'Early-Clock Shot Share', '#b45309', `Early-clock (&le;8s) shots accounted for <strong>${gEarly.toFixed(1)}%</strong> of MXC FGA vs <strong>${zEarly.mean.toFixed(1)}%</strong> season avg.`);
+    if (zLive && mLiveTo > 0) addZ(zLive, 'Live-Ball Turnovers', zLive.z > 0 ? '#b91c1c' : '#15803d', `MXC had <strong>${mLiveTo} live-ball TOs</strong> (${gLive.toFixed(1)}% of poss vs <strong>${zLive.mean.toFixed(1)}%</strong> season avg) &middot; ${mDeadTo} dead-ball.`);
+    // Unique Player On/Off Rim Share Shift + 5-Man Lineup Continuity (neither shown elsewhere on page)
+    let topRim = null;
+    Array.from(b.names.entries()).forEach(([pid, full]) => {
+      const onSh = mSh.filter(x => Array.isArray(x.on) && x.on.map(Number).includes(pid));
+      const offSh = mSh.filter(x => !Array.isArray(x.on) || !x.on.map(Number).includes(pid));
+      if (onSh.length >= 10 && offSh.length >= 10) {
+        const onR = (onSh.filter(isRimSh).length / onSh.length) * 100, offR = (offSh.filter(isRimSh).length / offSh.length) * 100, sh = onR - offR;
+        if (Math.abs(sh) >= 16 && (!topRim || Math.abs(sh) > Math.abs(topRim.sh))) topRim = { full, onR, offR, sh };
+      }
+    });
+    if (topRim) {
       candidates.push({
-        score: Math.abs(duo.net) * 0.5 + (sameDir ? 18 : 0),
-        tag: idx === 0 ? 'Top 2-Man Lineup' : 'Worst 2-Man Lineup',
-        color: idx === 0 ? '#22c55e' : '#ef4444',
-        body: '<strong>' + duo.ids.map(id => fmtShort(b.names.get(id) || ('#' + id))).join(' / ') + '</strong> posted <strong>' + (duo.net >= 0 ? '+' : '') + duo.net.toFixed(1) + ' Net</strong> in ' + duo.poss + 'p' + (su && su.poss >= duoFloor ? ' (season: <strong>' + (su.net >= 0 ? '+' : '') + su.net.toFixed(1) + ' Net</strong> in ' + su.poss + 'p)' : '') + '.'
+        score: 76 + Math.min(18, Math.abs(topRim.sh) * 0.5),
+        tag: `${fmtShort(topRim.full)} On/Off Rim Share`,
+        color: '#7e22ce',
+        body: `With <strong>${topRim.full}</strong> ON, MXC rim share shifted <strong>${topRim.sh >= 0 ? '+' : ''}${topRim.sh.toFixed(0)}%</strong> (${topRim.onR.toFixed(0)}% vs ${topRim.offR.toFixed(0)}% OFF).`
       });
     }
-  });
+    const u5Map = new Map();
+    gPoss.filter(x => x.side === 'off' && Array.isArray(x.on) && x.on.length === 5).forEach(x => {
+      const k = x.on.slice().sort().join(','); u5Map.set(k, (u5Map.get(k) || 0) + 1);
+    });
+    const sustP = Array.from(u5Map.values()).filter(v => v >= 6).reduce((a, c) => a + c, 0);
+    const sustPct = (sustP / gMxcPoss) * 100;
+    candidates.push({
+      score: 74,
+      tag: '5-Man Lineup Continuity',
+      color: '#0369a1',
+      body: `<strong>${sustPct.toFixed(1)}%</strong> of MXC offensive possessions (${sustP} of ${gMxcPoss}p) went to sustained 5-man units (&ge;6p).`
+    });
+    const extTms = (b.ex && b.ex.teamGames) ? b.ex.teamGames : [], extPls = (b.ex && b.ex.playerGames) ? b.ex.playerGames : [];
+    const thisMxc = extTms.find(g => String(g.gid).replace(/^0+/, '') === String(gid).replace(/^0+/, '') && g.tm === 'MXC');
+    if (thisMxc && extTms.length > 500) {
+      [
+        { title: '5-Season Team Rare Game (Turnovers + 2P%)', hit: thisMxc.tov >= 25 && thisMxc.fg2Pct <= 38.5, peers: extTms.filter(g => g.gid !== thisMxc.gid && g.tov >= 25 && g.fg2Pct <= 40.5), desc: `MXC finished with <strong>${thisMxc.tov} TOV</strong> and <strong>${thisMxc.fg2Pct.toFixed(1)}% 2P</strong> (${thisMxc.fg2m}-${thisMxc.fg2a})` },
+        { title: '5-Season Team Rare Win (High Turnovers)', hit: thisMxc.wl === 'W' && thisMxc.tov >= 23, peers: extTms.filter(g => g.gid !== thisMxc.gid && g.wl === 'W' && g.tov >= 23), desc: `MXC won despite committing <strong>${thisMxc.tov} turnovers</strong>` },
+        { title: '5-Season Team Rare Win (Cold 3P Shooting)', hit: thisMxc.wl === 'W' && thisMxc.fg3a >= 25 && thisMxc.fg3Pct <= 22.0, peers: extTms.filter(g => g.gid !== thisMxc.gid && g.wl === 'W' && g.fg3a >= 25 && g.fg3Pct <= 22.0), desc: `MXC won while shooting just <strong>${thisMxc.fg3Pct.toFixed(1)}% from 3</strong> (${thisMxc.fg3m}-${thisMxc.fg3a})` },
+        { title: '5-Season Team Rare Loss (Hot Shooting)', hit: thisMxc.wl === 'L' && thisMxc.efg >= 60.0, peers: extTms.filter(g => g.gid !== thisMxc.gid && g.wl === 'L' && g.efg >= 60.0), desc: `MXC lost despite posting a <strong>${thisMxc.efg.toFixed(1)}% eFG%</strong>` },
+        { title: '5-Season Team Offensive Explosion', hit: thisMxc.pts >= 138 || thisMxc.ortg >= 132.0, peers: extTms.filter(g => g.gid !== thisMxc.gid && (g.pts >= 138 || g.ortg >= 132.0)), desc: `MXC erupted for <strong>${thisMxc.pts} PTS</strong> (<strong>${thisMxc.ortg.toFixed(1)} ORtg</strong>)` },
+        { title: '5-Season Team Defensive Lockdown', hit: thisMxc.drtg <= 88.0, peers: extTms.filter(g => g.gid !== thisMxc.gid && g.drtg <= 88.0), desc: `MXC held ${oppName} to a <strong>${thisMxc.drtg.toFixed(1)} DRtg</strong>` },
+        { title: '5-Season Team Glass Dominance', hit: thisMxc.orebPct >= 44.0, peers: extTms.filter(g => g.gid !== thisMxc.gid && g.orebPct >= 44.0), desc: `MXC grabbed <strong>${thisMxc.oreb} OREB</strong> (<strong>${thisMxc.orebPct.toFixed(1)}% OREB%</strong>)` }
+      ].forEach(cb => {
+        if (!cb.hit) return;
+        const cnt = cb.peers.length + 1, mxcCnt = cb.peers.filter(g => g.tm === 'MXC').length + 1;
+        const prior = cb.peers.slice().sort((a, x) => x.date.localeCompare(a.date))[0];
+        candidates.push({ score: Math.max(76, 108 - cnt * 2), tag: cb.title, color: '#b45309', body: `${cb.desc} &mdash; 1 of just <strong>${cnt} instances</strong> across ${extTms.length.toLocaleString()} G League team-games (${mxcCnt} by MXC)${prior ? ` &mdash; last: ${prior.tm} (${prior.date})` : ''}.` });
+      });
 
-  // Player On/Off Rim Share shifts (>=12%, 1:1 Boxscore.html)
-  const onOffFloor = Math.max(12, Math.round(chrono.length * 0.12));
-  Array.from(b.names.entries()).forEach(([pid, full]) => {
-    const pOn = chrono.filter(ps => Array.isArray(ps.on) && ps.on.map(Number).includes(pid)).length;
-    if (pOn < onOffFloor || (chrono.length - pOn) < onOffFloor) return;
-    const onSh = mS.sh.filter(x => Array.isArray(x.on) && x.on.map(Number).includes(pid));
-    const offSh = mS.sh.filter(x => !Array.isArray(x.on) || !x.on.map(Number).includes(pid));
-    if (onSh.length >= 8 && offSh.length >= 8) {
-const onRim = (onSh.filter(isRimSh).length / onSh.length) * 100, offRim = (offSh.filter(isRimSh).length / offSh.length) * 100;
-const rimShift = onRim - offRim;
-const sOn = sMxcSh.filter(x => Array.isArray(x.on) && x.on.map(Number).includes(pid)), sOff = sMxcSh.filter(x => !Array.isArray(x.on) || !x.on.map(Number).includes(pid));
-const sRimDiff = (sOn.length && sOff.length) ? ((sOn.filter(isRimSh).length / sOn.length) - (sOff.filter(isRimSh).length / sOff.length)) * 100 : 0;
-if (Math.abs(rimShift) >= 12) candidates.push({ score: Math.abs(rimShift) * 1.4, tag: fmtShort(full) + ' On/Off Rim Share', color: '#c084fc', body: 'With ' + full + ' ON, MXC rim share shifted ' + (rimShift >= 0 ? '+' : '') + rimShift.toFixed(0) + '% (' + onRim.toFixed(0) + '% vs ' + offRim.toFixed(0) + '% OFF; season: ' + (sRimDiff >= 0 ? '+' : '') + sRimDiff.toFixed(0) + '%).' });
-}
-});
-// 5-Season G League Rare Team & 2-Game Player Stretch Insights (1:1 Boxscore.html)
-const normGid = x => String(x || '').replace(/^0+/, '');
-const thisExt = allExtTms.find(x => normGid(x.gid) === normGid(gId) && x.tm === 'MXC');
-if (thisExt && allExtTms.length > 500) {
-const combos = [
-{ title: '5-Season Team Rare Game (Turnovers + 2P%)', hit: thisExt.tov >= 25 && thisExt.fg2Pct <= 38.5, peers: allExtTms.filter(g => normGid(g.gid) !== normGid(thisExt.gid) && g.tov >= 25 && g.fg2Pct <= 40.5), desc: 'MXC finished with ' + thisExt.tov + ' TOV and ' + thisExt.fg2Pct.toFixed(1) + '% 2P (' + thisExt.fg2m + '-' + thisExt.fg2a + ')' },
-{ title: '5-Season Team Rare Win (High Turnovers)', hit: thisExt.wl === 'W' && thisExt.tov >= 23, peers: allExtTms.filter(g => normGid(g.gid) !== normGid(thisExt.gid) && g.wl === 'W' && g.tov >= thisExt.tov), desc: 'MXC won despite committing ' + thisExt.tov + ' turnovers' },
-{ title: '5-Season Team Rare Game (Ball Movement + Security)', hit: thisExt.ast >= 34 && thisExt.tov <= 9, peers: allExtTms.filter(g => normGid(g.gid) !== normGid(thisExt.gid) && g.ast >= 34 && g.tov <= 9), desc: 'MXC dished ' + thisExt.ast + ' AST with just ' + thisExt.tov + ' TOV' },
-{ title: '5-Season Team Rare Game (Offensive Glass + Cold Shooting)', hit: thisExt.oreb >= 20 && thisExt.efg <= 43.0, peers: allExtTms.filter(g => normGid(g.gid) !== normGid(thisExt.gid) && g.oreb >= 20 && g.efg <= 43.0), desc: 'MXC grabbed ' + thisExt.oreb + ' OREB while shooting ' + thisExt.efg.toFixed(1) + '% eFG' }
-];
-combos.forEach(c => {
-if (!c.hit) return;
-const peerRecs = c.peers.filter(p => p.w != null).map(p => p.tm + ' ' + p.szn + ' (' + p.w + '-' + p.l + ')');
-const ctx = c.peers.length === 0 ? ' ? only team in the last 5 G League seasons (' + allExtTms.length.toLocaleString() + ' games) to hit both marks.' : ' ? 1 of just ' + (c.peers.length + 1) + ' instances in the last 5 seasons' + (peerRecs.length ? ' (others: ' + peerRecs.slice(0, 3).join(', ') + ')' : '') + '.';
-candidates.push({ score: 95, tag: c.title, color: '#FBBF24', body: c.desc + ctx });
-});
-[
-{ key: 'tov', val: thisExt.tov, hi: true, lbl: 'Turnovers', fmt: v => v + ' TOV' },
-{ key: 'fg2Pct', val: thisExt.fg2Pct, hi: false, lbl: 'Lowest 2P%', fmt: v => v.toFixed(1) + '% 2P' },
-{ key: 'efg', val: thisExt.efg, hi: false, lbl: 'Lowest eFG%', fmt: v => v.toFixed(1) + '% eFG' },
-{ key: 'oreb', val: thisExt.oreb, hi: true, lbl: 'Offensive Rebounds', fmt: v => v + ' OREB' },
-{ key: 'ast', val: thisExt.ast, hi: true, lbl: 'Team Assists', fmt: v => v + ' AST' }
-].forEach(ck => {
-const better = allExtTms.filter(g => ck.hi ? (g[ck.key] > ck.val) : (g[ck.key] < ck.val)).length;
-if (better < 5) candidates.push({ score: 90 - better * 2, tag: '5-Season Team Extreme (' + ck.lbl + ')', color: '#FBBF24', body: 'MXC recorded ' + ck.fmt(ck.val) + ' ? #' + (better + 1) + ' across ' + allExtTms.length.toLocaleString() + ' G League games since 2022-23.' });
-});
-}
-const gamePlExts = (b.ex.playerGames || []).filter(x => normGid(x.gid) === normGid(gId) && x.tm === 'MXC');
-const byPlSzn = new Map();
-(b.ex.playerGames || []).forEach(p => { const k = p.szn + '' + p.pid; if (!byPlSzn.has(k)) byPlSzn.set(k, []); byPlSzn.get(k).push(p); });
-byPlSzn.forEach(arr => arr.sort((a, x) => String(a.date).localeCompare(String(x.date))));
-gamePlExts.forEach(p => {
-const seq = byPlSzn.get(p.szn + '' + p.pid) || [];
-const idx = seq.findIndex(x => normGid(x.gid) === normGid(gId));
-if (idx >= 1) {
-const g2 = seq.slice(idx - 1, idx + 1);
-const pts2 = g2.reduce((a, x) => a + x.pts, 0), reb2 = g2.reduce((a, x) => a + x.reb, 0), ast2 = g2.reduce((a, x) => a + x.ast, 0);
-if (pts2 >= 62 && (reb2 >= 20 || ast2 >= 16)) {
-let hits = 0;
-byPlSzn.forEach(sq => { for (let i = 1; i < sq.length; i++) if ((sq[i - 1].pts + sq[i].pts) >= 62 && ((sq[i - 1].reb + sq[i].reb) >= 20 || (sq[i - 1].ast + sq[i].ast) >= 16)) hits += 1; });
-if (hits <= 15) candidates.push({ score: 86, tag: '5-Season 2-Game Stretch ? ' + p.name, color: '#38bdf8', body: '' + p.name + ' totaled ' + pts2 + ' PTS / ' + reb2 + ' REB / ' + ast2 + ' AST over 2 straight games ? 1 of ' + hits + ' 2-game stretches in the last 5 seasons.' });
-}
-}
-});
-if (!candidates.length) candidates.push({ score: 10, tag: 'Season Baseline Summary', color: '#60a5fa', body: 'MXC shot-clock tempo, spatial shot diet, and lineup splits tracked within normal season & G League variance.' });
-const insList = candidates.sort((a, x) => x.score - a.score).slice(0, 4).map(c => '' + c.tag + ': ' + c.body);
-  const top5Rows = Array.from(gmU.u5M.values()).sort((a, x) => x.poss - a.poss || x.net - a.net).slice(0, 5).map(u => {
-    const pm = u.pf - u.pa;
-    const names = u.ids.map(id => fmtShort(b.names.get(id) || ('#' + id))).join(' - ');
-    return '<tr><td style="font-weight:700;">' + names + '</td><td>' + u.poss + '</td><td>' + u.pf + '</td><td>' + u.pa + '</td><td style="color:' + (pm >= 0 ? '#3FCF5C' : '#f87171') + ';">' + (pm >= 0 ? '+' : '') + pm + '</td><td>' + u.offR.toFixed(1) + '</td><td>' + u.defR.toFixed(1) + '</td><td style="color:' + (u.net >= 0 ? '#3FCF5C' : '#f87171') + ';font-weight:700;">' + (u.net >= 0 ? '+' : '') + u.net.toFixed(1) + '</td></tr>';
-  }).join('');
+      [['tov','Turnovers',24,v=>`${v} TOV`],['pts','Points',136,v=>`${v} PTS`],['ast','Assists',36,v=>`${v} AST`],['stl','Steals',16,v=>`${v} STL`],['blk','Blocks',12,v=>`${v} BLK`],['oreb','Offensive Rebounds',21,v=>`${v} OREB`],['fg3m','3-Pointers Made',21,v=>`${v} 3PM`],['net','Net Rating',32.0,v=>`${v>=0?'+':''}${v.toFixed(1)} Net`]].forEach(([k, lbl, thresh, fmt]) => {
+        const val = Number(thisMxc[k]);
+        if (Number.isNaN(val) || val < thresh) return;
+        const rk = extTms.filter(g => Number(g[k]) > val).length + 1;
+        if (rk <= 25) candidates.push({ score: Math.max(74, 105 - rk), tag: `5-Season G League ${lbl}`, color: '#1631FF', body: `MXC recorded <strong>${fmt(val)}</strong> &mdash; <strong>#${rk}</strong> out of ${extTms.length.toLocaleString()} G League team-games since 2022-23.` });
+      });
 
+      const allTg = extTms.filter(x => x.szn === szn && x.date <= gDate);
+      const avgOf = k => { const v = allTg.map(x => Number(x[k])).filter(n => !Number.isNaN(n)); return v.length ? v.reduce((a, c) => a + c, 0) / v.length : null; };
+      const mxcGames = allTg.filter(x => x.tm === 'MXC').sort((a, x) => a.date.localeCompare(x.date));
+      const oppByGid = new Map(allTg.filter(x => x.tm !== 'MXC').map(x => [String(x.gid), x]));
+      const mxcOppGames = mxcGames.map(mg => oppByGid.get(String(mg.gid))).filter(Boolean);
+      for (const [side, series, subj, tagP] of [['mxc', mxcGames, 'MXC has', 'MXC'], ['opp', mxcOppGames, 'MXC opponents have', 'MXC Opponents']]) {
+        if (series.length < 2) continue;
+        for (const [k, lbl, hiGood, unit] of [['efg','eFG%',true,'%'],['tovPct','TOV%',false,'%'],['orebPct','OREB%',true,'%'],['ftr','FTr',true,'']]) {
+          const lgAvg = avgOf(k), tileMap = { efg: mS?.efg, tovPct: mS?.tovPct, orebPct: mS?.orebPct, ftr: mS?.ftr }, lastVal = (side === 'mxc' && tileMap[k] != null && !Number.isNaN(Number(tileMap[k]))) ? Number(tileMap[k]) : Number(series[series.length - 1][k]);
+          if (lgAvg == null || Number.isNaN(lastVal) || lastVal === lgAvg) continue;
+          const above = hiGood ? (lastVal > lgAvg) : (lastVal < lgAvg);
+          let st = 0;
+          for (let i = series.length - 1; i >= 0; i--) { const v = Number(series[i][k]); if (!Number.isNaN(v) && (hiGood ? (v > lgAvg) : (v < lgAvg)) === above) st++; else break; }
+          if (st >= 2) candidates.push({ score: 88 + st * 3, tag: `${tagP} Four Factors Streak (${st}G)`, color: (side === 'mxc' ? above : !above) ? '#15803d' : '#b91c1c', body: `${subj} posted ${above ? 'an <strong>above-average' : 'a <strong>below-average'} ${lbl}</strong> in <strong>${st} straight games</strong> (${lastVal.toFixed(1)}${unit} in this game vs. ${lgAvg.toFixed(1)}${unit} G League avg).` });
+        }
+      }
+    }
+  })();
+  const seenTags = new Set();
+  let rimShareCount = 0, streakCount = 0;
+  const filteredInsights = candidates.sort((a, x) => x.score - a.score).filter(c => {
+    const t = String(c.tag || '').toUpperCase();
+    if (t.includes('2-MAN LINEUP') || t.includes('3-MAN LINEUP')) return false;
+    if (t.includes('FOUR FACTORS STREAK')) {
+      if (streakCount >= 2) return false;
+      streakCount++;
+    }
+    if (t.includes('ON/OFF RIM SHARE')) {
+      if (rimShareCount >= 1) return false;
+      rimShareCount++;
+    }
+    const bKey = String(c.body || '').slice(0, 60);
+    if (seenTags.has(bKey)) return false;
+    seenTags.add(bKey);
+    return true;
+  }).slice(0, 4);
+  const insightHtml = filteredInsights.map(c => `<div class="ins-card" style="border-left-color:${c.color};"><div style="font-family:Oswald,sans-serif;font-size:11px;font-weight:700;color:${c.color};text-transform:uppercase;margin-bottom:2px;">${c.tag}</div><div>${c.body}</div></div>`).join('');
+  const insEl = document.getElementById('insightsSlot'); if (insEl) insEl.innerHTML = '<div class="sec-hdr" style="margin-top:4px;">GAME INSIGHTS</div><div class="ins-grid">' + insightHtml + '</div>';
   document.getElementById('page2').innerHTML = wmLayer +
     '<div style="font-family:Oswald;font-size:12px;font-weight:700;margin-bottom:4px;">GAME FLOW</div>'
     + '<div style="display:flex;justify-content:space-between;align-items:center;font-family:Oswald;margin-bottom:4px;">'
     + '<div><span style="background:var(--blue);color:var(--yellow);padding:2px 6px;font-weight:700;">MXC</span> <strong style="font-size:20px;">' + ms + '</strong> <span style="color:#60a5fa;font-size:11px;">--</span></div>'
     + '<div style="text-align:center;"><strong>' + lc + '</strong><div style="font-size:10px;color:var(--muted);">Lead Changes</div></div>'
-    + '<div><span style="font-size:11px;">&mdash;</span> <strong style="font-size:20px;">' + os + '</strong> <span style="background:#1e293b;padding:2px 6px;font-weight:700;">' + oppCode + '</span></div>'
+    + '<div><span style="font-size:11px;">&mdash;</span> <strong style="font-size:20px;">' + os + '</strong> <span style="background:' + oppBg + ';color:#ffffff;padding:2px 8px;border-radius:3px;font-weight:700;">' + oppCode + '</span></div>'
     + '</div>'
     + '<s' + 'vg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:140px;display:block;background:#04060b;border:1px solid #1e293b;">'
     + yGrid + qDivs + runBands
@@ -664,25 +811,23 @@ const insList = candidates.sort((a, x) => x.score - a.score).slice(0, 4).map(c =
     + '<th>GAME</th></tr></thead><tbody>'
     + '<tr><td>MXC points</td>' + runs.map(r => '<td style="text-align:center;">' + r.mp + '</td>').join('') + '<td><strong>' + ms + '</strong></td></tr>'
     + '<tr><td>' + oppCode + ' points</td>' + runs.map(r => '<td style="text-align:center;">' + r.op + '</td>').join('') + '<td><strong>' + os + '</strong></td></tr>'
-    + '<tr><td>Margin</td>' + runs.map(r => '<td style="text-align:center;color:' + (r.end > 0 ? '#3FCF5C' : '#f87171') + ';">' + (r.end > 0 ? '+' : '') + r.end + '</td>').join('') + '<td><strong>' + (ms - os > 0 ? '+' : '') + (ms - os) + '</strong></td></tr>'
+    + '<tr><td>Margin</td>' + runs.map(r => '<td style="text-align:center;color:' + (r.end > 0 ? '#3FCF5C' : '#b91c1c') + ';">' + (r.end > 0 ? '+' : '') + r.end + '</td>').join('') + '<td><strong>' + (ms - os > 0 ? '+' : '') + (ms - os) + '</strong></td></tr>'
     + '</tbody></table>'
     + '<div class="lu-banner"><div class="lu-left">Lineup Data</div><div class="lu-right">'
-    + '<div><a href="lineupstudies.html" style="color:var(--yellow);text-decoration:underline;">' + sustPct + '% sustained possessions &middot; ' + wastePct + '% Lineup Waste (Lineup Studies)</a></div>'
+    + '<div><a href="lineupstudies.html" style="color:#1631FF;text-decoration:underline;">' + sustPct + '% sustained possessions &middot; ' + wastePct + '% Lineup Waste (Lineup Studies)</a></div>'
     + '<div>Age: <strong>' + fmtDelta(gAge, lgAge, 'y') + '</strong> &middot; Ht: <strong>' + fmtDelta(gHt, lgHt, '"') + '</strong> &middot; Wt: <strong>' + fmtDelta(gWt, lgWt, 'lb') + '</strong></div>'
     + '</div></div>'
     + '<div class="duo-grid">'
-    + '<div><div class="sec-hdr" style="color:#22c55e;font-size:15px;">Best Duos <span style="font-size:10px;color:#9ca3af;">(min. 24p)</span></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">' + slotCard('Overall (Net/Poss)', duos[0], sznU.dM, 'net', true) + slotCard('Guard / Big (Net/Poss)', gbDuos[0], sznU.dM, 'net', true) + '</div>'
-    + '<div class="sec-hdr" style="color:#22c55e;font-size:15px;">Best Trios <span style="font-size:10px;color:#9ca3af;">(min. 20p)</span></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">' + slotCard('Best Offense (ORtg/Poss)', triosOffBest, sznU.tM, 'off', true) + slotCard('Best Defense (DRtg/Poss)', triosDefBest, sznU.tM, 'def', true) + '</div></div>'
-    + '<div><div class="sec-hdr" style="color:#ef4444;font-size:15px;">Worst Duos <span style="font-size:10px;color:#9ca3af;">(min. 24p)</span></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">' + slotCard('Overall (Net/Poss)', duos[duos.length - 1], sznU.dM, 'net', false) + slotCard('Guard / Big (Net/Poss)', gbDuos[gbDuos.length - 1], sznU.dM, 'net', false) + '</div>'
-    + '<div class="sec-hdr" style="color:#ef4444;font-size:15px;">Worst Trios <span style="font-size:10px;color:#9ca3af;">(min. 20p)</span></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">' + slotCard('Worst Offense (ORtg/Poss)', triosOffWorst, sznU.tM, 'off', false) + slotCard('Worst Defense (DRtg/Poss)', triosDefWorst, sznU.tM, 'def', false) + '</div></div>'
+    + '<div><div class="sec-hdr" style="color:#22c55e;font-size:15px;">Best Duos <span style="font-size:10px;color:#9ca3af;">(min. 24p)</span></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">' + slotCard('Overall', duos[0], sznU.dM, 'net', true) + slotCard('Guard / Big', gbDuos[0], sznU.dM, 'net', true) + '</div>'
+    + '<div class="sec-hdr" style="color:#22c55e;font-size:15px;">Best Trios <span style="font-size:10px;color:#9ca3af;">(min. 20p)</span></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">' + slotCard('Best Offense', triosOffBest, sznU.tM, 'off', true) + slotCard('Best Defense', triosDefBest, sznU.tM, 'def', true) + '</div></div>'
+    + '<div><div class="sec-hdr" style="color:#ef4444;font-size:15px;">Worst Duos <span style="font-size:10px;color:#9ca3af;">(min. 24p)</span></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">' + slotCard('Overall', duos[duos.length - 1], sznU.dM, 'net', false) + slotCard('Guard / Big', gbDuos[gbDuos.length - 1], sznU.dM, 'net', false) + '</div>'
+    + '<div class="sec-hdr" style="color:#ef4444;font-size:15px;">Worst Trios <span style="font-size:10px;color:#9ca3af;">(min. 20p)</span></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">' + slotCard('Worst Offense', triosOffWorst, sznU.tM, 'off', false) + slotCard('Worst Defense', triosDefWorst, sznU.tM, 'def', false) + '</div></div>'
     + '</div>'
-    + (onOffRows ? '<table style="margin-bottom:8px;"><thead><tr><th>Player On/Off Impact (min. 20p)</th><th>On Poss</th><th>On ORtg</th><th>On DRtg</th><th>On Net</th><th>Off Net</th><th>On/Off Swing</th></tr></thead><tbody>' + onOffRows + '</tbody></table>' : '')
-    + (top5Rows ? '<table style="margin-bottom:8px;"><thead><tr><th>Top 5-Man Lineups (Most Frequent)</th><th>Poss</th><th>PF</th><th>PA</th><th>+/-</th><th>ORtg</th><th>DRtg</th><th>NetRtg</th></tr></thead><tbody>' + top5Rows + '</tbody></table>' : '')
-    + '<div style="font-family:Oswald;font-size:15px;font-weight:700;color:var(--yellow);margin:6px 0 4px;">GAME INSIGHTS</div>'
-    + '<div class="ins-grid">' + insList.map(t => '<div class="ins-card">' + t + '</div>').join('') + '</div>';
+    ;
+  const onOffTableHtml = onOffRows ? '<table style="font-size:8px;"><thead><tr><th>Player On/Off (20p+)</th><th>Poss</th><th>ORtg</th><th>DRtg</th><th>On</th><th>Off</th><th>Swing</th></tr></thead><tbody>' + onOffRows + '</tbody></table>' : '';
 
   // Page 3: 4-Man Quads + Season Stats + League Leaderboards + Cumulative 31-Team Ranks THROUGH gDate
-const sznLogToDate = allExtTms.filter(x => x.szn === curSzn && String(x.date) <= gDate);
+const sznLogToDate = (window.__allExtTms || []).filter(x => x.szn === curSzn && String(x.date) <= gDate);
 const byTm = new Map();
 sznLogToDate.forEach(g => {
 if (!byTm.has(g.tm)) byTm.set(g.tm, { tm: g.tm, gp: 0, pts: 0, poss: 0, tov: 0, oreb: 0, dreb: 0, oppOreb: 0, oppDreb: 0, oppPts: 0, oppPoss: 0, fgm: 0, fga: 0, fg3m: 0, fg3a: 0 });
@@ -701,83 +846,29 @@ const rkOf = (key, hi = true) => {
     const row = idx >= 0 ? sortedT[idx] : null;
     return { rk: idx >= 0 ? (idx + 1) : 16, val: row ? row[key] : null };
   };
-  const rankBadges = [
-    ['Offensive Rating', rkOf('ortg', true), v => v != null ? v.toFixed(1) : '&mdash;'],
-    ['TOV%', rkOf('tovPct', false), v => v != null ? v.toFixed(1) + '%' : '&mdash;'],
-    ['OREB%', rkOf('orebPct', true), v => v != null ? v.toFixed(1) + '%' : '&mdash;'],
-    ['DREB%', rkOf('drebPct', true), v => v != null ? v.toFixed(1) + '%' : '&mdash;'],
-    ['Defensive Rating', rkOf('drtg', false), v => v != null ? v.toFixed(1) : '&mdash;'],
-    ['Net RTG', rkOf('net', true), v => v != null ? ((v >= 0 ? '+' : '') + v.toFixed(1)) : '&mdash;'],
-    ['3PAr', rkOf('fg3ar', true), v => v != null ? v.toFixed(1) + '%' : '&mdash;'],
-    ['eFG%', rkOf('efg', true), v => v != null ? v.toFixed(1) + '%' : '&mdash;']
-  ].map(([lbl, obj, fmt]) => `<div><div style="font-size:19px;font-weight:700;line-height:1.1;color:${obj.rk <= 10 ? '#1d4ed8' : '#dc2626'};">${ord(obj.rk)}</div><div style="font-size:9px;color:#334155;font-weight:700;">${lbl}</div><div style="font-size:10.5px;color:#0f172a;font-weight:700;">${fmt(obj.val)}</div></div>`).join('');
-
-  const allSznPoss = b.sc.poss || [];
-  const allSznShots = b.sc.shots || [];
-  const mxcPlayers = (b.mx.players || []).slice().sort((a, x) => Number(x.MIN || 0) * Number(x.GP || 1) - Number(a.MIN || 0) * Number(a.GP || 1));
-  const sznRows = mxcPlayers.slice(0, 13).map(pl => {
-    const pid = Number(pl.PLAYER_ID);
-    const bio = (b.pIdx || {})[String(pid)] || {};
-    const ht = bio.height || '&mdash;';
-    let onOffP = 0, onOffPts = 0, offOffP = 0, offOffPts = 0, onDefP = 0, onDefPts = 0, offDefP = 0, offDefPts = 0;
-    allSznPoss.forEach(px => {
-      const on = Array.isArray(px.on) && px.on.map(Number).includes(pid);
-      const pts = Number(px.pts || 0);
-      if (px.side === 'off') { if (on) { onOffP++; onOffPts += pts; } else { offOffP++; offOffPts += pts; } }
-      else { if (on) { onDefP++; onDefPts += pts; } else { offDefP++; offDefPts += pts; } }
-    });
-    const poss = (onOffP + onDefP) || Math.round(Number(pl.POSS || 0));
-    const p75 = Math.max(1, (onOffP || (poss / 2)) / 75);
-    const onNet = (onOffP > 0 && onDefP > 0) ? ((onOffPts / onOffP) * 100 - (onDefPts / onDefP) * 100) : Number(pl.NET_RATING || 0);
-    const offNet = (offOffP >= 10 && offDefP >= 10) ? ((offOffPts / offOffP) * 100 - (offDefPts / offDefP) * 100) : null;
-    const onOff = offNet != null ? (onNet - offNet) : null;
-    const pts = Number(pl.PTS || 0), ast = Number(pl.AST || 0), tov = Number(pl.TOV || 0);
-    const orb = Number(pl.OREB || pl.ORB || 0), drb = Number(pl.DREB || pl.DRB || 0);
-    const stl = Number(pl.STL || 0), blk = Number(pl.BLK || 0), pf = Number(pl.PF || 0);
-    const fgm = Number(pl.FGM || 0), fga = Number(pl.FGA || 0), fg3m = Number(pl.FG3M || 0), fg3a = Number(pl.FG3A || 0);
-    const ftm = Number(pl.FTM || 0), fta = Number(pl.FTA || 0), fg2m = fgm - fg3m, fg2a = fga - fg3a;
-    const dreRaw = 0.79 * pts - 0.72 * fg2a - 0.55 * fg3a - 0.16 * fta + 0.13 * orb + 0.40 * drb + 0.54 * ast + 1.68 * stl + 0.76 * blk - 1.36 * tov - 0.11 * pf;
-    const dre = dreRaw / p75;
-    const pShots = allSznShots.filter(x => Number(x.pid) === pid);
-    const unastM = pShots.filter(x => x.made && !x.astd).length;
-    const offScripts = (unastM * 1.15 + ast * 0.75 + (fta * 0.35) - tov * 0.65) / p75;
-    const astTo = tov > 0 ? (ast / tov).toFixed(2) : (ast > 0 ? ast.toFixed(2) : '&mdash;');
-    const cNet = onNet >= 0 ? '#16a34a' : '#dc2626';
-    const cOO = onOff == null ? '#64748b' : onOff >= 0 ? '#16a34a' : '#dc2626';
-    const cDre = dre >= 0 ? '#16a34a' : '#dc2626';
-    return `<tr>
-      <td style="font-weight:700;color:#1d4ed8;">${fmtShort(pl.PLAYER_NAME || pl.Player || '')}</td>
-      <td>MXC</td><td>${ht}</td><td>${poss}</td>
-      <td style="color:${cDre};font-weight:700;">${dre >= 0 ? '+' : ''}${dre.toFixed(1)}</td>
-      <td>${offScripts.toFixed(3)}</td>
-      <td>${(pts / p75).toFixed(1)}</td><td>${(ast / p75).toFixed(1)}</td><td>${(tov / p75).toFixed(1)}</td><td>${astTo}</td>
-      <td>${(orb / p75).toFixed(1)}</td><td>${(drb / p75).toFixed(1)}</td>
-      <td style="color:${cNet};font-weight:700;">${onNet >= 0 ? '+' : ''}${onNet.toFixed(1)}</td>
-      <td style="color:${cOO};font-weight:700;">${onOff != null ? ((onOff >= 0 ? '+' : '') + onOff.toFixed(1)) : '&mdash;'}</td>
-      <td>${fg2a ? ((fg2m / fg2a) * 100).toFixed(0) + '%' : '&mdash;'}</td>
-      <td>${fg3a ? ((fg3m / fg3a) * 100).toFixed(0) + '%' : '&mdash;'}</td>
-      <td>${fga ? ((fg3a / fga) * 100).toFixed(0) + '%' : '&mdash;'}</td>
-      <td>${fga ? ((fta / fga) * 100).toFixed(0) + '%' : '&mdash;'}</td>
-      <td>${fta ? ((ftm / fta) * 100).toFixed(0) + '%' : '&mdash;'}</td>
-      <td>${((stl + blk) / p75).toFixed(1)}</td>
-    </tr>`;
-  }).join('');
-
-  // Unified 31-Team Offense, Defense, & Off/Def Shot Zone Freq/Efficiency Rank Badges
   const lgTeams31 = Array.isArray(b.lg.teams) ? b.lg.teams : Object.values(b.lg.teams || {});
   const rkLg = (arr, hi = true) => {
     const valid = arr.filter(x => x.val != null && !Number.isNaN(x.val)).slice().sort((a, x) => hi ? (x.val - a.val) : (a.val - x.val));
     const idx = valid.findIndex(x => x.tm === 'MXC');
     return { rk: idx >= 0 ? (idx + 1) : 16, val: idx >= 0 ? valid[idx].val : null };
   };
+  const badgeHtml = ([lbl, obj, fmt]) => `<div><div style="font-size:17px;font-weight:700;line-height:1.1;color:${obj.rk <= 10 ? '#15803d' : obj.rk >= 21 ? '#b91c1c' : '#1e293b'};">${ord(obj.rk)}</div><div style="font-size:8.5px;color:#334155;font-weight:700;">${lbl}</div><div style="font-size:9.5px;color:#0f172a;font-weight:700;">${fmt(obj.val)}</div></div>`;
+  const rankBadges = [
+    ['Net RTG', rkOf('net', true), v => v != null ? ((v >= 0 ? '+' : '') + v.toFixed(1)) : '&mdash;'],
+    ['Offensive Rating', rkOf('ortg', true), v => v != null ? v.toFixed(1) : '&mdash;'],
+    ['eFG%', rkOf('efg', true), v => v != null ? v.toFixed(1) + '%' : '&mdash;'],
+    ['TOV%', rkOf('tovPct', false), v => v != null ? v.toFixed(1) + '%' : '&mdash;'],
+    ['OREB%', rkOf('orebPct', true), v => v != null ? v.toFixed(1) + '%' : '&mdash;'],
+    ['3PAr', rkOf('fg3ar', true), v => v != null ? v.toFixed(1) + '%' : '&mdash;']
+  ].map(badgeHtml).join('');
   const defBadges = [
+    ['Defensive Rating', rkOf('drtg', false), v => v != null ? v.toFixed(1) : '&mdash;'],
     ['Opp TS%', rkLg(lgTeams31.map(t => ({ tm: t.abbrev, val: Number(t.defStats?.tsPct ?? NaN) })), false), v => v != null ? v.toFixed(1) + '%' : '&mdash;'],
     ['Opp 2P%', rkLg(lgTeams31.map(t => ({ tm: t.abbrev, val: Number(t.defStats?.fg2Pct ?? NaN) })), false), v => v != null ? v.toFixed(1) + '%' : '&mdash;'],
     ['Opp 3P%', rkLg(lgTeams31.map(t => ({ tm: t.abbrev, val: Number(t.defStats?.fg3Pct ?? NaN) })), false), v => v != null ? v.toFixed(1) + '%' : '&mdash;'],
-    ['Opp 3PAr', rkLg(lgTeams31.map(t => ({ tm: t.abbrev, val: Number(t.defStats?.threePar ?? NaN) })), false), v => v != null ? v.toFixed(1) + '%' : '&mdash;'],
-    ['Opp FTr', rkLg(lgTeams31.map(t => ({ tm: t.abbrev, val: Number(t.defStats?.ftr ?? NaN) })), false), v => v != null ? v.toFixed(1) + '%' : '&mdash;'],
+    ['DREB%', rkOf('drebPct', true), v => v != null ? v.toFixed(1) + '%' : '&mdash;'],
     ['Forced TOV%', rkLg(lgTeams31.map(t => ({ tm: t.abbrev, val: Number(t.defStats?.tovPct ?? NaN) })), true), v => v != null ? v.toFixed(1) + '%' : '&mdash;']
-  ].map(([lbl, obj, fmt]) => `<div><div style="font-size:17px;font-weight:700;line-height:1.1;color:${obj.rk <= 10 ? '#1d4ed8' : '#dc2626'};">${ord(obj.rk)}</div><div style="font-size:8.5px;color:#334155;font-weight:700;">${lbl}</div><div style="font-size:9.5px;color:#0f172a;font-weight:700;">${fmt(obj.val)}</div></div>`).join('');
+  ].map(badgeHtml).join('');
 
   const zGroups = [
     ['Rim', ['Restricted Area']],
@@ -796,30 +887,132 @@ const rkOf = (key, hi = true) => {
   const makeZoneBadges = (sideKey, prefix, hiEff) => zGroups.map(([lbl, keys]) => {
     const fObj = rkLg(lgTeams31.map(t => ({ tm: t.abbrev, val: zoneMetrics(t, sideKey, keys).freq })), true);
     const eObj = rkLg(lgTeams31.map(t => ({ tm: t.abbrev, val: zoneMetrics(t, sideKey, keys).pct })), hiEff);
-    const cF = fObj.rk <= 10 ? '#1d4ed8' : '#334155';
-    const cE = eObj.rk <= 10 ? '#1d4ed8' : '#dc2626';
+    const cF = fObj.rk <= 10 ? '#15803d' : fObj.rk >= 21 ? '#b91c1c' : '#1e293b';
+    const cE = eObj.rk <= 10 ? '#15803d' : eObj.rk >= 21 ? '#b91c1c' : '#1e293b';
     const vals = (fObj.val != null && eObj.val != null) ? `${fObj.val.toFixed(0)}% / ${eObj.val.toFixed(1)}%` : '&mdash;';
     return `<div><div style="font-size:14px;font-weight:700;line-height:1.15;"><span style="color:${cF};">${ord(fObj.rk)}</span> <span style="color:#64748b;">/</span> <span style="color:${cE};">${ord(eObj.rk)}</span></div><div style="font-size:8.5px;color:#334155;font-weight:700;">${prefix}${lbl} (Freq/FG%)</div><div style="font-size:9.5px;color:#0f172a;font-weight:700;">${vals}</div></div>`;
   }).join('');
   const offZoneBadges = makeZoneBadges('zones', 'Off ', true);
   const defZoneBadges = makeZoneBadges('defZones', 'Def ', false);
 
-  document.getElementById('page3').innerHTML = wmLayer + 
-    '<div style="font-family:Oswald;font-size:15px;font-weight:700;color:var(--yellow);margin-bottom:6px;">4-MAN LINEUP QUADS SUMMARY (MOST FREQUENT)</div>'
-    + '<table><thead><tr><th>4-Man Lineup Quad</th><th>Poss</th><th>Pts For</th><th>Pts Ag</th><th>+/-</th><th>ORtg</th><th>DRtg</th><th>NetRtg</th></tr></thead><tbody>'
+  const allSznPoss = b.sc.poss || [];
+  const allSznShots = b.sc.shots || [];
+  const allMxcSorted = (b.mx.players || []).slice().sort((a, x) => Number(x.MIN || 0) * Number(x.GP || 1) - Number(a.MIN || 0) * Number(a.GP || 1));
+  const playedIds = new Set();
+  (gPoss || []).forEach(px => {
+    if (Array.isArray(px.on)) px.on.forEach(id => playedIds.add(Number(id)));
+  });
+  const gamePlayers = playedIds.size ? allMxcSorted.filter(pl => playedIds.has(Number(pl.PLAYER_ID))) : allMxcSorted;
+  const mxcPlayers = gamePlayers.length ? gamePlayers : allMxcSorted;
+  const rawPlStats = mxcPlayers.slice(0, 15).map(pl => {
+    const pid = Number(pl.PLAYER_ID);
+    let onOffP = 0, onOffPts = 0, offOffP = 0, offOffPts = 0, onDefP = 0, onDefPts = 0, offDefP = 0, offDefPts = 0;
+    allSznPoss.forEach(px => {
+      const on = Array.isArray(px.on) && px.on.map(Number).includes(pid);
+      const pts = Number(px.pts || 0);
+      if (px.side === 'off') { if (on) { onOffP++; onOffPts += pts; } else { offOffP++; offOffPts += pts; } }
+      else { if (on) { onDefP++; onDefPts += pts; } else { offDefP++; offDefPts += pts; } }
+    });
+    const poss = (onOffP + onDefP) || Math.round(Number(pl.POSS || 0));
+    const p75 = Math.max(1, (onOffP || (poss / 2)) / 75);
+    const onNet = (onOffP > 0 && onDefP > 0) ? ((onOffPts / onOffP) * 100 - (onDefPts / onDefP) * 100) : Number(pl.NET_RATING || 0);
+    const offNet = (offOffP >= 10 && offDefP >= 10) ? ((offOffPts / offOffP) * 100 - (offDefPts / offDefP) * 100) : null;
+    const onOff = offNet != null ? (onNet - offNet) : null;
+    const pts = Number(pl.PTS || 0), ast = Number(pl.AST || 0), tov = Number(pl.TOV || 0);
+    const orb = Number(pl.OREB || pl.ORB || 0), drb = Number(pl.DREB || pl.DRB || 0);
+    const stl = Number(pl.STL || 0), blk = Number(pl.BLK || 0), pf = Number(pl.PF || 0);
+    const fgm = Number(pl.FGM || 0), fga = Number(pl.FGA || 0), fg3m = Number(pl.FG3M || 0), fg3a = Number(pl.FG3A || 0);
+    const ftm = Number(pl.FTM || 0), fta = Number(pl.FTA || 0), fg2m = fgm - fg3m, fg2a = fga - fg3a;
+    const dre = (0.79 * pts - 0.72 * fg2a - 0.55 * fg3a - 0.16 * fta + 0.13 * orb + 0.40 * drb + 0.54 * ast + 1.68 * stl + 0.76 * blk - 1.36 * tov - 0.11 * pf) / p75;
+    const pShots = allSznShots.filter(x => Number(x.pid) === pid);
+    const unastM = pShots.filter(x => x.made && !x.astd).length;
+    const offScripts = (unastM * 1.15 + ast * 0.75 + (fta * 0.35) - tov * 0.65) / p75;
+    const astToNum = tov > 0 ? (ast / tov) : (ast > 0 ? ast : null);
+    return {
+      name: fmtShort(pl.PLAYER_NAME || pl.Player || ''), poss, dre, offScripts,
+      pts75: pts / p75, ast75: ast / p75, tov75: tov / p75, astToNum,
+      orb75: orb / p75, drb75: drb / p75, onNet, onOff,
+      fg2: fg2a ? (fg2m / fg2a) * 100 : null,
+      fg3: fg3a ? (fg3m / fg3a) * 100 : null,
+      fg3ar: fga ? (fg3a / fga) * 100 : null,
+      ftr: fga ? (fta / fga) * 100 : null,
+      ft: fta ? (ftm / fta) * 100 : null,
+      stks75: (stl + blk) / p75
+    };
+  });
+  const lgAllPls = (Array.isArray(b.lg.players) ? b.lg.players : Object.values(b.lg.players || {})).filter(lp => Number(lp.POSS || lp.GP * lp.MIN * 2 || 0) >= 120);
+  const lgPoolMetrics = lgAllPls.map(lp => {
+    const p75 = Math.max(1, (Number(lp.POSS || (Number(lp.MIN || 0) * Number(lp.GP || 1) * 2)) / 2) / 75);
+    const pts = Number(lp.PTS || 0), ast = Number(lp.AST || 0), tov = Number(lp.TOV || 0);
+    const orb = Number(lp.OREB || lp.ORB || 0), drb = Number(lp.DREB || lp.DRB || 0);
+    const stl = Number(lp.STL || 0), blk = Number(lp.BLK || 0);
+    const fga = Number(lp.FGA || 0), fgm = Number(lp.FGM || 0), fg3a = Number(lp.FG3A || 0), fg3m = Number(lp.FG3M || 0);
+    const fta = Number(lp.FTA || 0), ftm = Number(lp.FTM || 0);
+    const fg2a = Math.max(0, fga - fg3a), fg2m = Math.max(0, fgm - fg3m);
+    const dre = Number(lp.DRE ?? ((pts + 0.2*drb + 0.7*orb + 0.5*ast + 1.7*stl + 0.7*blk - 0.7*fga - 0.4*fta - 1.4*tov) / Math.max(1, Number(lp.GP || 1))));
+    const offScr = Number(lp.OFF_SCRIPTS ?? ((ast + 0.5*fta - 0.8*tov) / p75));
+    return {
+      dre, offScr, pts75: pts / p75, ast75: ast / p75, tov75: tov / p75,
+      astToNum: tov > 0 ? ast / tov : null,
+      orb75: orb / p75, drb75: drb / p75,
+      onNet: Number(lp.NET_RATING ?? NaN),
+      fg2: fg2a ? (fg2m / fg2a) * 100 : null,
+      fg3: fg3a ? (fg3m / fg3a) * 100 : null,
+      fg3ar: fga ? (fg3a / fga) * 100 : null,
+      ftr: fga ? (fta / fga) * 100 : null,
+      ft: fta ? (ftm / fta) * 100 : null,
+      stks75: (stl + blk) / p75
+    };
+  });
+  const pctSup = (val, key, hi = true) => {
+    if (val == null || Number.isNaN(val)) return '';
+    const src = (lgPoolMetrics.length >= 30 && key !== 'onOff') ? lgPoolMetrics : rawPlStats;
+    const pool = src.map(x => x[key]).filter(v => v != null && !Number.isNaN(v));
+    if (pool.length < 2) return '';
+    const below = pool.filter(v => hi ? (v < val) : (v > val)).length;
+    const pct = Math.max(1, Math.min(99, Math.round((below / Math.max(1, pool.length)) * 100)));
+    return `<sup style="font-size:6.5px;color:#475569;font-weight:700;margin-left:1px;">${ord(pct)}</sup>`;
+  };
+  const sznRows = rawPlStats.map(r => {
+    const cNet = r.onNet >= 0 ? '#15803d' : '#b91c1c';
+    const cOO = r.onOff == null ? '#475569' : r.onOff >= 0 ? '#15803d' : '#b91c1c';
+    const cDre = r.dre >= 0 ? '#15803d' : '#b91c1c';
+    return `<tr>
+      <td style="font-weight:700;color:#1d4ed8;">${r.name}</td>
+      <td>${r.poss}</td>
+      <td style="color:${cDre};font-weight:700;">${r.dre >= 0 ? '+' : ''}${r.dre.toFixed(1)}${pctSup(r.dre, 'dre', true)}</td>
+      <td>${r.offScripts.toFixed(3)}${pctSup(r.offScripts, 'offScripts', true)}</td>
+      <td>${r.pts75.toFixed(1)}${pctSup(r.pts75, 'pts75', true)}</td>
+      <td>${r.ast75.toFixed(1)}${pctSup(r.ast75, 'ast75', true)}</td>
+      <td>${r.tov75.toFixed(1)}${pctSup(r.tov75, 'tov75', false)}</td>
+      <td>${r.astToNum != null ? (r.astToNum.toFixed(2) + pctSup(r.astToNum, 'astToNum', true)) : '&mdash;'}</td>
+      <td>${r.orb75.toFixed(1)}${pctSup(r.orb75, 'orb75', true)}</td>
+      <td>${r.drb75.toFixed(1)}${pctSup(r.drb75, 'drb75', true)}</td>
+      <td style="color:${cNet};font-weight:700;">${r.onNet >= 0 ? '+' : ''}${r.onNet.toFixed(1)}${pctSup(r.onNet, 'onNet', true)}</td>
+      <td style="color:${cOO};font-weight:700;">${r.onOff != null ? ((r.onOff >= 0 ? '+' : '') + r.onOff.toFixed(1) + pctSup(r.onOff, 'onOff', true)) : '&mdash;'}</td>
+      <td>${r.fg2 != null ? (r.fg2.toFixed(0) + '%' + pctSup(r.fg2, 'fg2', true)) : '&mdash;'}</td>
+      <td>${r.fg3 != null ? (r.fg3.toFixed(0) + '%' + pctSup(r.fg3, 'fg3', true)) : '&mdash;'}</td>
+      <td>${r.fg3ar != null ? (r.fg3ar.toFixed(0) + '%' + pctSup(r.fg3ar, 'fg3ar', true)) : '&mdash;'}</td>
+      <td>${r.ftr != null ? (r.ftr.toFixed(0) + '%' + pctSup(r.ftr, 'ftr', true)) : '&mdash;'}</td>
+      <td>${r.ft != null ? (r.ft.toFixed(0) + '%' + pctSup(r.ft, 'ft', true)) : '&mdash;'}</td>
+      <td>${r.stks75.toFixed(1)}${pctSup(r.stks75, 'stks75', true)}</td>
+    </tr>`;
+  }).join('');
+
+  document.getElementById('page3').innerHTML = wmLayer + '<div style="display:grid;grid-template-columns:0.74fr 1.26fr;gap:8px;align-items:start;margin-bottom:6px;"><div style="min-width:0;">' + onOffTableHtml.replace('font-size:8px;', 'font-size:7.5px;width:100%;table-layout:auto;white-space:nowrap;') + '</div><div style="min-width:0;"><table style="font-size:7.5px;width:100%;table-layout:auto;white-space:nowrap;"><thead><tr><th style="text-align:left;">4-Man Lineup Quads (Most Frequent)</th><th>Poss</th><th>Pts For</th><th>Pts Ag</th><th>+/-</th><th>ORtg</th><th>DRtg</th><th>NetRtg</th></tr></thead><tbody>'
     + quads.slice(0, 10).map(u => {
         const pm = u.pf - u.pa;
         const names = u.ids.map(id => fmtShort(b.names.get(id) || ('#' + id))).join(' - ');
         return '<tr><td style="font-weight:700;">' + names + '</td><td>' + u.poss + '</td><td>' + u.pf + '</td><td>' + u.pa + '</td>'
-          + '<td style="color:' + (pm >= 0 ? '#3FCF5C' : '#f87171') + ';">' + (pm >= 0 ? '+' : '') + pm + '</td>'
+          + '<td style="color:' + (pm >= 0 ? '#3FCF5C' : '#b91c1c') + ';">' + (pm >= 0 ? '+' : '') + pm + '</td>'
           + '<td>' + u.offR.toFixed(1) + '</td><td>' + u.defR.toFixed(1) + '</td>'
-          + '<td style="color:' + (u.net >= 0 ? '#3FCF5C' : '#f87171') + ';">' + (u.net >= 0 ? '+' : '') + u.net.toFixed(1) + '</td></tr>';
+          + '<td style="color:' + (u.net >= 0 ? '#3FCF5C' : '#b91c1c') + ';">' + (u.net >= 0 ? '+' : '') + u.net.toFixed(1) + '</td></tr>';
       }).join('')
-    + '</tbody></table>'
-    + '<div style="font-family:Oswald;font-size:15px;font-weight:700;color:var(--yellow);margin:10px 0 4px;">Season Stats / Ranks</div>'
-    + '<div class="light-card"><table><thead><tr><th>PLAYER</th><th>TEAM</th><th>HT</th><th>POSS</th><th>DRE</th><th>OFF-SCRIPTS</th><th>PTS/75</th><th>AST/75</th><th>TOV/75</th><th>AST/TO</th><th>OREB/75</th><th>DREB/75</th><th>NET</th><th>ON/OFF</th><th>2P%</th><th>3P%</th><th>3PAr</th><th>FTr</th><th>FT%</th><th>STKS/75</th></tr></thead><tbody>' + sznRows + '</tbody></table></div>'
-    + '<div style="font-family:Oswald;font-size:15px;font-weight:700;color:var(--yellow);margin:8px 0 4px;">Team Stats / Ranks (Through ' + gDate + ')</div>'
-    + '<div class="rank-strip" style="margin-bottom:4px;">' + rankBadges + '</div>'
+    + '</tbody></table></div></div>'
+    + '<div style="font-family:Oswald;font-size:15px;font-weight:700;color:var(--yellow);margin:10px 0 4px;">Season Stats</div>'
+    + '<div class="light-card"><table style=\"width:100%;table-layout:auto;font-size:8px;margin:0 auto;\"><thead><tr><th>PLAYER</th><th>POSS</th><th><a href="https://fansided.com/2015/02/23/introducing-dre-a-hopefully-better-simple-metric/" target="_blank" rel="noopener" style="color:#FBBF24;text-decoration:underline;">DRE</a></th><th><a href="https://medium.com" target="_blank" rel="noopener" style="color:#FBBF24;text-decoration:underline;">OFF-SCRIPTS</a></th><th>PTS/75</th><th>AST/75</th><th>TOV/75</th><th>AST/TO</th><th>OREB/75</th><th>DREB/75</th><th>NET</th><th>ON/OFF</th><th>2P%</th><th>3P%</th><th>3PAr</th><th>FTr</th><th>FT%</th><th>STKS/75</th></tr></thead><tbody>' + sznRows + '</tbody></table></div>'
+    + '<div style="font-family:Oswald;font-size:15px;font-weight:700;color:var(--yellow);margin:8px 0 4px;" style="text-align:center;">Team Stats / Ranks (Through ' + gDate + ')</div>'
+    + '<div class="rank-strip" style="grid-template-columns:repeat(6,1fr);margin-bottom:4px;">' + rankBadges + '</div>'
     + '<div class="rank-strip" style="grid-template-columns:repeat(6,1fr);margin-bottom:4px;">' + defBadges + '</div>'
     + '<div class="rank-strip" style="grid-template-columns:repeat(5,1fr);margin-bottom:4px;">' + offZoneBadges + '</div>'
     + '<div class="rank-strip" style="grid-template-columns:repeat(5,1fr);">' + defZoneBadges + '</div>';
@@ -842,6 +1035,157 @@ async function initReport() {
   await loadSzn(curSzn, reqGid);
 }
 initReport();
+</script>
+
+<style id="panelAdjusterStyles">
+  #panelAdjuster {
+    position: fixed; top: 12px; right: 12px; z-index: 99999;
+    background: #0f172a; color: #f8fafc; border: 1px solid #334155;
+    border-radius: 8px; padding: 10px 12px; width: 255px;
+    font-family: Inter, system-ui, sans-serif; font-size: 11px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+  }
+  #panelAdjuster h4 {
+    margin: 0 0 8px; font-family: Oswald, sans-serif; font-size: 13px;
+    letter-spacing: .04em; text-transform: uppercase; color: #FBBF24;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  #panelAdjuster .pa-row { margin-bottom: 7px; }
+  #panelAdjuster label { display: flex; justify-content: space-between; margin-bottom: 2px; color: #cbd5e1; font-weight: 600; }
+  #panelAdjuster input[type="range"] { width: 100%; accent-color: #1631FF; cursor: pointer; }
+  #panelAdjuster .pa-chk { display: flex; align-items: center; gap: 6px; margin: 4px 0; cursor: pointer; color: #e2e8f0; }
+  #panelAdjuster .pa-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
+  #panelAdjuster button {
+    border: 0; border-radius: 5px; padding: 6px 8px; font-weight: 700;
+    font-size: 11px; cursor: pointer;
+  }
+  #paPrintBtn { background: #1631FF; color: #fff; }
+  #paResetBtn { background: #334155; color: #f8fafc; }
+  .pa-page-guide {
+    position: absolute; left: 0; right: 0; border-top: 2px dashed #ef4444;
+    pointer-events: none; z-index: 9998;
+  }
+  .pa-page-guide span {
+    background: #ef4444; color: #fff; font-size: 9px; font-weight: 700;
+    padding: 1px 6px; border-radius: 0 0 4px 0; font-family: Inter, sans-serif;
+  }
+  @media print {
+    #panelAdjuster, .pa-page-guide { display: none !important; }
+  }
+</style>
+<style id="dynamicPanelVars"></style>
+<div id="panelAdjuster">
+  <h4><span>PDF Panel Adjuster</span><span id="paPageEst" style="font-size:10px;color:#93c5fd;">3 Pages</span></h4>
+  <div class="pa-row">
+    <label><span>Content Scale</span><span id="paScaleVal">100%</span></label>
+    <input id="paScale" type="range" min="75" max="110" value="100">
+  </div>
+  <div class="pa-row">
+    <label><span>Section Spacing</span><span id="paGapVal">6px</span></label>
+    <input id="paGap" type="range" min="1" max="16" value="6">
+  </div>
+  <div class="pa-row">
+    <label><span>Duo / Trio Card Scale</span><span id="paDuoVal">100%</span></label>
+    <input id="paDuo" type="range" min="75" max="110" value="100">
+  </div>
+  <label class="pa-chk"><input id="paBrkPbp" type="checkbox" checked> Break before Play-by-Play</label>
+  <label class="pa-chk"><input id="paBrkLineup" type="checkbox"> Break before Lineup Data</label>
+  <label class="pa-chk"><input id="paBrkOnOff" type="checkbox"> Break before Player On/Off</label>
+  <label class="pa-chk"><input id="paGuides" type="checkbox" checked> Show Page Break Guides</label>
+  <div class="pa-btns">
+    <button id="paResetBtn" type="button">Reset</button>
+    <button id="paPrintBtn" type="button">Export PDF</button>
+  </div>
+</div>
+<script>
+(() => {
+  const KEY = 'capitanes_pdf_panel_v1';
+  const els = {
+    scale: document.getElementById('paScale'),
+    gap: document.getElementById('paGap'),
+    duo: document.getElementById('paDuo'),
+    brkPbp: document.getElementById('paBrkPbp'),
+    brkLineup: document.getElementById('paBrkLineup'),
+    brkOnOff: document.getElementById('paBrkOnOff'),
+    guides: document.getElementById('paGuides')
+  };
+  const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
+  if (saved.scale) els.scale.value = saved.scale;
+  if (saved.gap) els.gap.value = saved.gap;
+  if (saved.duo) els.duo.value = saved.duo;
+  if (typeof saved.brkPbp === 'boolean') els.brkPbp.checked = saved.brkPbp;
+  if (typeof saved.brkLineup === 'boolean') els.brkLineup.checked = saved.brkLineup;
+  if (typeof saved.brkOnOff === 'boolean') els.brkOnOff.checked = saved.brkOnOff;
+  if (typeof saved.guides === 'boolean') els.guides.checked = saved.guides;
+
+  function renderGuides(show) {
+    document.querySelectorAll('.pa-page-guide').forEach(e => e.remove());
+    const root = document.querySelector('.report-wrap, body');
+    const totalH = document.body.scrollHeight;
+    const pageH = 1000;
+    const estPages = Math.max(1, Math.ceil(totalH / pageH));
+    document.getElementById('paPageEst').textContent = `~${estPages} Page${estPages > 1 ? 's' : ''}`;
+    if (!show) return;
+    for (let p = 1; p < estPages; p++) {
+      const g = document.createElement('div');
+      g.className = 'pa-page-guide';
+      g.style.top = (p * pageH) + 'px';
+      g.innerHTML = `<span>PAGE ${p} / ${p + 1} BREAK</span>`;
+      document.body.appendChild(g);
+    }
+  }
+
+  function applyPanelSettings() {
+    const sc = Number(els.scale.value) / 100;
+    const gp = Number(els.gap.value);
+    const du = Number(els.duo.value) / 100;
+    document.getElementById('paScaleVal').textContent = els.scale.value + '%';
+    document.getElementById('paGapVal').textContent = gp + 'px';
+    document.getElementById('paDuoVal').textContent = els.duo.value + '%';
+
+    document.querySelectorAll('.sec-hdr').forEach(h => {
+      const txt = h.textContent.trim();
+      if (txt.includes('Play-by-Play Shot')) {
+        h.style.pageBreakBefore = els.brkPbp.checked ? 'always' : 'auto';
+        h.style.breakBefore = els.brkPbp.checked ? 'page' : 'auto';
+      }
+    });
+    const lineupEl = Array.from(document.querySelectorAll('div')).find(el => el.textContent.trim() === 'Lineup Data');
+    if (lineupEl && lineupEl.parentElement) {
+      lineupEl.parentElement.style.pageBreakBefore = els.brkLineup.checked ? 'always' : 'auto';
+      lineupEl.parentElement.style.breakBefore = els.brkLineup.checked ? 'page' : 'auto';
+    }
+    const p3 = document.getElementById('page3');
+    if (p3) {
+      p3.style.pageBreakBefore = els.brkOnOff.checked ? 'always' : 'auto';
+      p3.style.breakBefore = els.brkOnOff.checked ? 'page' : 'auto';
+    }
+
+    document.getElementById('dynamicPanelVars').textContent = `
+      #page1, #page2, #page3 { zoom: ${sc}; }
+      .sec-hdr { margin-top: ${gp}px !important; margin-bottom: ${Math.max(2, Math.round(gp * 0.6))}px !important; }
+      .light-card, .duo-grid, .ins-grid, .courts { margin-bottom: ${gp}px !important; }
+      .duo-grid { zoom: ${du}; gap: ${Math.max(3, Math.round(gp * 0.8))}px !important; }
+    `;
+    localStorage.setItem(KEY, JSON.stringify({
+      scale: els.scale.value, gap: els.gap.value, duo: els.duo.value,
+      brkPbp: els.brkPbp.checked, brkLineup: els.brkLineup.checked,
+      brkOnOff: els.brkOnOff.checked, guides: els.guides.checked
+    }));
+    setTimeout(() => renderGuides(els.guides.checked), 80);
+  }
+
+  Object.values(els).forEach(el => el.addEventListener('input', applyPanelSettings));
+  document.getElementById('paResetBtn').addEventListener('click', () => {
+    localStorage.removeItem(KEY);
+    els.scale.value = 100; els.gap.value = 6; els.duo.value = 100;
+    els.brkPbp.checked = true; els.brkLineup.checked = false; els.brkOnOff.checked = false; els.guides.checked = true;
+    applyPanelSettings();
+  });
+  document.getElementById('paPrintBtn').addEventListener('click', () => window.print());
+  window.addEventListener('load', () => setTimeout(applyPanelSettings, 350));
+  setTimeout(applyPanelSettings, 500);
+})();
 </script>
 </body>
 </html>

@@ -64,7 +64,7 @@ def fetch_bucket(season, clock_range):
         "VsDivision": "",
         "Weight": "",
     })
-    url = f"https://stats.nba.com/stats/shotchartdetail?{params}"
+    url = f"https://nba.com?{params}"
     req = urllib.request.Request(url, headers=HEADERS)
     with urllib.request.urlopen(req, timeout=20) as r:
         data = json.loads(r.read().decode("utf-8"))

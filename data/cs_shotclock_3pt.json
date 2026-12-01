@@ -4,19 +4,19 @@
       "3pm": 0,
       "3pa": 0,
       "3p_pct": null,
-      "err": "HTTP Error 500: Internal Server Error"
+      "err": "HTTP Error 403: Forbidden"
     },
     "2025-26": {
       "3pm": 0,
       "3pa": 0,
       "3p_pct": null,
-      "err": "HTTP Error 500: Internal Server Error"
+      "err": "HTTP Error 403: Forbidden"
     },
     "2026-27": {
       "3pm": 0,
       "3pa": 0,
       "3p_pct": null,
-      "err": "HTTP Error 500: Internal Server Error"
+      "err": "HTTP Error 403: Forbidden"
     }
   },
   "22-18 Very Early": {
@@ -24,19 +24,19 @@
       "3pm": 0,
       "3pa": 0,
       "3p_pct": null,
-      "err": "HTTP Error 500: Internal Server Error"
+      "err": "HTTP Error 403: Forbidden"
     },
     "2025-26": {
       "3pm": 0,
       "3pa": 0,
       "3p_pct": null,
-      "err": "HTTP Error 500: Internal Server Error"
+      "err": "HTTP Error 403: Forbidden"
     },
     "2026-27": {
       "3pm": 0,
       "3pa": 0,
       "3p_pct": null,
-      "err": "HTTP Error 500: Internal Server Error"
+      "err": "HTTP Error 403: Forbidden"
     }
   },
   "18-15 Early": {
@@ -44,19 +44,19 @@
       "3pm": 0,
       "3pa": 0,
       "3p_pct": null,
-      "err": "HTTP Error 500: Internal Server Error"
+      "err": "HTTP Error 403: Forbidden"
     },
     "2025-26": {
       "3pm": 0,
       "3pa": 0,
       "3p_pct": null,
-      "err": "HTTP Error 500: Internal Server Error"
+      "err": "HTTP Error 403: Forbidden"
     },
     "2026-27": {
       "3pm": 0,
       "3pa": 0,
       "3p_pct": null,
-      "err": "HTTP Error 500: Internal Server Error"
+      "err": "HTTP Error 403: Forbidden"
     }
   },
   "15-7 Average": {
@@ -64,19 +64,19 @@
       "3pm": 0,
       "3pa": 0,
       "3p_pct": null,
-      "err": "HTTP Error 500: Internal Server Error"
+      "err": "HTTP Error 403: Forbidden"
     },
     "2025-26": {
       "3pm": 0,
       "3pa": 0,
       "3p_pct": null,
-      "err": "HTTP Error 500: Internal Server Error"
+      "err": "HTTP Error 403: Forbidden"
     },
     "2026-27": {
       "3pm": 0,
       "3pa": 0,
       "3p_pct": null,
-      "err": "HTTP Error 500: Internal Server Error"
+      "err": "HTTP Error 403: Forbidden"
     }
   },
   "7-4 Late": {
@@ -84,19 +84,19 @@
       "3pm": 0,
       "3pa": 0,
       "3p_pct": null,
-      "err": "HTTP Error 500: Internal Server Error"
+      "err": "HTTP Error 403: Forbidden"
     },
     "2025-26": {
       "3pm": 0,
       "3pa": 0,
       "3p_pct": null,
-      "err": "HTTP Error 500: Internal Server Error"
+      "err": "HTTP Error 403: Forbidden"
     },
     "2026-27": {
       "3pm": 0,
       "3pa": 0,
       "3p_pct": null,
-      "err": "HTTP Error 500: Internal Server Error"
+      "err": "HTTP Error 403: Forbidden"
     }
   },
   "4-0 Very Late": {
@@ -104,19 +104,19 @@
       "3pm": 0,
       "3pa": 0,
       "3p_pct": null,
-      "err": "HTTP Error 500: Internal Server Error"
+      "err": "HTTP Error 403: Forbidden"
     },
     "2025-26": {
       "3pm": 0,
       "3pa": 0,
       "3p_pct": null,
-      "err": "HTTP Error 500: Internal Server Error"
+      "err": "HTTP Error 403: Forbidden"
     },
     "2026-27": {
       "3pm": 0,
       "3pa": 0,
       "3p_pct": null,
-      "err": "HTTP Error 500: Internal Server Error"
+      "err": "HTTP Error 403: Forbidden"
     }
   }
 }

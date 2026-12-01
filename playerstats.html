@@ -222,7 +222,7 @@ const PS_METRICS = [
   { id: 'drtg',     lbl: 'DRtg',    grp: 'Impact',   fn: r => r.drtg != null ? r.drtg.toFixed(1) : '—' },
   { id: 'netRtg',   lbl: 'NET',     grp: 'Impact',   fn: r => r.netRtg != null ? ((r.netRtg >= 0 ? '+' : '') + r.netRtg.toFixed(1)) : '—', signed: true },
   { id: 'onOff',    lbl: 'ON/OFF',  grp: 'Impact',   fn: r => r.onOff != null ? ((r.onOff >= 0 ? '+' : '') + r.onOff.toFixed(1)) : '—', signed: true },
-  { id: 'dre',      lbl: 'DRE',     grp: 'Impact',   url: 'https://fansided.com',   fn: r => r.dre != null ? ((r.dre >= 0 ? '+' : '') + r.dre.toFixed(1)) : '—', signed: true },
+  { id: 'dre',      lbl: 'DRE',     grp: 'Impact',   url: 'https://fansided.com/2015/02/23/introducing-dre-a-hopefully-better-simple-metric/',   fn: r => r.dre != null ? ((r.dre >= 0 ? '+' : '') + r.dre.toFixed(1)) : '—', signed: true },
   { id: 'offScripts',lbl:'OFF-SCRIPTS',grp:'Impact', url:'https://medium.com/@_Nile_/g-league-advantage-creation-or-off-scripts-offensive-self-creation-relevant-in-providing-team-580fcc01f77c', fn: r => r.offScripts != null ? r.offScripts.toFixed(3) : '—' },
   { id: 'age',      lbl: 'AGE',     grp: 'Bio',      fn: r => r.age != null ? Number(r.age).toFixed(1) : '—' },
   { id: 'height',   lbl: 'HT',      grp: 'Bio',      fn: r => r.height || '—', sortKey: 'heightIn' },

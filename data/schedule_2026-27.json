@@ -295,7 +295,7 @@
       "opp": "VAL",
       "loc": "Home",
       "label": "2026-12-29 \u00b7 MXC vs. VAL",
-      "time": "9:00 pm ET",
+      "time": "6:00 pm ET",
       "future": true
     },
     {
@@ -349,8 +349,8 @@
       "opp": "LTN",
       "loc": "Away",
       "label": "2026-12-02 \u00b7 MXC @ LTN",
-      "time": "12:00 pm ET",
-      "future": true
+      "time": "Final",
+      "future": false
     },
     {
       "id": "2052600126",
@@ -358,8 +358,8 @@
       "opp": "AUS",
       "loc": "Away",
       "label": "2026-11-29 \u00b7 MXC @ AUS",
-      "time": "4:00 pm ET",
-      "future": true
+      "time": "Final",
+      "future": false
     },
     {
       "id": "2052600115",
@@ -367,8 +367,8 @@
       "opp": "AUS",
       "loc": "Away",
       "label": "2026-11-28 \u00b7 MXC @ AUS",
-      "time": "2:00 pm ET",
-      "future": true
+      "time": "Final",
+      "future": false
     },
     {
       "id": "2052600077",
@@ -376,8 +376,8 @@
       "opp": "OKL",
       "loc": "Away",
       "label": "2026-11-19 \u00b7 MXC @ OKL",
-      "time": "8:00 pm ET",
-      "future": true
+      "time": "Final",
+      "future": false
     },
     {
       "id": "2052600062",

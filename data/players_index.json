@@ -4654,7 +4654,7 @@
     "latino": true,
     "availabilitySimple": "yes",
     "availabilityNote": "Signed Latino contract w/ MEX, not guaranteed to make final roster 9/2",
-    "onRoster": false,
+    "onRoster": true,
     "photoUrl": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5105982.png",
     "photoAttempted": true
   },
@@ -8724,7 +8724,7 @@
     "latino": true,
     "availabilitySimple": "yes",
     "availabilityNote": null,
-    "onRoster": true,
+    "onRoster": false,
     "trainingCampInvite": false,
     "photoUrl": "https://www.proballers.com/media/cache/headshot_600/player/headshot/238558.png"
   },
@@ -8745,7 +8745,7 @@
     "latino": true,
     "availabilitySimple": "yes",
     "availabilityNote": null,
-    "onRoster": true,
+    "onRoster": false,
     "trainingCampInvite": false,
     "photoUrl": "https://a.espncdn.com/combiner/i?img=/i/headshots/mens-college-basketball/players/full/4279751.png&w=350&h=254"
   }

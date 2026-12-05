@@ -1,6 +1,12 @@
 {
   "season": "2026-27",
-  "activeCount": 10,
+  "activeCount": 11,
   "matchedCount": 10,
-  "missingFromDb": []
+  "missingFromDb": [
+    {
+      "name": "Ruben Nembhard Jr.",
+      "id": null,
+      "pos": ""
+    }
+  ]
 }

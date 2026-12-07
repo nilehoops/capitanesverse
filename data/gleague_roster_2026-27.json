@@ -661,10 +661,6 @@
       "team": "WES"
     },
     {
-      "name": "Jaden Bradley",
-      "team": "RAP"
-    },
-    {
       "name": "Jadin Booth",
       "team": "RGV"
     },
@@ -805,10 +801,6 @@
       "team": "RGV"
     },
     {
-      "name": "John Poulakidas",
-      "team": "SDC"
-    },
-    {
       "name": "John Tonje",
       "team": "RCR"
     },
@@ -823,10 +815,6 @@
     {
       "name": "Johni Broome",
       "team": "IWA"
-    },
-    {
-      "name": "Johnny Furphy",
-      "team": "NOB"
     },
     {
       "name": "Johnny O'Neil",
@@ -1485,10 +1473,6 @@
       "team": "SLC"
     },
     {
-      "name": "Tarris Reed Jr.",
-      "team": "AUS"
-    },
-    {
       "name": "Taye Fields",
       "team": "DEL"
     },
@@ -1866,7 +1850,6 @@
     "jace carter": "CVL",
     "jacksen moni": "SCW",
     "jaden akins": "WES",
-    "jaden bradley": "RAP",
     "jadin booth": "RGV",
     "jaehshon thomas": "OKL",
     "jaelen house": "SLC",
@@ -1903,12 +1886,10 @@
     "john butler jr.": "WIS",
     "john camden": "VAL",
     "john knight iii": "RGV",
-    "john poulakidas": "SDC",
     "john tonje": "RCR",
     "john ukomadu": "MCC",
     "johnell davis": "OSC",
     "johni broome": "IWA",
-    "johnny furphy": "NOB",
     "johnny o'neil": "LTN",
     "jon elmore": "AUS",
     "jonas aidoo": "SLC",
@@ -2072,7 +2053,6 @@
     "taelon peter": "AUS",
     "tamar bates": "SLC",
     "tanner holden": "SLC",
-    "tarris reed jr.": "AUS",
     "taye fields": "DEL",
     "taylor funk": "SLC",
     "tayton conerway": "STO",

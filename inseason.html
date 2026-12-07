@@ -153,6 +153,45 @@
   }
 </style>
   <link rel="stylesheet" href="css/mobile.css?v=1">
+
+<style id="fix-rotation-lineup-grid">
+  .dash-mid-lower {
+    display: grid !important;
+    grid-template-columns: 185px minmax(0, 1fr) !important;
+    align-items: start !important;
+    width: 100% !important;
+  }
+  .dash-mid-lower > .rot-vert-strip {
+    position: sticky !important;
+    top: 0 !important;
+    left: auto !important;
+    width: 185px !important;
+    max-width: 185px !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+    z-index: 2 !important;
+    border-right: 1px solid var(--border) !important;
+    background: #fff !important;
+  }
+  .dash-mid-lower > .rot-vert-strip > div,
+  #rotationRow1, #rotationRow2,
+  #rotationRow1 > *, #rotationRow2 > * {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+  .dash-mid-lower > .lineup-block {
+    min-width: 0 !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    position: relative !important;
+    z-index: 1 !important;
+    overflow-x: auto !important;
+  }
+</style>
 </head>
 <body>
 

@@ -758,7 +758,14 @@ function computeTeamBenchmarks(shots, side) {
   return out;
 }
 async function loadShotSeason() {
-  const season = document.getElementById('scSeason')?.value || '2025-26';
+  const _initParams = new URLSearchParams(window.location.search);
+  const _reqSzn = _initParams.get('season');
+  const _sznEl = document.getElementById('scSeason');
+  if (_reqSzn && _sznEl && !window._seasonUrlApplied) {
+    window._seasonUrlApplied = true;
+    _sznEl.value = _reqSzn;
+  }
+  const season = _sznEl?.value || '2025-26';
   const grid = document.getElementById('scGrid');
   grid.innerHTML = `<div style="color:var(--muted);font-size:12px;">Loading ${season} shot data...</div>`;
 
@@ -812,6 +819,28 @@ async function loadShotSeason() {
       if (_reqLastN) {
         const lnSel = document.getElementById('scLastN');
         if (lnSel) lnSel.value = _reqLastN;
+      }
+      const _reqOn = _urlParams.get('on');
+      if (_reqOn && _shotData && Array.isArray(_shotData.players)) {
+        const norm = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9 ]+/g, '').trim();
+        const wanted = _reqOn.split(',').map(norm).filter(Boolean);
+        _onSet.clear();
+        _offSet.clear();
+        wanted.forEach(w => {
+          const wParts = w.split(' ');
+          const wInit = wParts[0]?.[0] || '';
+          const wLast = wParts.slice(1).join(' ') || wParts[0] || '';
+          const hit = _shotData.players.find(p => {
+            const pn = norm(p.name);
+            const pid = norm(p.id);
+            if (pn === w || pid === w) return true;
+            const pParts = pn.split(' ');
+            const pInit = pParts[0]?.[0] || '';
+            const pLast = pParts.slice(1).join(' ') || pParts[0] || '';
+            return wInit && wLast && pInit === wInit && pLast === wLast;
+          });
+          if (hit && _onSet.size < 5) _onSet.add(hit.id);
+        });
       }
     }
     const _reqTier = _urlParams.get('oppTier');

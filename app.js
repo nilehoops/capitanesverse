@@ -5281,7 +5281,7 @@ async function renderLastGameRecap() {
     const [sc, idx, ld, sched, lite] = await Promise.all([
       fetch('data/shot_charts_' + SEASON + '.json?raw=1&v=' + Date.now()).then(r => r.ok ? r.json() : null),
       fetch('data/players_index.json?v=' + Date.now()).then(r => r.ok ? r.json() : new Array()).catch(() => new Array()),
-      (window._wowyLineupData ? Promise.resolve(window._wowyLineupData) : fetch(LINEUP_DATA_PATH() + '?v=' + Date.now()).then(r => r.ok ? r.json() : null).catch(() => null)),
+      ((window._wowyLineupData && window._wowyLineupSeason === SEASON) ? Promise.resolve(window._wowyLineupData) : fetch(LINEUP_DATA_PATH() + '?v=' + Date.now()).then(r => r.ok ? r.json() : null).catch(() => null)),
       fetch('data/schedule_' + SEASON + '.json?v=' + Date.now()).then(r => r.ok ? r.json() : null).catch(() => null),
       fetch('data/league_lite_shots_' + SEASON + '.json?v=' + Date.now()).then(r => r.ok ? r.json() : null).catch(() => null)
     ]);
@@ -6077,10 +6077,10 @@ async function initWowySlots() {
   try {
     const [sc, ld] = await Promise.all([
       fetch('data/shot_charts_' + SEASON + '.json?v=' + Date.now()).then(r => r.ok ? r.json() : null).catch(() => null),
-      (window._wowyLineupData ? Promise.resolve(window._wowyLineupData) : fetch(LINEUP_DATA_PATH() + '?v=' + Date.now()).then(r => r.ok ? r.json() : null).catch(() => null))
+      ((window._wowyLineupData && window._wowyLineupSeason === SEASON) ? Promise.resolve(window._wowyLineupData) : fetch(LINEUP_DATA_PATH() + '?v=' + Date.now()).then(r => r.ok ? r.json() : null).catch(() => null))
     ]);
-    if (sc) window._wowyShotData = sc;
-    if (ld) window._wowyLineupData = ld;
+    if (sc) { window._wowyShotData = sc; window._wowyShotSeason = SEASON; }
+    if (ld) { window._wowyLineupData = ld; window._wowyLineupSeason = SEASON; }
 
     const normKey = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[.,'’\-]/g, ' ').split(/\s+/).filter(w => w && !/^(jr|sr|ii|iii|iv|v)$/.test(w)).join(' ');
     const initLast = (s) => { const p = normKey(s).split(' '); return p.length >= 2 ? (p + '_' + p[p.length - 1]) : normKey(s); };
@@ -6142,7 +6142,7 @@ async function runWowy() {
   let ld = window._wowyLineupData;
   if (!sc) {
     sc = await fetch('data/shot_charts_' + SEASON + '.json?v=' + Date.now()).then(r => r.ok ? r.json() : null).catch(() => null);
-    if (sc) window._wowyShotData = sc;
+    if (sc) { window._wowyShotData = sc; window._wowyShotSeason = SEASON; }
   }
   if (!idx) {
     idx = await fetch('data/players_index.json?v=' + Date.now()).then(r => r.ok ? r.json() : new Array()).catch(() => new Array());
@@ -6150,7 +6150,7 @@ async function runWowy() {
   }
   if (!ld) {
     ld = await fetch(LINEUP_DATA_PATH() + '?v=' + Date.now()).then(r => r.ok ? r.json() : null).catch(() => null);
-    if (ld) window._wowyLineupData = ld;
+    if (ld) { window._wowyLineupData = ld; window._wowyLineupSeason = SEASON; }
   }
   if (!sc || !Array.isArray(sc.poss)) {
     res.innerHTML = '<span style="color:var(--muted);">Play-by-play lineup data unavailable.</span>';

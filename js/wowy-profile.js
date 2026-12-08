@@ -101,7 +101,7 @@ window._calcWowyProfileMetrics = async function (mask, ctx) {
     fetch('data/league_lite_shots_' + season + '.json' + v).then(r => r.ok ? r.json() : null).catch(() => null),
     fetch('data/lineup_league_' + season + '.json' + v).then(r => r.ok ? r.json() : null).catch(() => null),
     fetch('data/players_index.json' + v).then(r => r.ok ? r.json() : null).catch(() => null),
-    window._wowyLineupData ? Promise.resolve(window._wowyLineupData) : fetch('data/lineup_data_' + season + '.json' + v).then(r => r.ok ? r.json() : null).catch(() => null)
+    (window._wowyLineupData && window._wowyLineupSeason === season) ? Promise.resolve(window._wowyLineupData) : fetch('data/lineup_data_' + season + '.json' + v).then(r => r.ok ? r.json() : null).catch(() => null)
   ]);
 
   const lgZones = window._getLgZoneBench(liteJson);

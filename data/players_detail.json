@@ -63054,29 +63054,20 @@
       "fga": 790
     },
     "advanced": {
-      "ftrPctile": 0.6232,
-      "threePARPctile": 0.4493,
+      "ftrPctile": 0.6259,
+      "threePARPctile": 0.4532,
       "dunkRate": 0.0304,
       "dunksPerRimAtt": 0.096,
       "rimRate": 0.3165,
-      "rimRatePctile": 0.5145,
+      "rimRatePctile": 0.5108,
       "rimToNonRim2Ratio": 1.1211,
       "moreyballPct": 0.7177,
-      "moreyballPctile": 0.4058,
+      "moreyballPctile": 0.4101,
       "griftRate": 10649.2,
-      "griftRatePctile": 0.6232,
+      "griftRatePctile": 0.6259,
       "jumperRate": 0.6835
     },
-    "biography": {
-      "found": true,
-      "source": "manual-entry",
-      "age": 27.8,
-      "weight": "200",
-      "agent": null,
-      "hometown": null,
-      "highSchool": null,
-      "currentStatus": null
-    },
+    "biography": null,
     "proStints": null,
     "videos": [],
     "dataGapNote": null

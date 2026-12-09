@@ -63248,7 +63248,29 @@
       "highSchool": null,
       "currentStatus": null
     },
-    "proStints": null,
+    "proStints": [
+      {
+        "league": "Polish OBL",
+        "team": "TOR",
+        "season": "2022-23",
+        "leagueStrengthPctile": 0.663,
+        "pts40": 10.546623794212218,
+        "orb40": 0.5144694533762058,
+        "drb40": 4.372990353697749,
+        "ast40": 3.086816720257235,
+        "tov40": 3.6012861736334405,
+        "stl40": 1.0289389067524115,
+        "blk40": 0.2572347266881029,
+        "3p_pct": 0.2,
+        "ft_pct": 0.857,
+        "2p_pct": 0.3181818181818182,
+        "asttov": 0.8571428571428571,
+        "3par": 0.6140350877192983,
+        "fta_rate": 0.12280701754385964,
+        "mins": 155.5,
+        "per": null
+      }
+    ],
     "videos": [],
     "dataGapNote": null
   }

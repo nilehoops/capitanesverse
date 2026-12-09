@@ -29,40 +29,52 @@
   .chips { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
   .chip { display: inline-flex; align-items: center; gap: 6px; background: #151515; border: 1px solid #2E6F40; padding: 3px 9px; border-radius: 16px; font-size: 12px; }
   .chip button { background: none; border: none; color: #D81F2A; font-weight: 700; cursor: pointer; padding: 0 2px; }
-  .summary-card { background: #101A13; border: 1px solid #244D31; border-radius: 8px; padding: 11px 14px; margin-bottom: 14px; }
+  .roster-strip { background: #101A13; border: 1px solid #244D31; border-radius: 6px; padding: 8px 12px; margin-bottom: 14px; font-size: 11.5px; color: #C8D6CD; line-height: 1.4; }
+  .roster-strip strong { color: #8CE0A3; }
   .scope-card { background: #0E0E0E; border: 1px solid #222; border-radius: 8px; margin-bottom: 18px; overflow: hidden; }
   .scope-head { background: #151515; padding: 8px 12px; font-weight: 700; font-size: 14px; border-bottom: 1px solid #222; display: flex; justify-content: space-between; align-items: center; }
-  table.cmp-tbl { width: 100%; border-collapse: collapse; font-size: 12px; }
-  table.cmp-tbl th { background: #0B0B0B; padding: 7px 8px; text-align: center; border-bottom: 1px solid #242424; vertical-align: top; }
-  table.cmp-tbl th:first-child { text-align: left; width: 180px; color: #9A9A9A; vertical-align: bottom; }
-  tr.sec-hdr td { background: #131313; color: #8CE0A3; font-weight: 700; font-size: 10.5px; text-transform: uppercase; letter-spacing: .05em; padding: 5px 8px; border-top: 1px solid #222; border-bottom: 1px solid #222; }
-  tr.metric-row td { padding: 4px 8px; border-bottom: 1px solid #181818; text-align: center; }
-  tr.metric-row td:first-child { text-align: left; color: #CCCCCC; font-weight: 600; }
-  td.best-val { background: rgba(63, 207, 92, 0.13); }
-  .pct-pill { display: inline-block; margin-left: 5px; padding: 1px 5px; border-radius: 3px; font-size: 10px; font-weight: 700; color: #FFF; }
+  table.cmp-tbl { width: 100%; border-collapse: collapse; font-size: 12px; table-layout: fixed; }
+  table.cmp-tbl th { background: #0B0B0B; padding: 8px 6px; text-align: center; border-bottom: 1px solid #242424; vertical-align: top; }
+  table.cmp-tbl th:first-child { text-align: left; width: 155px; color: #9A9A9A; vertical-align: bottom; }
   .comp-badge { display: inline-block; margin-top: 4px; padding: 2px 7px; border-radius: 4px; font-size: 10.5px; font-weight: 700; background: #163320; color: #8CE0A3; border: 1px solid #2E6F40; }
-  .roster-bench { margin-top: 8px; padding-top: 7px; border-top: 1px solid #1E3B27; font-size: 11px; color: #B8C4BC; line-height: 1.45; }
-  tr.rel-row td { background: #101512; border-top: 1px solid #222; font-size: 11px; line-height: 1.35; vertical-align: top; }
-  tr.rel-row td:first-child { color: #8CE0A3; font-weight: 700; }
+  tr.sec-hdr td { background: #131313; color: #8CE0A3; font-weight: 700; font-size: 10.5px; text-transform: uppercase; letter-spacing: .05em; padding: 5px 8px; border-top: 1px solid #222; border-bottom: 1px solid #222; text-align: left; }
+  tr.metric-row td { padding: 4px 6px; border-bottom: 1px solid #181818; text-align: center; }
+  tr.metric-row td:first-child { text-align: left; color: #CCCCCC; font-weight: 600; padding-left: 8px; }
+  td.best-val { background: rgba(63, 207, 92, 0.13); }
+  .pct-pill { display: inline-block; margin-left: 4px; padding: 1px 5px; border-radius: 3px; font-size: 10px; font-weight: 700; color: #FFF; }
+  tr.dec-row td { background: #101412; border-bottom: 1px solid #1E2420; padding: 5px 7px; font-size: 11px; line-height: 1.35; vertical-align: top; text-align: left; color: #DCE4DF; }
+  tr.dec-row td:first-child { color: #8CE0A3; font-weight: 700; padding-left: 8px; }
+  .pos-edge { color: #8CE0A3; font-weight: 700; }
+  .neg-edge { color: #F28B82; font-weight: 700; }
+  .muted-note { color: #8E9A92; font-size: 10px; }
   .print-only-header, .print-only-footer { display: none; }
   @media print {
-    @page { size: letter portrait; margin: 0.35in; }
-    body { background: #FFFFFF !important; color: #141C24 !important; }
+    @page { size: letter portrait; margin: 0.32in; }
+    body { background: #FFFFFF !important; color: #141C24 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     .topbar, .controls-bar, .sidebar { display: none !important; }
     .workspace { display: block !important; }
     .main-pane { padding: 0 !important; }
-    .print-only-header { display: flex !important; justify-content: space-between; align-items: center; border-bottom: 2px solid #13294B; padding-bottom: 6px; margin-bottom: 8px; font-size: 11px; }
-    .print-only-footer { display: flex !important; justify-content: space-between; font-size: 9px; font-weight: 700; color: #526071; border-top: 1px solid #CBD5E1; padding-top: 4px; margin-top: 6px; }
-    .summary-card { background: #F8FAFC !important; border: 1px solid #CBD5E1 !important; border-left: 3.5px solid #13294B !important; color: #141C24 !important; padding: 8px 10px !important; margin-bottom: 10px !important; }
-    .scope-card { background: #FFFFFF !important; border: 1px solid #CBD5E1 !important; margin-bottom: 10px !important; page-break-inside: avoid; page-break-after: always; }
+    .print-only-header { display: flex !important; justify-content: space-between; align-items: center; border-bottom: 2px solid #13294B; padding-bottom: 5px; margin-bottom: 7px; font-size: 10.5px; }
+    .print-only-footer { display: flex !important; justify-content: space-between; font-size: 8.5px; font-weight: 700; color: #526071; border-top: 1px solid #CBD5E1; padding-top: 4px; margin-top: 5px; }
+    .roster-strip { background: #F4F7FA !important; border: 1px solid #CBD5E1 !important; border-left: 3.5px solid #13294B !important; color: #1E293B !important; padding: 5px 9px !important; margin-bottom: 8px !important; font-size: 9.5px !important; }
+    .roster-strip strong { color: #13294B !important; }
+    .scope-card { background: #FFFFFF !important; border: 1px solid #CBD5E1 !important; margin-bottom: 0 !important; page-break-inside: avoid; page-break-after: always; }
     .scope-card:last-child { page-break-after: auto; }
-    .scope-head { background: #F1F5F9 !important; color: #102033 !important; border-bottom: 1.5px solid #13294B !important; padding: 5px 8px !important; font-size: 12.5px !important; }
-    table.cmp-tbl { font-size: 10.5px !important; }
-    table.cmp-tbl th { background: #FFFFFF !important; color: #102033 !important; border-bottom: 1.5px solid #13294B !important; padding: 4px 6px !important; }
-    tr.sec-hdr td { background: #F8FAFC !important; color: #13294B !important; border-bottom: 1px solid #13294B !important; padding: 3px 6px !important; font-size: 9.5px !important; }
-    tr.metric-row td { border-bottom: 1px solid #E2E8F0 !important; color: #141C24 !important; padding: 2.5px 6px !important; }
+    .scope-head { background: #13294B !important; color: #FFFFFF !important; padding: 5px 9px !important; font-size: 12px !important; }
+    .scope-head span:last-child { color: #CBD5E1 !important; }
+    table.cmp-tbl { font-size: 10px !important; }
+    table.cmp-tbl th { background: #F8FAFC !important; color: #102033 !important; border-bottom: 1.5px solid #13294B !important; padding: 5px 5px !important; }
+    table.cmp-tbl th:first-child { width: 138px !important; color: #334155 !important; }
+    .comp-badge { background: #E6F4EA !important; color: #134E2A !important; border: 1px solid #81C995 !important; font-size: 9.5px !important; padding: 1px 6px !important; }
+    tr.sec-hdr td { background: #EEF2F6 !important; color: #13294B !important; border-top: 1px solid #CBD5E1 !important; border-bottom: 1px solid #13294B !important; padding: 3px 7px !important; font-size: 9px !important; }
+    tr.metric-row td { border-bottom: 1px solid #E2E8F0 !important; color: #141C24 !important; padding: 2.5px 5px !important; }
     tr.metric-row td:first-child { color: #334155 !important; }
-    td.best-val { background: #DFF2E4 !important; }
+    td.best-val { background: #E6F4EA !important; }
+    tr.dec-row td { background: #F8FAFC !important; border-bottom: 1px solid #CBD5E1 !important; color: #1E293B !important; padding: 3.5px 6px !important; font-size: 9.5px !important; }
+    tr.dec-row td:first-child { color: #13294B !important; }
+    .pos-edge { color: #137333 !important; }
+    .neg-edge { color: #B31412 !important; }
+    .muted-note { color: #475569 !important; }
   }
 </style>
 </head>
@@ -499,7 +511,6 @@ function renderReport() {
   const poolLabel = posRel ? 'Positional Percentiles' : 'Overall Percentiles';
   const lastSlug = selected.map(p => p.name.split(' ').slice(-1)[0].toUpperCase()).join(' / ');
 
-  // Compute composite profiles for selected players + all active Capitanes roster players
   const activeRoster = allPlayersList.filter(pl => pl.onRoster);
   const rosterComps = activeRoster.map(pl => {
     const prof = getCompositeProfile(pl, posRel);
@@ -512,7 +523,6 @@ function renderReport() {
 
   const selectedProfiles = selected.map(pl => {
     const prof = getCompositeProfile(pl, posRel);
-    // Standing vs active roster
     const nonSelfRoster = rosterComps.filter(r => r.pl.id !== pl.id);
     const beatsCount = nonSelfRoster.filter(r => prof.avgPct != null && prof.avgPct >= r.avgPct).length;
     const samePosRoster = nonSelfRoster.filter(r => r.pl.position === pl.position);
@@ -523,31 +533,16 @@ function renderReport() {
     return { pl, ...prof, beatsCount, totalRoster: nonSelfRoster.length, closestComp };
   });
 
-  const summaryRows = selectedProfiles.map(sp => {
-    const top3 = sp.compiled.slice(0, 3);
-    const bot2 = sp.compiled.slice(-2).reverse();
-    const sTxt = top3.length ? top3.map(t => '<strong>' + t.lbl + '</strong> (' + t.pct + ordinalSuffix(t.pct) + ')').join(', ') : 'Insufficient sample';
-    const wTxt = bot2.length ? ' &middot; Weaknesses: ' + bot2.map(t => '<strong>' + t.lbl + '</strong> (' + t.pct + ordinalSuffix(t.pct) + ')').join(', ') : '';
-    const compBadge = sp.avgPct != null
-      ? ' <span class="comp-badge" style="margin-top:0;margin-left:4px;">Composite: ' + sp.avgPct + ordinalSuffix(sp.avgPct) + ' %ile</span>'
-      : '';
-    const rosterNote = (sp.avgPct != null && sp.totalRoster > 0)
-      ? ' <span style="color:#9AB8A3;font-size:11px;">[Outranks ' + sp.beatsCount + '/' + sp.totalRoster + ' active roster' + (sp.closestComp ? '; closest ' + (sp.pl.position || 'roster') + ' comp: ' + sp.closestComp.pl.name + ' (' + sp.closestComp.avgPct + ordinalSuffix(sp.closestComp.avgPct) + ')' : '') + ']</span>'
-      : '';
-    return '<div style="margin-bottom:5px;font-size:11.5px;line-height:1.4;"><strong style="color:#8CE0A3;">' + sp.pl.name + '</strong>' + compBadge + rosterNote + '<br><span style="color:#D8D8D8;">Field Strengths: ' + sTxt + wTxt + '</span></div>';
-  }).join('');
-
-  const rosterRefList = rosterComps.map(r => r.pl.name + ' (' + r.avgPct + ordinalSuffix(r.avgPct) + ')').join(' &middot; ');
-  const rosterBenchHtml = rosterComps.length
-    ? '<div class="roster-bench"><strong style="color:#8CE0A3;">Active Capitanes Roster Composite Reference (Avg: ' + rosterAvg + ordinalSuffix(rosterAvg) + ' %ile):</strong> ' + rosterRefList + '</div>'
-    : '';
+  const rosterRefLine = rosterComps.map(r => r.pl.name + ' (' + r.avgPct + ordinalSuffix(r.avgPct) + ')').join(' &middot; ');
 
   const out = [];
-  out.push('<div class="print-only-header"><strong style="color:#13294B;letter-spacing:.08em;">MEXICO CITY CAPITANES</strong><span style="color:#526071;font-weight:700;font-size:10px;">BASKETBALL OPERATIONS / PLAYER COMPARISON</span></div>');
-  out.push('<div class="summary-card"><div style="font-weight:700;font-size:12.5px;color:#8CE0A3;margin-bottom:6px;">Compiled Skill Profile &amp; Active Roster Composite Benchmark &middot; ' + poolLabel + '</div>' + summaryRows + rosterBenchHtml + '</div>');
+  out.push('<div class="print-only-header"><strong style="color:#13294B;letter-spacing:.08em;">MEXICO CITY CAPITANES</strong><span style="color:#526071;font-weight:700;font-size:9.5px;">BASKETBALL OPERATIONS / PLAYER COMPARISON</span></div>');
+  if (rosterComps.length) {
+    out.push('<div class="roster-strip"><strong>Active Roster Composite Reference (Avg: ' + rosterAvg + ordinalSuffix(rosterAvg) + ' %ile):</strong> ' + rosterRefLine + '</div>');
+  }
 
   for (const sc of scopes) {
-    out.push('<div class="scope-card"><div class="scope-head"><span>' + sc.label + '</span><span style="font-size:11px;color:#8A8A8A;font-weight:400;">' + poolLabel + '</span></div>');
+    out.push('<div class="scope-card"><div class="scope-head"><span>' + sc.label + '</span><span style="font-size:10.5px;font-weight:400;">' + poolLabel + '</span></div>');
     out.push('<table class="cmp-tbl"><thead><tr><th>Metric</th>');
     for (const sp of selectedProfiles) {
       const pl = sp.pl;
@@ -559,7 +554,7 @@ function renderReport() {
       if (pro && pro.mins) tags.push(pro.mins + ' Pro Min');
       const subLine = [pl.position || '&mdash;', ...tags].join(' &middot; ');
       const hdrBadge = sp.avgPct != null ? ('<div><span class="comp-badge">Composite: ' + sp.avgPct + ordinalSuffix(sp.avgPct) + ' %ile</span></div>') : '';
-      out.push('<th><div style="font-size:12.5px;">' + pl.name + '</div><div style="font-size:10px;color:#8A8A8A;font-weight:400;">' + subLine + '</div>' + hdrBadge + '</th>');
+      out.push('<th><div style="font-size:12px;">' + pl.name + '</div><div style="font-size:9.5px;color:#8A8A8A;font-weight:400;">' + subLine + '</div>' + hdrBadge + '</th>');
     }
     out.push('</tr></thead><tbody>');
 
@@ -583,24 +578,31 @@ function renderReport() {
       }
     }
 
-    // Final Section: Relative Strength & Weakness Among Selected Players
+    // Unified Front-Office Decision Summary at bottom of table (single page, zero duplication)
+    out.push('<tr class="sec-hdr"><td colspan="' + (selected.length + 1) + '">Front-Office Decision Summary</td></tr>');
+
+    // Row 1: Roster Standing & Positional Comp
+    const bestComp = Math.max(...selectedProfiles.map(s => s.avgPct ?? -1));
+    out.push('<tr class="dec-row"><td>Roster Fit &amp; Comp</td>');
+    for (const sp of selectedProfiles) {
+      const isTop = sp.avgPct != null && sp.avgPct === bestComp && selected.length > 1;
+      if (sp.avgPct == null) { out.push('<td>&mdash;</td>'); continue; }
+      const compTxt = sp.closestComp ? ('Closest ' + (sp.pl.position || 'roster') + ' comp: <strong>' + sp.closestComp.pl.name + '</strong> (' + sp.closestComp.avgPct + ordinalSuffix(sp.closestComp.avgPct) + ')') : '';
+      out.push('<td class="' + (isTop ? 'best-val' : '') + '"><strong>' + sp.avgPct + ordinalSuffix(sp.avgPct) + ' %ile</strong> <span class="muted-note">(Beats ' + sp.beatsCount + '/' + sp.totalRoster + ' active)</span>' + (compTxt ? '<br><span class="muted-note">' + compTxt + '</span>' : '') + '</td>');
+    }
+    out.push('</tr>');
+
+    // Row 2: Top Field Strengths
+    out.push('<tr class="dec-row"><td>Top Field Traits</td>');
+    for (const sp of selectedProfiles) {
+      const top3 = sp.compiled.slice(0, 3);
+      out.push('<td>' + (top3.length ? top3.map(t => '<strong>' + t.lbl + '</strong> (' + t.pct + ordinalSuffix(t.pct) + ')').join('<br>') : '&mdash;') + '</td>');
+    }
+    out.push('</tr>');
+
+    // Row 3: Group Advantage (+) & Key Gap (-)
     if (selectedProfiles.length > 1) {
-      out.push('<tr class="sec-hdr"><td colspan="' + (selected.length + 1) + '">Relative Standing Among Selected Group</td></tr>');
-
-      // Row 1: Composite Rank vs Group & Active Roster
-      const bestComp = Math.max(...selectedProfiles.map(s => s.avgPct ?? -1));
-      out.push('<tr class="rel-row"><td>Composite Rank</td>');
-      for (const sp of selectedProfiles) {
-        const isTop = sp.avgPct != null && sp.avgPct === bestComp;
-        const txt = sp.avgPct != null
-          ? ('<strong>' + sp.avgPct + ordinalSuffix(sp.avgPct) + ' %ile</strong><br><span style="color:#8A8A8A;">Beats ' + sp.beatsCount + '/' + sp.totalRoster + ' active roster</span>')
-          : '&mdash;';
-        out.push('<td class="' + (isTop ? 'best-val' : '') + '">' + txt + '</td>');
-      }
-      out.push('</tr>');
-
-      // Row 2: Relative Strength vs Selected Group
-      out.push('<tr class="rel-row"><td>Group Strength (+)</td>');
+      out.push('<tr class="dec-row"><td>Group Edge (+)</td>');
       for (const sp of selectedProfiles) {
         const others = selectedProfiles.filter(o => o.pl.id !== sp.pl.id);
         const diffs = Object.entries(TRAIT_LABELS).map(([k, lbl]) => {
@@ -613,15 +615,11 @@ function renderReport() {
         }).filter(Boolean).sort((a, b) => b.diff - a.diff);
 
         const posEdges = diffs.filter(d => d.diff > 0).slice(0, 2);
-        const cellTxt = posEdges.length
-          ? posEdges.map(d => '<span style="color:#8CE0A3;font-weight:700;">' + d.lbl + ' (+' + d.diff + ')</span>').join('<br>')
-          : '<span style="color:#8A8A8A;">No positive edge</span>';
-        out.push('<td>' + cellTxt + '</td>');
+        out.push('<td>' + (posEdges.length ? posEdges.map(d => '<span class="pos-edge">' + d.lbl + ' (+' + d.diff + ')</span>').join('<br>') : '<span class="muted-note">No positive edge</span>') + '</td>');
       }
       out.push('</tr>');
 
-      // Row 3: Relative Weakness vs Selected Group
-      out.push('<tr class="rel-row"><td>Group Weakness (&minus;)</td>');
+      out.push('<tr class="dec-row"><td>Group Deficit (&minus;)</td>');
       for (const sp of selectedProfiles) {
         const others = selectedProfiles.filter(o => o.pl.id !== sp.pl.id);
         const diffs = Object.entries(TRAIT_LABELS).map(([k, lbl]) => {
@@ -634,10 +632,7 @@ function renderReport() {
         }).filter(Boolean).sort((a, b) => a.diff - b.diff);
 
         const negEdges = diffs.filter(d => d.diff < 0).slice(0, 2);
-        const cellTxt = negEdges.length
-          ? negEdges.map(d => '<span style="color:#F28B82;font-weight:700;">' + d.lbl + ' (' + d.diff + ')</span>').join('<br>')
-          : '<span style="color:#8A8A8A;">No negative gap</span>';
-        out.push('<td>' + cellTxt + '</td>');
+        out.push('<td>' + (negEdges.length ? negEdges.map(d => '<span class="neg-edge">' + d.lbl + ' (' + d.diff + ')</span>').join('<br>') : '<span class="muted-note">No deficit</span>') + '</td>');
       }
       out.push('</tr>');
     }

@@ -133,10 +133,6 @@
       "team": "SDC"
     },
     {
-      "name": "Bogoljub Markovi\u0107",
-      "team": "WIS"
-    },
-    {
       "name": "Boopie Miller",
       "team": "GRG"
     },
@@ -239,6 +235,10 @@
     {
       "name": "Carson Cooper",
       "team": "CVL"
+    },
+    {
+      "name": "Carter Whitt",
+      "team": "MCC"
     },
     {
       "name": "Chance McMillian",
@@ -387,10 +387,6 @@
     {
       "name": "David Jones Garcia",
       "team": "AUS"
-    },
-    {
-      "name": "David Muoka",
-      "team": "STO"
     },
     {
       "name": "David Sloan",
@@ -802,7 +798,7 @@
     },
     {
       "name": "John Ukomadu",
-      "team": "MCC"
+      "team": "CCG"
     },
     {
       "name": "Johnell Davis",
@@ -977,6 +973,10 @@
       "team": "CPS"
     },
     {
+      "name": "Khalifa Diop",
+      "team": "CLC"
+    },
+    {
       "name": "Khamari McGriff",
       "team": "MHU"
     },
@@ -1033,7 +1033,7 @@
       "team": "CPS"
     },
     {
-      "name": "Lance Terry",
+      "name": "Lawson Lovering",
       "team": "MHU"
     },
     {
@@ -1177,10 +1177,6 @@
       "team": "SLC"
     },
     {
-      "name": "Moussa Ciss\u00e9",
-      "team": "TEX"
-    },
-    {
       "name": "N'Faly Dante",
       "team": "WES"
     },
@@ -1195,10 +1191,6 @@
     {
       "name": "Nate Santos",
       "team": "IWA"
-    },
-    {
-      "name": "Nathan Mensah",
-      "team": "SDC"
     },
     {
       "name": "Nathan Missia-Dio",
@@ -1335,10 +1327,6 @@
     {
       "name": "Raysean Seamster",
       "team": "CVL"
-    },
-    {
-      "name": "Reece Beekman",
-      "team": "CCG"
     },
     {
       "name": "Reese Dixon-Waters",
@@ -1707,7 +1695,6 @@
     "bez mbeng": "SXF",
     "blake hinson": "STO",
     "blake wesley": "SDC",
-    "bogoljub markovi\u0107": "WIS",
     "boopie miller": "GRG",
     "braden smith": "NOB",
     "brendan hausen": "MHU",
@@ -1733,6 +1720,7 @@
     "cameron matthews": "RGV",
     "cameron parker": "MHU",
     "carson cooper": "CVL",
+    "carter whitt": "MCC",
     "chance mcmillian": "SCW",
     "chance moore": "TEX",
     "chaney johnson": "LIN",
@@ -1768,7 +1756,6 @@
     "daron holmes ii": "GRG",
     "daveon thomas": "CPS",
     "david jones garcia": "AUS",
-    "david muoka": "STO",
     "david sloan": "MXC",
     "david stockton": "VAL",
     "dawson garcia": "MCC",
@@ -1874,7 +1861,7 @@
     "john knight iii": "RGV",
     "john poulakidas": "CLC",
     "john tonje": "RCR",
-    "john ukomadu": "MCC",
+    "john ukomadu": "CCG",
     "johnell davis": "OSC",
     "johni broome": "IWA",
     "johnny o'neil": "LTN",
@@ -1917,6 +1904,7 @@
     "kevion nolan": "LTN",
     "keylan boone": "RGV",
     "keyshawn bryant": "CPS",
+    "khalifa diop": "CLC",
     "khamari mcgriff": "MHU",
     "kira lewis jr.": "MHU",
     "kj martin": "IWA",
@@ -1931,7 +1919,7 @@
     "kyle rose": "SLC",
     "kylor kelley": "SXF",
     "lamont butler": "CPS",
-    "lance terry": "MHU",
+    "lawson lovering": "MHU",
     "leaky black": "STO",
     "lester quinones": "SXF",
     "liam mcneeley": "GBO",
@@ -1968,12 +1956,10 @@
     "mitchell mascari": "WES",
     "miye oni": "SDC",
     "mohamed wague": "SLC",
-    "moussa ciss\u00e9": "TEX",
     "n'faly dante": "WES",
     "nate bittle": "RAP",
     "nate johnson": "OKL",
     "nate santos": "IWA",
-    "nathan mensah": "SDC",
     "nathan missia-dio": "SXF",
     "nick boyd": "SCW",
     "nick jourdain": "WES",
@@ -2007,7 +1993,6 @@
     "rayan rupert": "DEL",
     "rayj dennis": "CPS",
     "raysean seamster": "CVL",
-    "reece beekman": "CCG",
     "reese dixon-waters": "GRG",
     "remy martin": "WCB",
     "richie saunders": "MHU",
@@ -2954,7 +2939,7 @@
     {
       "date": "2026-11-13",
       "team": "SCW",
-      "player": "Alex Gil Fernandez",
+      "player": "Alex Gil-Fernandez",
       "pid": 1642764,
       "type": "Waivers Cleared",
       "desc": "Waivers Cleared"
@@ -3050,7 +3035,7 @@
     {
       "date": "2026-11-11",
       "team": "SCW",
-      "player": "Alex Gil Fernandez",
+      "player": "Alex Gil-Fernandez",
       "pid": 1642764,
       "type": "Waived",
       "desc": "Waived"
@@ -3419,14 +3404,6 @@
     },
     {
       "date": "2026-12-04",
-      "team": "RCR",
-      "player": "Carter Whitt",
-      "pid": 1643302,
-      "type": "Waivers Cleared",
-      "desc": "Waivers Cleared"
-    },
-    {
-      "date": "2026-12-04",
       "team": "SBL",
       "player": "Jamar Brown",
       "pid": 1643852,
@@ -3588,7 +3565,7 @@
     {
       "date": "2026-11-13",
       "team": "SCW",
-      "player": "Alex Gil Fernandez",
+      "player": "Alex Gil-Fernandez",
       "pid": 1642764,
       "type": "Waivers Cleared",
       "desc": "Waivers Cleared"
@@ -4400,6 +4377,14 @@
       "pid": 1628993,
       "type": "Buyout",
       "desc": "Buyout"
+    },
+    {
+      "date": "2026-02-11",
+      "team": "MHU",
+      "player": "Lance Terry",
+      "pid": 1643077,
+      "type": "Waivers Cleared",
+      "desc": "Waivers Cleared"
     },
     {
       "date": "2026-02-07",

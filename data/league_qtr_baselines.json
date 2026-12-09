@@ -93,89 +93,89 @@
     "5": [
       {
         "q": 1,
-        "lgShare": 27.3,
-        "lgNet": -0.6
+        "lgShare": 27.8,
+        "lgNet": -0.3
       },
       {
         "q": 2,
-        "lgShare": 27.2,
-        "lgNet": -8.4
+        "lgShare": 28.7,
+        "lgNet": -8.7
       },
       {
         "q": 3,
-        "lgShare": 30.7,
-        "lgNet": -11.4
+        "lgShare": 31.0,
+        "lgNet": -10.9
       },
       {
         "q": 4,
-        "lgShare": 27.0,
-        "lgNet": -6.2
+        "lgShare": 27.9,
+        "lgNet": -6.8
       }
     ],
     "4": [
       {
         "q": 1,
-        "lgShare": 53.6,
-        "lgNet": 2.2
+        "lgShare": 53.5,
+        "lgNet": 1.7
       },
       {
         "q": 2,
-        "lgShare": 69.0,
-        "lgNet": 3.1
+        "lgShare": 68.9,
+        "lgNet": 3.7
       },
       {
         "q": 3,
-        "lgShare": 59.8,
-        "lgNet": 4.7
+        "lgShare": 59.2,
+        "lgNet": 4.5
       },
       {
         "q": 4,
-        "lgShare": 58.8,
-        "lgNet": 3.8
+        "lgShare": 58.9,
+        "lgNet": 3.4
       }
     ],
     "3": [
       {
         "q": 1,
-        "lgShare": 73.7,
-        "lgNet": 1.8
+        "lgShare": 72.9,
+        "lgNet": 2.0
       },
       {
         "q": 2,
-        "lgShare": 87.1,
-        "lgNet": 2.4
+        "lgShare": 88.2,
+        "lgNet": 2.6
       },
       {
         "q": 3,
-        "lgShare": 78.5,
-        "lgNet": 2.2
+        "lgShare": 78.3,
+        "lgNet": 2.1
       },
       {
         "q": 4,
-        "lgShare": 77.0,
+        "lgShare": 77.7,
         "lgNet": 1.8
       }
     ],
     "2": [
       {
         "q": 1,
-        "lgShare": 61.7,
-        "lgNet": -1.5
+        "lgShare": 61.5,
+        "lgNet": -1.1
       },
       {
         "q": 2,
-        "lgShare": 67.6,
-        "lgNet": 0.9
+        "lgShare": 67.8,
+        "lgNet": 0.6
       },
       {
         "q": 3,
-        "lgShare": 63.0,
-        "lgNet": -0.4
+        "lgShare": 61.8,
+        "lgNet": -0.5
       },
       {
         "q": 4,
-        "lgShare": 61.6,
-        "lgNet": -0.9
+        "lgShare": 60.9,
+        "lgNet": -1.2
       }
     ]
   }

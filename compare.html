@@ -377,19 +377,16 @@ function fmtVal(pl, scope, key, val, pct) {
   if (['twoPct', 'rimPct', 'nonRim2Pct', 'threePct', 'ftPct'].includes(key)) return (val * 100).toFixed(1) + '%';
   if (['threePRate', 'ftr', 'dunkRate', 'ts'].includes(key)) return val.toFixed(1) + '%';
   if (PRO_PER40_MAP[key]) {
-    if (scope === 'career') {
-      const s = pl.stats || {}, pro = getProAgg(pl), p40Key = PRO_PER40_MAP[key];
-      const ncaaP40Map = { orb: 'orbPer40', drb: 'drbPer40', ast: 'astPer40', tov: 'tovPer40', blk: 'blkPer40', stl: 'stlPer40' };
-      const nP40 = s[ncaaP40Map[key]];
-      const pP40 = pro?.[p40Key];
-      if (nP40 != null && pP40 != null) {
-        const nMin = (s.gp || 25) * ((s.minPct || 50) * 0.4);
-        const blend40 = (nP40 * nMin + pP40 * pro.mins) / Math.max(1, nMin + pro.mins);
-        return blend40.toFixed(1) + ' /40';
-      }
-      return s[key] != null ? (val.toFixed(1) + '%') : (val.toFixed(1) + ' /40');
+    const s = pl.stats || {}, pro = getProAgg(pl), p40Key = PRO_PER40_MAP[key];
+    if (scope === 'pro') return val.toFixed(1) + ' /40';
+    if (scope === 'college') return val.toFixed(1) + '%';
+    const hasNcaa = s[key] != null;
+    const hasPro = pro && pro[p40Key] != null;
+    if (hasNcaa && hasPro) {
+      return s[key].toFixed(1) + '% &middot; ' + pro[p40Key].toFixed(1) + '/40';
     }
-    return scope === 'pro' ? (val.toFixed(1) + ' /40') : (val.toFixed(1) + '%');
+    if (hasPro) return pro[p40Key].toFixed(1) + ' /40';
+    return val.toFixed(1) + '%';
   }
   if (key === 'astToRatio') return val.toFixed(2);
   return val.toFixed(1);

@@ -278,10 +278,32 @@
     }
   });
 
-  const mxcBaseList = (lite27?.teams || new Array()).find(t => t.abbrev === 'MXC')?.rosterStats?.length
-    ? (lite27.teams.find(t => t.abbrev === 'MXC').rosterStats)
-    : ((lite26?.teams || new Array()).find(t => t.abbrev === 'MXC')?.rosterStats || new Array());
-  const mxcRoster = gRoster?.teams?.MXC?.players || mxcBaseList;
+  const detailMap = new Map((Array.isArray(pDetail) ? pDetail : Object.values(pDetail || {})).filter(Boolean).map(d => [d.id, d]));
+  const mergedIndex = (Array.isArray(pIdx) ? pIdx : Object.values(pIdx || {})).map(p => ({ ...p, ...(detailMap.get(p.id) || {}) }));
+  const offRoster = mergedIndex.filter(p => p && p.onRoster);
+  const gMxcPlayers = (gRoster?.players || new Array()).filter(p => p && p.team === 'MXC' && p.name);
+
+  const mxcRoster = new Array();
+  const seenMxc = new Set();
+  const tokClean = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9\s]/g, ' ').split(/\s+/).filter(w => w && !/^(jr|sr|ii|iii|iv|v|de|del|dos|da|ezequiel|amador|melo)$/.test(w));
+  const isSameMxc = (a, b) => {
+    const at = tokClean(a), bt = tokClean(b);
+    if (!at.length || !bt.length) return false;
+    if (at.join(' ') === bt.join(' ')) return true;
+    return (at.length >= 2 && bt.length >= 2 && at[0] === bt[0] && at[at.length - 1] === bt[bt.length - 1]);
+  };
+
+  offRoster.forEach(p => {
+    if (!p?.name) return;
+    seenMxc.add(p.name);
+    mxcRoster.push(p);
+  });
+  gMxcPlayers.forEach(gp => {
+    if (!gp?.name) return;
+    if ([...seenMxc].some(existing => isSameMxc(existing, gp.name))) return;
+    seenMxc.add(gp.name);
+    mxcRoster.push(gp);
+  });
 
   const activeSet = new Set();
   const activeTokens = new Array();
@@ -292,9 +314,10 @@
     const toks = String(nm || '').toLowerCase().replace(/[^a-z\s]/g, ' ').split(/\s+/).filter(w => w.length >= 3 && !new Set(['jr', 'sr', 'ii', 'iii', 'iv']).has(w));
     if (toks.length >= 2) activeTokens.push(toks);
   };
+  (gRoster?.players || new Array()).forEach(p => addActive(p.name));
   Object.values(gRoster?.teams || {}).forEach(tm => (tm.players || new Array()).forEach(p => addActive(p.name)));
   (lite27?.teams || new Array()).forEach(tm => (tm.rosterStats || new Array()).forEach(p => { if ((p.gp || 0) > 0) addActive(p.name); }));
-  (Array.isArray(pFull) ? pFull : Object.values(pFull || {})).forEach(p => {
+  mergedIndex.forEach(p => {
     if (p?.onRoster || /on roster|two-way|nba contract/i.test(String(p?.availabilityLabel || p?.availabilitySimple || ''))) addActive(p.name);
   });
 

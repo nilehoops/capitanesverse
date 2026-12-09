@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Capitanesverse &middot; Player Comparison</title>
+<link href="https://googleapis.com" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #080808; color: #ECECEC; font-family: 'Lora', Georgia, serif; }
+  .topbar { display: flex; justify-content: space-between; align-items: center; padding: 12px 20px; background: #0E0E0E; border-bottom: 1px solid #1F1F1F; flex-wrap: wrap; gap: 10px; }
+  .topbar h1 { margin: 0; font-size: 19px; }
+  .nav-back { color: #8CE0A3; text-decoration: none; font-size: 12px; border: 1px solid #2E6F40; padding: 5px 10px; border-radius: 5px; }
+  .controls-bar { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; padding: 9px 20px; background: #111; border-bottom: 1px solid #1E1E1E; font-size: 12px; }
+  .controls-bar label { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+  .btn { background: #1A1A1A; color: #ECECEC; border: 1px solid #333; padding: 5px 11px; border-radius: 5px; cursor: pointer; font-family: inherit; font-size: 12px; }
+  .btn-export { background: #1E5631; border-color: #3FCF5C; font-weight: 700; }
+  .workspace { display: grid; grid-template-columns: 300px 1fr; min-height: calc(100vh - 102px); }
+  .sidebar { background: #0C0C0C; border-right: 1px solid #1E1E1E; display: flex; flex-direction: column; }
+  .search-box { margin: 10px; padding: 7px 10px; background: #141414; border: 1px solid #2A2A2A; color: #ECECEC; border-radius: 5px; font-family: inherit; font-size: 13px; }
+  .pos-tabs { display: flex; gap: 4px; padding: 0 10px 8px; }
+  .pos-tabs button { flex: 1; background: #141414; color: #9A9A9A; border: 1px solid #262626; padding: 5px 0; border-radius: 4px; cursor: pointer; font-family: inherit; font-size: 11px; }
+  .pos-tabs button.active { background: #1E5631; color: #FFF; border-color: #3FCF5C; font-weight: 700; }
+  .player-list { flex: 1; overflow-y: auto; }
+  .p-row { display: grid; grid-template-columns: 34px 1fr 48px 30px; align-items: center; padding: 6px 10px; border-bottom: 1px solid #161616; font-size: 12px; gap: 6px; }
+  .p-row.selected { background: #132619; }
+  .p-add { background: #1E5631; color: #FFF; border: none; border-radius: 4px; padding: 3px 0; cursor: pointer; font-weight: 700; }
+  .p-add.remove { background: #8B1E24; }
+  .main-pane { padding: 16px 22px; overflow-y: auto; }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; background: #151515; border: 1px solid #2E6F40; padding: 3px 9px; border-radius: 16px; font-size: 12px; }
+  .chip button { background: none; border: none; color: #D81F2A; font-weight: 700; cursor: pointer; padding: 0 2px; }
+  .summary-card { background: #101A13; border: 1px solid #244D31; border-radius: 8px; padding: 11px 14px; margin-bottom: 14px; }
+  .scope-card { background: #0E0E0E; border: 1px solid #222; border-radius: 8px; margin-bottom: 18px; overflow: hidden; }
+  .scope-head { background: #151515; padding: 8px 12px; font-weight: 700; font-size: 14px; border-bottom: 1px solid #222; display: flex; justify-content: space-between; align-items: center; }
+  table.cmp-tbl { width: 100%; border-collapse: collapse; font-size: 12px; }
+  table.cmp-tbl th { background: #0B0B0B; padding: 7px 8px; text-align: center; border-bottom: 1px solid #242424; vertical-align: top; }
+  table.cmp-tbl th:first-child { text-align: left; width: 180px; color: #9A9A9A; vertical-align: bottom; }
+  tr.sec-hdr td { background: #131313; color: #8CE0A3; font-weight: 700; font-size: 10.5px; text-transform: uppercase; letter-spacing: .05em; padding: 5px 8px; border-top: 1px solid #222; border-bottom: 1px solid #222; }
+  tr.metric-row td { padding: 4px 8px; border-bottom: 1px solid #181818; text-align: center; }
+  tr.metric-row td:first-child { text-align: left; color: #CCCCCC; font-weight: 600; }
+  td.best-val { background: rgba(63, 207, 92, 0.13); }
+  .pct-pill { display: inline-block; margin-left: 5px; padding: 1px 5px; border-radius: 3px; font-size: 10px; font-weight: 700; color: #FFF; }
+  .comp-badge { display: inline-block; margin-top: 4px; padding: 2px 7px; border-radius: 4px; font-size: 10.5px; font-weight: 700; background: #163320; color: #8CE0A3; border: 1px solid #2E6F40; }
+  .roster-bench { margin-top: 8px; padding-top: 7px; border-top: 1px solid #1E3B27; font-size: 11px; color: #B8C4BC; line-height: 1.45; }
+  tr.rel-row td { background: #101512; border-top: 1px solid #222; font-size: 11px; line-height: 1.35; vertical-align: top; }
+  tr.rel-row td:first-child { color: #8CE0A3; font-weight: 700; }
+  .print-only-header, .print-only-footer { display: none; }
+  @media print {
+    @page { size: letter portrait; margin: 0.35in; }
+    body { background: #FFFFFF !important; color: #141C24 !important; }
+    .topbar, .controls-bar, .sidebar { display: none !important; }
+    .workspace { display: block !important; }
+    .main-pane { padding: 0 !important; }
+    .print-only-header { display: flex !important; justify-content: space-between; align-items: center; border-bottom: 2px solid #13294B; padding-bottom: 6px; margin-bottom: 8px; font-size: 11px; }
+    .print-only-footer { display: flex !important; justify-content: space-between; font-size: 9px; font-weight: 700; color: #526071; border-top: 1px solid #CBD5E1; padding-top: 4px; margin-top: 6px; }
+    .summary-card { background: #F8FAFC !important; border: 1px solid #CBD5E1 !important; border-left: 3.5px solid #13294B !important; color: #141C24 !important; padding: 8px 10px !important; margin-bottom: 10px !important; }
+    .scope-card { background: #FFFFFF !important; border: 1px solid #CBD5E1 !important; margin-bottom: 10px !important; page-break-inside: avoid; page-break-after: always; }
+    .scope-card:last-child { page-break-after: auto; }
+    .scope-head { background: #F1F5F9 !important; color: #102033 !important; border-bottom: 1.5px solid #13294B !important; padding: 5px 8px !important; font-size: 12.5px !important; }
+    table.cmp-tbl { font-size: 10.5px !important; }
+    table.cmp-tbl th { background: #FFFFFF !important; color: #102033 !important; border-bottom: 1.5px solid #13294B !important; padding: 4px 6px !important; }
+    tr.sec-hdr td { background: #F8FAFC !important; color: #13294B !important; border-bottom: 1px solid #13294B !important; padding: 3px 6px !important; font-size: 9.5px !important; }
+    tr.metric-row td { border-bottom: 1px solid #E2E8F0 !important; color: #141C24 !important; padding: 2.5px 6px !important; }
+    tr.metric-row td:first-child { color: #334155 !important; }
+    td.best-val { background: #DFF2E4 !important; }
+  }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div>
+    <h1>Capitanesverse &middot; Player Comparison</h1>
+    <div style="font-size:12px;color:#8A8A8A;">Select up to 5 players &middot; Career, College &amp; Pro Splits</div>
+  </div>
+  <div class="chips" id="selectedChips"></div>
+  <a href="index.html" class="nav-back">&larr; Offseason Board</a>
+</div>
+<div class="controls-bar">
+  <span style="color:#8A8A8A;font-weight:700;text-transform:uppercase;">Scopes:</span>
+  <label><input type="checkbox" id="scopeCareer" checked> Combined Career</label>
+  <label><input type="checkbox" id="scopeCollege" checked> College (NCAA)</label>
+  <label><input type="checkbox" id="scopePro" checked> Pro Career</label>
+  <span style="color:#333;">|</span>
+  <span style="color:#8A8A8A;font-weight:700;text-transform:uppercase;">Benchmark:</span>
+  <label><input type="checkbox" id="posRelative" checked> By Position</label>
+  <label><input type="checkbox" id="allPlayers"> All Players</label>
+  <div style="margin-left:auto;display:flex;gap:8px;">
+    <button class="btn" id="clearBtn">Clear</button>
+    <button class="btn btn-export" id="printPdfBtn">Export PDF / Print Report</button>
+  </div>
+</div>
+<div class="workspace">
+  <div class="sidebar">
+    <input type="text" id="searchInput" class="search-box" placeholder="Search player name or team...">
+    <div class="pos-tabs" id="posTabs">
+      <button data-pos="All" class="active">All</button>
+      <button data-pos="Guard">Guards</button>
+      <button data-pos="Wing">Wings</button>
+      <button data-pos="Big">Bigs</button>
+    </div>
+    <div class="player-list" id="playerList"><div style="padding:12px;color:#8A8A8A;font-size:12px;">Loading players...</div></div>
+  </div>
+  <div class="main-pane" id="reportPane"><div style="color:#8A8A8A;font-size:13px;">Loading comparison data...</div></div>
+</div>
+<script>
+let allPlayersList = [], traitPools = {}, leagueStrengthMap = {}, teamConfLookup = {};
+let selectedIds = [], posFilter = 'All', searchTerm = '';
+
+const LOWER_IS_BETTER = new Set(['tov', 'drtg', 'tov40']);
+const PRO_PER40_MAP = { orb: 'orb40', drb: 'drb40', ast: 'ast40', tov: 'tov40', blk: 'blk40', stl: 'stl40' };
+
+function ordinalSuffix(n) {
+  const m = n % 100;
+  if (m >= 11 && m <= 13) return 'th';
+  if (n % 10 === 1) return 'st';
+  if (n % 10 === 2) return 'nd';
+  if (n % 10 === 3) return 'rd';
+  return 'th';
+}
+
+function fmtHeight(inches) {
+  return inches ? (Math.floor(inches / 12) + "'" + Math.round(inches % 12) + '"') : '&mdash;';
+}
+
+function getBMI(pl) {
+  const h = pl.heightIn, w = parseFloat(String(pl.biography?.weight || '').match(/^\d+/)?.[0]);
+  return (h && w) ? (703 * w) / (h * h) : null;
+}
+
+function normName(s) {
+  return String(s || '').toLowerCase().replace(/[.,']/g, '').replace(/\s+/g, ' ').trim();
+}
+
+function getD1FloorPctile() {
+  const ncaaVals = Object.entries(leagueStrengthMap)
+    .filter(([k, v]) => k.startsWith('NCAA ') && typeof v === 'number' && v > 0)
+    .map(([, v]) => v);
+  return ncaaVals.length ? Math.min(...ncaaVals) : 0.01;
+}
+
+function resolveConf(pl) {
+  if (pl.conf && /^d2$/i.test(pl.conf)) return 'D2';
+  if (pl.conf) return pl.conf;
+  const rawTeam = pl.team;
+  if (!rawTeam) return null;
+  if (teamConfLookup[rawTeam]) return teamConfLookup[rawTeam];
+  const n = normName(rawTeam);
+  for (const k in teamConfLookup) {
+    if (normName(k) === n) return teamConfLookup[k];
+  }
+  return null;
+}
+
+function seasonEndYear(s) {
+  const str = String(s || '');
+  const m = str.match(/^(\d{4})-(\d{2,4})/);
+  if (m) return m[2].length === 2 ? Number(String(m[1]).slice(0, 2) + m[2]) : Number(m[2]);
+  const s1 = str.match(/^(\d{4})/);
+  return s1 ? Number(s1[1]) : -Infinity;
+}
+
+function getLeagueStrength(player) {
+  const entries = [];
+  const baseConf = resolveConf(player);
+  const basePctile = baseConf === 'D2'
+    ? getD1FloorPctile()
+    : (baseConf ? leagueStrengthMap['NCAA ' + baseConf] : null);
+  const baseMins = Number(player.stats?.min || player.stats?.mins || (basePctile != null ? 500 : 0));
+  if (basePctile != null && baseMins > 0) entries.push({ pctile: basePctile, weight: baseMins });
+
+  for (const s of (player.proStints || [])) {
+    let pct = s.leagueStrengthPctile;
+    if (pct == null && s.league && /^ncaa$/i.test(s.league)) {
+      const conf = resolveConf({ conf: null, team: s.team || player.team });
+      if (conf) pct = leagueStrengthMap['NCAA ' + conf];
+    }
+    if (pct == null && s.league && !/^ncaa$/i.test(s.league) && leagueStrengthMap[s.league] != null) {
+      pct = leagueStrengthMap[s.league];
+    }
+    if (pct == null) continue;
+    const rawMins = Math.max(0, Number(s.mins || 0));
+    if (rawMins <= 0 && entries.length > 0) continue;
+    const isGL = /^g\s*league$/i.test(String(s.league || ''));
+    const effWeight = isGL ? (rawMins * (rawMins / (rawMins + 500))) : Math.max(rawMins, 250);
+    if (effWeight > 0) entries.push({ pctile: pct, weight: effWeight });
+  }
+
+  if (!entries.length) return null;
+  const totW = entries.reduce((sum, e) => sum + e.weight, 0);
+  return totW ? entries.reduce((sum, e) => sum + e.pctile * e.weight, 0) / totW : null;
+}
+
+function getTrueProStints(pl) {
+  return (pl.proStints || []).filter(s => s.league && !/^ncaa$/i.test(s.league.trim()));
+}
+
+function getProAgg(pl) {
+  const stints = getTrueProStints(pl);
+  if (!stints.length) return null;
+  let mins = 0, orbW = 0, drbW = 0, astW = 0, tovW = 0, stlW = 0, blkW = 0;
+  let twoPM = 0, twoPA = 0, threePM = 0, threePA = 0, ftm = 0, fta = 0;
+  let astToW = 0, astToM = 0, par3W = 0, par3M = 0, ftrW = 0, ftrM = 0;
+  for (const s of stints) {
+    const m = s.mins || 0;
+    if (m <= 0) continue;
+    mins += m;
+    if (s.orb40 != null) orbW += s.orb40 * m;
+    if (s.drb40 != null) drbW += s.drb40 * m;
+    if (s.ast40 != null) astW += s.ast40 * m;
+    if (s.tov40 != null) tovW += s.tov40 * m;
+    if (s.stl40 != null) stlW += s.stl40 * m;
+    if (s.blk40 != null) blkW += s.blk40 * m;
+    if (s.asttov != null) { astToW += s.asttov * m; astToM += m; }
+    if (s['3par'] != null) { par3W += s['3par'] * 100 * m; par3M += m; }
+    if (s.fta_rate != null) { ftrW += s.fta_rate * 100 * m; ftrM += m; }
+    const { pts40, '3par': par3, '2p_pct': p2pct, '3p_pct': p3pct, fta_rate: ftaRate, ft_pct: ftPct } = s;
+    if ([pts40, par3, p2pct, p3pct, ftaRate, ftPct].every(v => v != null)) {
+      const denom = 2 * (1 - par3) * p2pct + 3 * par3 * p3pct + ftaRate * ftPct;
+      if (denom > 0) {
+        const estFga = (pts40 / denom) * (m / 40);
+        const est3PA = par3 * estFga, est2PA = (1 - par3) * estFga, estFta = ftaRate * estFga;
+        twoPM += est2PA * p2pct; twoPA += est2PA;
+        threePM += est3PA * p3pct; threePA += est3PA;
+        ftm += estFta * ftPct; fta += estFta;
+      }
+    }
+  }
+  if (!mins) return null;
+  const fga = twoPA + threePA, possEst = mins * 1.85;
+  return {
+    mins: Math.round(mins),
+    orb40: orbW / mins, drb40: drbW / mins, ast40: astW / mins, tov40: tovW / mins, stl40: stlW / mins, blk40: blkW / mins,
+    astToRatio: astToM ? astToW / astToM : null,
+    twoPct: twoPA ? twoPM / twoPA : null, threePct: threePA ? threePM / threePA : null, ftPct: fta ? ftm / fta : null,
+    threePer100: possEst ? (threePA / possEst) * 100 : null,
+    threePRate: par3M ? par3W / par3M : (fga ? (threePA / fga) * 100 : null),
+    ftr: ftrM ? ftrW / ftrM : (fga ? (fta / fga) * 100 : null),
+    ts: (fga || fta) ? ((2 * twoPM + 3 * threePM + ftm) / (2 * (fga + 0.44 * fta))) * 100 : null,
+    twoPM, twoPA, threePM, threePA, ftm, fta
+  };
+}
+
+function getStatVal(pl, scope, key) {
+  const s = pl.stats || {}, adv = pl.advanced || {}, pro = getProAgg(pl);
+  if (key === 'age') return pl.biography?.age ?? null;
+  if (key === 'height') return pl.heightIn ?? null;
+  if (key === 'weight') return parseFloat(String(pl.biography?.weight || '').match(/^\d+/)?.[0]) || null;
+  if (key === 'bmi') return getBMI(pl);
+  if (key === 'leagueStrength') return getLeagueStrength(pl);
+
+  if (scope === 'college') {
+    if (key === 'rimPct') return (s.rimAttempts > 0 && s.rimPct != null) ? s.rimPct : null;
+    if (key === 'nonRim2Pct') return (s.nonRim2Attempts > 0 && s.nonRim2Pct != null) ? s.nonRim2Pct : null;
+    if (key === 'dunkRate') return (s.fga > 0 && adv.dunkRate != null) ? adv.dunkRate * 100 : (s.dunks != null && s.fga > 0 ? (s.dunks / s.fga) * 100 : null);
+    return s[key] ?? null;
+  }
+  if (scope === 'pro') {
+    if (!pro) return null;
+    if (PRO_PER40_MAP[key]) return pro[PRO_PER40_MAP[key]] ?? null;
+    return pro[key] ?? null;
+  }
+
+  if (['twoPct', 'threePct', 'ftPct', 'threePRate', 'ftr', 'ts'].includes(key)) {
+    let t2m = s.twoPM || 0, t2a = s.twoPA || 0, t3m = s.threePM || 0, t3a = s.threePA || 0, fm = s.ftMakes || 0, fa = s.ftAttempts || 0;
+    if (pro) { t2m += pro.twoPM; t2a += pro.twoPA; t3m += pro.threePM; t3a += pro.threePA; fm += pro.ftm; fa += pro.fta; }
+    const fga = t2a + t3a;
+    if (key === 'twoPct') return t2a ? t2m / t2a : null;
+    if (key === 'threePct') return t3a ? t3m / t3a : null;
+    if (key === 'ftPct') return fa ? fm / fa : null;
+    if (key === 'threePRate') return fga ? (t3a / fga) * 100 : null;
+    if (key === 'ftr') return fga ? (fa / fga) * 100 : null;
+    if (key === 'ts') return (fga || fa) ? ((2 * t2m + 3 * t3m + fm) / (2 * (fga + 0.44 * fa))) * 100 : null;
+  }
+  if (key === 'threePer100') {
+    const ncaaPoss = (s.threePer100 && s.threePA) ? (s.threePA / s.threePer100) * 100 : 0;
+    const proPoss = pro ? pro.mins * 1.85 : 0;
+    const tot3 = (s.threePA || 0) + (pro ? pro.threePA : 0);
+    if ((ncaaPoss + proPoss) > 0 && tot3 > 0) return (tot3 / (ncaaPoss + proPoss)) * 100;
+    return s.threePer100 ?? pro?.threePer100 ?? null;
+  }
+  if (key === 'dunkRate') return (s.fga > 0 && adv.dunkRate != null) ? adv.dunkRate * 100 : (s.dunks != null && s.fga > 0 ? (s.dunks / s.fga) * 100 : null);
+  if (key === 'rimPct') return (s.rimAttempts > 0 && s.rimPct != null) ? s.rimPct : null;
+  if (key === 'nonRim2Pct') return (s.nonRim2Attempts > 0 && s.nonRim2Pct != null) ? s.nonRim2Pct : null;
+  if (key === 'astToRatio') {
+    if (s.astToRatio != null && pro?.astToRatio != null) {
+      const nMin = (s.gp || 25) * ((s.minPct || 50) * 0.4);
+      return (s.astToRatio * nMin + pro.astToRatio * pro.mins) / Math.max(1, nMin + pro.mins);
+    }
+    return s.astToRatio ?? pro?.astToRatio ?? null;
+  }
+  if (PRO_PER40_MAP[key]) {
+    if (s[key] != null) return s[key];
+    return pro ? (pro[PRO_PER40_MAP[key]] ?? null) : null;
+  }
+  return s[key] ?? null;
+}
+
+function getUnifiedPercentile(pl, scope, key, val, posRel) {
+  if (key === 'age' || val == null) return null;
+  if (key === 'leagueStrength') return Math.round(val * 100);
+
+  const calcPoolPct = (poolKey, raw) => {
+    if (raw == null || !traitPools) return null;
+    const arr = posRel
+      ? (traitPools[pl.position]?.[poolKey] || [])
+      : [...(traitPools.Guard?.[poolKey] || []), ...(traitPools.Wing?.[poolKey] || []), ...(traitPools.Big?.[poolKey] || [])];
+    if (arr.length < 5) return null;
+    const better = LOWER_IS_BETTER.has(poolKey) ? arr.filter(v => v >= raw).length : arr.filter(v => v <= raw).length;
+    return better / arr.length;
+  };
+
+  const calcPer40Pct = (per40Key, raw) => {
+    if (raw == null) return null;
+    const peers = allPlayersList
+      .filter(p => !posRel || p.position === pl.position)
+      .map(p => getProAgg(p)?.[per40Key])
+      .filter(v => v != null);
+    if (peers.length < 5) return null;
+    const better = LOWER_IS_BETTER.has(per40Key) ? peers.filter(v => v >= raw).length : peers.filter(v => v <= raw).length;
+    return better / peers.length;
+  };
+
+  if (PRO_PER40_MAP[key] && scope === 'career') {
+    const s = pl.stats || {}, pro = getProAgg(pl), p40Key = PRO_PER40_MAP[key];
+    const nPct = s[key] != null ? calcPoolPct(key, s[key]) : null;
+    const pPct = pro?.[p40Key] != null ? calcPer40Pct(p40Key, pro[p40Key]) : null;
+    if (nPct != null && pPct != null) {
+      const nMin = (s.gp || 25) * ((s.minPct || 50) * 0.4);
+      return Math.round(((nPct * nMin + pPct * pro.mins) / Math.max(1, nMin + pro.mins)) * 100);
+    }
+    if (nPct != null) return Math.round(nPct * 100);
+    if (pPct != null) return Math.round(pPct * 100);
+  }
+  if (PRO_PER40_MAP[key] && scope === 'pro') {
+    const pPct = calcPer40Pct(PRO_PER40_MAP[key], val);
+    return pPct != null ? Math.round(pPct * 100) : null;
+  }
+
+  const directPool = calcPoolPct(key, val);
+  if (directPool != null) return Math.round(directPool * 100);
+
+  const peers = allPlayersList
+.filter(p => !posRel || p.position === pl.position)
+.map(p => getStatVal(p, scope, key))
+.filter(v => v != null);
+if (peers.length < 5) return null;
+const better = LOWER_IS_BETTER.has(key) ? peers.filter(v => v >= val).length : peers.filter(v => v <= val).length;
+return Math.round((better / peers.length) * 100);
+}
+
+function fmtVal(pl, scope, key, val, pct) {
+  if (val == null || isNaN(val)) return '&mdash;';
+  if (key === 'height') return fmtHeight(val);
+  if (key === 'age') return Math.round(val) + ' yrs';
+  if (key === 'weight') return Math.round(val) + ' lbs';
+  if (key === 'bmi') return val.toFixed(1);
+  if (key === 'leagueStrength') {
+    const conf = resolveConf(pl);
+    const proLgs = [...new Set(getTrueProStints(pl).map(s => s.league))];
+    const parts = [];
+    if (conf) parts.push(conf === 'D2' ? 'NCAA D2' : ('NCAA ' + conf));
+    if (proLgs.length) parts.push(...proLgs);
+    return parts.length ? parts.join(' &middot; ') : 'Blended';
+  }
+  if (['twoPct', 'rimPct', 'nonRim2Pct', 'threePct', 'ftPct'].includes(key)) return (val * 100).toFixed(1) + '%';
+  if (['threePRate', 'ftr', 'dunkRate', 'ts'].includes(key)) return val.toFixed(1) + '%';
+  if (PRO_PER40_MAP[key]) {
+    if (scope === 'career') {
+      const s = pl.stats || {}, pro = getProAgg(pl), p40Key = PRO_PER40_MAP[key];
+      const ncaaP40Map = { orb: 'orbPer40', drb: 'drbPer40', ast: 'astPer40', tov: 'tovPer40', blk: 'blkPer40', stl: 'stlPer40' };
+      const nP40 = s[ncaaP40Map[key]];
+      const pP40 = pro?.[p40Key];
+      if (nP40 != null && pP40 != null) {
+        const nMin = (s.gp || 25) * ((s.minPct || 50) * 0.4);
+        const blend40 = (nP40 * nMin + pP40 * pro.mins) / Math.max(1, nMin + pro.mins);
+        return blend40.toFixed(1) + ' /40';
+      }
+      return s[key] != null ? (val.toFixed(1) + '%') : (val.toFixed(1) + ' /40');
+    }
+    return scope === 'pro' ? (val.toFixed(1) + ' /40') : (val.toFixed(1) + '%');
+  }
+  if (key === 'astToRatio') return val.toFixed(2);
+  return val.toFixed(1);
+}
+
+function pctColor(pct) {
+  if (pct >= 80) return '#2E7D32';
+  if (pct >= 65) return '#558B2F';
+  if (pct >= 50) return '#827717';
+  if (pct >= 35) return '#EF6C00';
+  return '#C62828';
+}
+
+const SECTIONS = [
+  { title: 'Age, Anthros & Competitive Pedigree', rows: [
+    { key: 'age', label: 'Age', isDatapoint: true },
+    { key: 'height', label: 'Height' },
+    { key: 'weight', label: 'Weight' },
+    { key: 'bmi', label: 'BMI' },
+    { key: 'leagueStrength', label: 'Comp. Pedigree' },
+  ]},
+  { title: 'Scoring & Shooting Efficiency', rows: [
+    { key: 'twoPct', label: '2PT%' },
+    { key: 'rimPct', label: 'Rim 2PT%' },
+    { key: 'nonRim2Pct', label: 'Non-Rim 2PT%' },
+    { key: 'threePct', label: '3PT%' },
+    { key: 'ftPct', label: 'FT%' },
+    { key: 'threePer100', label: '3PA / 100' },
+    { key: 'threePRate', label: '3PAr' },
+    { key: 'ftr', label: 'FTr' },
+    { key: 'orb', label: 'OREB% / ORB40' },
+    { key: 'dunkRate', label: 'Dunk Rate' },
+    { key: 'ts', label: 'TS%' },
+  ]},
+  { title: 'Playmaking', rows: [
+    { key: 'astToRatio', label: 'AST:TO' },
+    { key: 'ast', label: 'AST% / AST40' },
+  ]},
+  { title: 'Defense & Rebounding', rows: [
+    { key: 'blk', label: 'BLK% / BLK40' },
+    { key: 'stl', label: 'STL% / STL40' },
+    { key: 'drb', label: 'DREB% / DRB40' },
+  ]}
+];
+
+const TRAIT_LABELS = {
+  twoPct: '2PT%', rimPct: 'Rim 2PT%', nonRim2Pct: 'Non-Rim 2PT%', threePct: '3PT%', ftPct: 'FT%',
+  threePer100: '3PA/100', threePRate: '3PAr', ftr: 'FTr', orb: 'OREB', drb: 'DREB',
+  dunkRate: 'Dunk Rate', astToRatio: 'AST:TO', ast: 'AST', blk: 'BLK', stl: 'STL',
+  height: 'Height', bmi: 'BMI', leagueStrength: 'Comp. Pedigree'
+};
+
+function getCompositeProfile(pl, posRel) {
+  const compiled = Object.entries(TRAIT_LABELS).map(([k, lbl]) => {
+    const val = getStatVal(pl, 'career', k);
+    const pct = getUnifiedPercentile(pl, 'career', k, val, posRel);
+    return pct != null ? { k, lbl, pct } : null;
+  }).filter(Boolean).sort((a, b) => b.pct - a.pct);
+
+  const avgPct = compiled.length ? Math.round(compiled.reduce((s, x) => s + x.pct, 0) / compiled.length) : null;
+  const pctMap = Object.fromEntries(compiled.map(x => [x.k, x.pct]));
+  return { compiled, avgPct, pctMap };
+}
+
+function renderChips() {
+  document.getElementById('selectedChips').innerHTML = selectedIds.map(id => {
+    const p = allPlayersList.find(x => x.id === id);
+    if (!p) return '';
+    return '<span class="chip"><strong>' + p.name + '</strong> <span style="color:#8A8A8A;">(' + (p.position || '&mdash;') + ')</span><button onclick="removePlayer(\'' + p.id + '\')">&times;</button></span>';
+  }).join('');
+}
+
+window.togglePlayer = function(id) {
+  if (selectedIds.includes(id)) selectedIds = selectedIds.filter(x => x !== id);
+  else if (selectedIds.length < 5) selectedIds.push(id);
+  renderChips(); renderList(); renderReport();
+};
+window.removePlayer = function(id) {
+  selectedIds = selectedIds.filter(x => x !== id);
+  renderChips(); renderList(); renderReport();
+};
+
+function renderList() {
+  const term = searchTerm.trim().toLowerCase();
+  const filtered = allPlayersList
+    .filter(p => posFilter === 'All' || p.position === posFilter)
+    .filter(p => !term || (p.name || '').toLowerCase().includes(term) || (p.team || '').toLowerCase().includes(term))
+    .sort((a, b) => (a.overallRank ?? 9999) - (b.overallRank ?? 9999))
+    .slice(0, 180);
+
+  const atCap = selectedIds.length >= 5;
+  document.getElementById('playerList').innerHTML = filtered.map(p => {
+    const isSel = selectedIds.includes(p.id);
+    const dis = !isSel && atCap;
+    return '<div class="p-row ' + (isSel ? 'selected' : '') + '" style="opacity:' + (dis ? 0.45 : 1) + ';">'
+      + '<span style="color:#8A8A8A;">' + (p.overallRank ?? '&mdash;') + '</span>'
+      + '<span style="font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + p.name + '</span>'
+      + '<span style="color:#9A9A9A;font-size:11px;">' + (p.position || '') + '</span>'
+      + '<button class="p-add ' + (isSel ? 'remove' : '') + '" onclick="togglePlayer(\'' + p.id + '\')" ' + (dis ? 'disabled' : '') + '>' + (isSel ? '&minus;' : '+') + '</button>'
+      + '</div>';
+  }).join('') || '<div style="padding:12px;color:#8A8A8A;">No matching players.</div>';
+}
+
+function renderReport() {
+  const pane = document.getElementById('reportPane');
+  const selected = selectedIds.map(id => allPlayersList.find(p => p.id === id)).filter(Boolean);
+  if (!selected.length) {
+    pane.innerHTML = '<div style="color:#8A8A8A;font-size:14px;">Select 1 to 5 players from the left list to compare profiles.</div>';
+    return;
+  }
+
+  const scopes = [];
+  if (document.getElementById('scopeCareer').checked) scopes.push({ id: 'career', label: 'Combined Career' });
+  if (document.getElementById('scopeCollege').checked) scopes.push({ id: 'college', label: 'College (NCAA)' });
+  if (document.getElementById('scopePro').checked) scopes.push({ id: 'pro', label: 'Pro Career' });
+  if (!scopes.length) scopes.push({ id: 'career', label: 'Combined Career' });
+
+  const posRel = document.getElementById('posRelative').checked;
+  const poolLabel = posRel ? 'Positional Percentiles' : 'Overall Percentiles';
+  const lastSlug = selected.map(p => p.name.split(' ').slice(-1)[0].toUpperCase()).join(' / ');
+
+  // Compute composite profiles for selected players + all active Capitanes roster players
+  const activeRoster = allPlayersList.filter(pl => pl.onRoster);
+  const rosterComps = activeRoster.map(pl => {
+    const prof = getCompositeProfile(pl, posRel);
+    return { pl, avgPct: prof.avgPct };
+  }).filter(x => x.avgPct != null).sort((a, b) => b.avgPct - a.avgPct);
+
+  const rosterAvg = rosterComps.length
+    ? Math.round(rosterComps.reduce((s, x) => s + x.avgPct, 0) / rosterComps.length)
+    : null;
+
+  const selectedProfiles = selected.map(pl => {
+    const prof = getCompositeProfile(pl, posRel);
+    // Standing vs active roster
+    const nonSelfRoster = rosterComps.filter(r => r.pl.id !== pl.id);
+    const beatsCount = nonSelfRoster.filter(r => prof.avgPct != null && prof.avgPct >= r.avgPct).length;
+    const samePosRoster = nonSelfRoster.filter(r => r.pl.position === pl.position);
+    const compPool = samePosRoster.length ? samePosRoster : nonSelfRoster;
+    const closestComp = (prof.avgPct != null && compPool.length)
+      ? compPool.reduce((best, cur) => Math.abs(cur.avgPct - prof.avgPct) < Math.abs(best.avgPct - prof.avgPct) ? cur : best, compPool[0])
+      : null;
+    return { pl, ...prof, beatsCount, totalRoster: nonSelfRoster.length, closestComp };
+  });
+
+  const summaryRows = selectedProfiles.map(sp => {
+    const top3 = sp.compiled.slice(0, 3);
+    const bot2 = sp.compiled.slice(-2).reverse();
+    const sTxt = top3.length ? top3.map(t => '<strong>' + t.lbl + '</strong> (' + t.pct + ordinalSuffix(t.pct) + ')').join(', ') : 'Insufficient sample';
+    const wTxt = bot2.length ? ' &middot; Weaknesses: ' + bot2.map(t => '<strong>' + t.lbl + '</strong> (' + t.pct + ordinalSuffix(t.pct) + ')').join(', ') : '';
+    const compBadge = sp.avgPct != null
+      ? ' <span class="comp-badge" style="margin-top:0;margin-left:4px;">Composite: ' + sp.avgPct + ordinalSuffix(sp.avgPct) + ' %ile</span>'
+      : '';
+    const rosterNote = (sp.avgPct != null && sp.totalRoster > 0)
+      ? ' <span style="color:#9AB8A3;font-size:11px;">[Outranks ' + sp.beatsCount + '/' + sp.totalRoster + ' active roster' + (sp.closestComp ? '; closest ' + (sp.pl.position || 'roster') + ' comp: ' + sp.closestComp.pl.name + ' (' + sp.closestComp.avgPct + ordinalSuffix(sp.closestComp.avgPct) + ')' : '') + ']</span>'
+      : '';
+    return '<div style="margin-bottom:5px;font-size:11.5px;line-height:1.4;"><strong style="color:#8CE0A3;">' + sp.pl.name + '</strong>' + compBadge + rosterNote + '<br><span style="color:#D8D8D8;">Field Strengths: ' + sTxt + wTxt + '</span></div>';
+  }).join('');
+
+  const rosterRefList = rosterComps.map(r => r.pl.name + ' (' + r.avgPct + ordinalSuffix(r.avgPct) + ')').join(' &middot; ');
+  const rosterBenchHtml = rosterComps.length
+    ? '<div class="roster-bench"><strong style="color:#8CE0A3;">Active Capitanes Roster Composite Reference (Avg: ' + rosterAvg + ordinalSuffix(rosterAvg) + ' %ile):</strong> ' + rosterRefList + '</div>'
+    : '';
+
+  const out = [];
+  out.push('<div class="print-only-header"><strong style="color:#13294B;letter-spacing:.08em;">MEXICO CITY CAPITANES</strong><span style="color:#526071;font-weight:700;font-size:10px;">BASKETBALL OPERATIONS / PLAYER COMPARISON</span></div>');
+  out.push('<div class="summary-card"><div style="font-weight:700;font-size:12.5px;color:#8CE0A3;margin-bottom:6px;">Compiled Skill Profile &amp; Active Roster Composite Benchmark &middot; ' + poolLabel + '</div>' + summaryRows + rosterBenchHtml + '</div>');
+
+  for (const sc of scopes) {
+    out.push('<div class="scope-card"><div class="scope-head"><span>' + sc.label + '</span><span style="font-size:11px;color:#8A8A8A;font-weight:400;">' + poolLabel + '</span></div>');
+    out.push('<table class="cmp-tbl"><thead><tr><th>Metric</th>');
+    for (const sp of selectedProfiles) {
+      const pl = sp.pl;
+      const pro = getProAgg(pl);
+      const proLeagues = [...new Set(getTrueProStints(pl).map(s => s.league))];
+      const tags = [];
+      if (pl.stats && pl.stats.gp) tags.push('NCAA');
+      if (proLeagues.length) tags.push(...proLeagues);
+      if (pro && pro.mins) tags.push(pro.mins + ' Pro Min');
+      const subLine = [pl.position || '&mdash;', ...tags].join(' &middot; ');
+      const hdrBadge = sp.avgPct != null ? ('<div><span class="comp-badge">Composite: ' + sp.avgPct + ordinalSuffix(sp.avgPct) + ' %ile</span></div>') : '';
+      out.push('<th><div style="font-size:12.5px;">' + pl.name + '</div><div style="font-size:10px;color:#8A8A8A;font-weight:400;">' + subLine + '</div>' + hdrBadge + '</th>');
+    }
+    out.push('</tr></thead><tbody>');
+
+    for (const sec of SECTIONS) {
+      out.push('<tr class="sec-hdr"><td colspan="' + (selected.length + 1) + '">' + sec.title + '</td></tr>');
+      for (const row of sec.rows) {
+        const vals = selected.map(pl => getStatVal(pl, sc.id, row.key));
+        const pcts = selected.map((pl, i) => row.isDatapoint ? null : getUnifiedPercentile(pl, sc.id, row.key, vals[i], posRel));
+        const validPcts = pcts.filter(v => v != null);
+        const bestPct = (!row.isDatapoint && validPcts.length) ? Math.max(...validPcts) : null;
+
+        out.push('<tr class="metric-row"><td>' + row.label + '</td>');
+        selected.forEach((pl, i) => {
+          const v = vals[i];
+          const pct = pcts[i];
+          const isBest = pct != null && bestPct != null && pct === bestPct && selected.length > 1;
+          const badge = pct != null ? (' <span class="pct-pill" style="background:' + pctColor(pct) + ';">' + pct + '</span>') : '';
+          out.push('<td class="' + (isBest ? 'best-val' : '') + '"><strong>' + fmtVal(pl, sc.id, row.key, v, pct) + '</strong>' + badge + '</td>');
+        });
+        out.push('</tr>');
+      }
+    }
+
+    // Final Section: Relative Strength & Weakness Among Selected Players
+    if (selectedProfiles.length > 1) {
+      out.push('<tr class="sec-hdr"><td colspan="' + (selected.length + 1) + '">Relative Standing Among Selected Group</td></tr>');
+
+      // Row 1: Composite Rank vs Group & Active Roster
+      const bestComp = Math.max(...selectedProfiles.map(s => s.avgPct ?? -1));
+      out.push('<tr class="rel-row"><td>Composite Rank</td>');
+      for (const sp of selectedProfiles) {
+        const isTop = sp.avgPct != null && sp.avgPct === bestComp;
+        const txt = sp.avgPct != null
+          ? ('<strong>' + sp.avgPct + ordinalSuffix(sp.avgPct) + ' %ile</strong><br><span style="color:#8A8A8A;">Beats ' + sp.beatsCount + '/' + sp.totalRoster + ' active roster</span>')
+          : '&mdash;';
+        out.push('<td class="' + (isTop ? 'best-val' : '') + '">' + txt + '</td>');
+      }
+      out.push('</tr>');
+
+      // Row 2: Relative Strength vs Selected Group
+      out.push('<tr class="rel-row"><td>Group Strength (+)</td>');
+      for (const sp of selectedProfiles) {
+        const others = selectedProfiles.filter(o => o.pl.id !== sp.pl.id);
+        const diffs = Object.entries(TRAIT_LABELS).map(([k, lbl]) => {
+          const myP = sp.pctMap[k];
+          if (myP == null) return null;
+          const peerVals = others.map(o => o.pctMap[k]).filter(v => v != null);
+          if (!peerVals.length) return null;
+          const peerAvg = peerVals.reduce((a, b) => a + b, 0) / peerVals.length;
+          return { lbl, diff: Math.round(myP - peerAvg) };
+        }).filter(Boolean).sort((a, b) => b.diff - a.diff);
+
+        const posEdges = diffs.filter(d => d.diff > 0).slice(0, 2);
+        const cellTxt = posEdges.length
+          ? posEdges.map(d => '<span style="color:#8CE0A3;font-weight:700;">' + d.lbl + ' (+' + d.diff + ')</span>').join('<br>')
+          : '<span style="color:#8A8A8A;">No positive edge</span>';
+        out.push('<td>' + cellTxt + '</td>');
+      }
+      out.push('</tr>');
+
+      // Row 3: Relative Weakness vs Selected Group
+      out.push('<tr class="rel-row"><td>Group Weakness (&minus;)</td>');
+      for (const sp of selectedProfiles) {
+        const others = selectedProfiles.filter(o => o.pl.id !== sp.pl.id);
+        const diffs = Object.entries(TRAIT_LABELS).map(([k, lbl]) => {
+          const myP = sp.pctMap[k];
+          if (myP == null) return null;
+          const peerVals = others.map(o => o.pctMap[k]).filter(v => v != null);
+          if (!peerVals.length) return null;
+          const peerAvg = peerVals.reduce((a, b) => a + b, 0) / peerVals.length;
+          return { lbl, diff: Math.round(myP - peerAvg) };
+        }).filter(Boolean).sort((a, b) => a.diff - b.diff);
+
+        const negEdges = diffs.filter(d => d.diff < 0).slice(0, 2);
+        const cellTxt = negEdges.length
+          ? negEdges.map(d => '<span style="color:#F28B82;font-weight:700;">' + d.lbl + ' (' + d.diff + ')</span>').join('<br>')
+          : '<span style="color:#8A8A8A;">No negative gap</span>';
+        out.push('<td>' + cellTxt + '</td>');
+      }
+      out.push('</tr>');
+    }
+
+    out.push('</tbody></table><div class="print-only-footer"><span>BASKETBALL OPERATIONS / PLAYER COMPARISON</span><span>' + lastSlug + '</span></div></div>');
+  }
+  pane.innerHTML = out.join('');
+}
+
+document.getElementById('searchInput').addEventListener('input', (e) => { searchTerm = e.target.value; renderList(); });
+document.querySelectorAll('#posTabs button').forEach(btn => {
+btn.addEventListener('click', () => {
+posFilter = btn.dataset.pos;
+document.querySelectorAll('#posTabs button').forEach(b => b.classList.toggle('active', b === btn));
+renderList();
+});
+});
+['scopeCareer', 'scopeCollege', 'scopePro'].forEach(id => document.getElementById(id).addEventListener('change', renderReport));
+document.getElementById('posRelative').addEventListener('change', (e) => { document.getElementById('allPlayers').checked = !e.target.checked; renderReport(); });
+document.getElementById('allPlayers').addEventListener('change', (e) => { document.getElementById('posRelative').checked = !e.target.checked; renderReport(); });
+document.getElementById('clearBtn').addEventListener('click', () => { selectedIds = []; renderChips(); renderList(); renderReport(); });
+document.getElementById('printPdfBtn').addEventListener('click', () => window.print());
+(async function init() {
+try {
+const [idxR, detR, traitR, lsR, tcR] = await Promise.all([
+fetch('data/players_index.json'),
+fetch('data/players_detail.json'),
+fetch('data/team_trait_profiles.json'),
+fetch('data/league_strength.json').catch(() => null),
+fetch('data/team_conf_lookup.json').catch(() => null),
+]);
+if (!idxR.ok || !detR.ok || !traitR.ok) throw new Error('JSON fetch failed');
+const idx = await idxR.json();
+const det = await detR.json();
+const detMap = new Map(det.map(d => [d.id, d]));
+allPlayersList = idx.map(pl => Object.assign({}, pl, detMap.get(pl.id) || {}));
+const trait = await traitR.json();
+traitPools = trait.percentilePools || {};
+if (lsR && lsR.ok) leagueStrengthMap = await lsR.json();
+if (tcR && tcR.ok) teamConfLookup = await tcR.json();
+selectedIds = allPlayersList.slice(0, 3).map(pl => pl.id);
+renderChips(); renderList(); renderReport();
+} catch (err) {
+document.getElementById('reportPane').innerHTML = 'Load error: ' + err.message + '';
+}
+})();
+</script>
+</body>
+</html>

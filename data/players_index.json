@@ -8790,5 +8790,26 @@
     "onRoster": false,
     "trainingCampInvite": false,
     "photoUrl": "https://www.proballers.com/media/cache/headshot_600/player/headshot/190230.png"
+  },
+  {
+    "id": "ruben-nembhard-jr",
+    "name": "Ruben Nembhard Jr.",
+    "position": "Guard",
+    "team": "TCU",
+    "conf": "B12",
+    "class": "Jr",
+    "heightIn": 77,
+    "heightDisplay": "6'5\"",
+    "overallRank": null,
+    "positionalRank": null,
+    "tier": null,
+    "tierLabel": null,
+    "rankWithinTier": null,
+    "latino": false,
+    "availabilitySimple": "yes",
+    "availabilityNote": null,
+    "onRoster": true,
+    "trainingCampInvite": false,
+    "photoUrl": "https://www.proballers.com/media/cache/headshot_600/player/headshot/273879.png"
   }
 ]

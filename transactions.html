@@ -96,11 +96,12 @@
   const fmtHt = inches => inches ? `${Math.floor(inches / 12)}-${Math.round(inches % 12)}` : '?';
 
   const v = '?v=' + Date.now();
-  const [lite27, lite26, pIdx, pFull, gRoster, faPdfPool, glPIndex, repoOverrides] = await Promise.all([
+  const [lite27, lite26, pIdx, pFull, pDetail, gRoster, faPdfPool, glPIndex, repoOverrides] = await Promise.all([
     fetch('data/league_lite_shots_2026-27.json' + v).then(r => r.ok ? r.json() : null).catch(() => null),
     fetch('data/league_lite_shots_2025-26.json' + v).then(r => r.ok ? r.json() : null).catch(() => null),
     fetch('data/players_index.json' + v).then(r => r.ok ? r.json() : new Array()).catch(() => new Array()),
     fetch('data/players.json' + v).then(r => r.ok ? r.json() : new Array()).catch(() => new Array()),
+    fetch('data/players_detail.json' + v).then(r => r.ok ? r.json() : new Array()).catch(() => new Array()),
     fetch('data/gleague_roster_2026-27.json' + v).then(r => r.ok ? r.json() : null).catch(() => null),
     fetch('data/fa_pdf_pool.json' + v).then(r => r.ok ? r.json() : new Array()).catch(() => new Array()),
     fetch('data/gleague_player_index.json' + v).then(r => r.ok ? r.json() : {}).catch(() => ({})),

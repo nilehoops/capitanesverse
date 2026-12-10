@@ -25,56 +25,57 @@
   .p-row.selected { background: #132619; }
   .p-add { background: #1E5631; color: #FFF; border: none; border-radius: 4px; padding: 3px 0; cursor: pointer; font-weight: 700; }
   .p-add.remove { background: #8B1E24; }
-  .main-pane { padding: 16px 22px; overflow-y: auto; }
+  .main-pane { padding: 14px 20px; overflow-y: auto; }
   .chips { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
   .chip { display: inline-flex; align-items: center; gap: 6px; background: #151515; border: 1px solid #2E6F40; padding: 3px 9px; border-radius: 16px; font-size: 12px; }
   .chip button { background: none; border: none; color: #D81F2A; font-weight: 700; cursor: pointer; padding: 0 2px; }
-  .roster-strip { background: #101A13; border: 1px solid #244D31; border-radius: 6px; padding: 8px 12px; margin-bottom: 14px; font-size: 11.5px; color: #C8D6CD; line-height: 1.4; }
+  .roster-strip { background: #101A13; border: 1px solid #244D31; border-radius: 6px; padding: 7px 11px; margin-bottom: 12px; font-size: 11px; color: #C8D6CD; line-height: 1.35; }
   .roster-strip strong { color: #8CE0A3; }
   .scope-card { background: #0E0E0E; border: 1px solid #222; border-radius: 8px; margin-bottom: 18px; overflow: hidden; }
-  .scope-head { background: #151515; padding: 8px 12px; font-weight: 700; font-size: 14px; border-bottom: 1px solid #222; display: flex; justify-content: space-between; align-items: center; }
-  table.cmp-tbl { width: 100%; border-collapse: collapse; font-size: 12px; table-layout: fixed; }
-  table.cmp-tbl th { background: #0B0B0B; padding: 8px 6px; text-align: center; border-bottom: 1px solid #242424; vertical-align: top; }
-  table.cmp-tbl th:first-child { text-align: left; width: 155px; color: #9A9A9A; vertical-align: bottom; }
-  .comp-badge { display: inline-block; margin-top: 4px; padding: 2px 7px; border-radius: 4px; font-size: 10.5px; font-weight: 700; background: #163320; color: #8CE0A3; border: 1px solid #2E6F40; }
-  tr.sec-hdr td { background: #131313; color: #8CE0A3; font-weight: 700; font-size: 10.5px; text-transform: uppercase; letter-spacing: .05em; padding: 5px 8px; border-top: 1px solid #222; border-bottom: 1px solid #222; text-align: left; }
-  tr.metric-row td { padding: 4px 6px; border-bottom: 1px solid #181818; text-align: center; }
+  .scope-head { background: #151515; padding: 7px 12px; font-weight: 700; font-size: 13.5px; border-bottom: 1px solid #222; display: flex; justify-content: space-between; align-items: center; }
+  table.cmp-tbl { width: 100%; border-collapse: collapse; font-size: 11.5px; table-layout: fixed; }
+  table.cmp-tbl th { background: #0B0B0B; padding: 7px 6px; text-align: center; border-bottom: 1px solid #242424; vertical-align: top; }
+  table.cmp-tbl th:first-child { text-align: left; width: 148px; color: #9A9A9A; vertical-align: bottom; }
+  .comp-badge { display: inline-block; margin-top: 3px; padding: 1px 6px; border-radius: 4px; font-size: 10px; font-weight: 700; background: #163320; color: #8CE0A3; border: 1px solid #2E6F40; }
+  tr.sec-hdr td { background: #131313; color: #8CE0A3; font-weight: 700; font-size: 10px; text-transform: uppercase; letter-spacing: .05em; padding: 4px 8px; border-top: 1px solid #222; border-bottom: 1px solid #222; text-align: left; }
+  tr.metric-row td { padding: 3.5px 6px; border-bottom: 1px solid #181818; text-align: center; }
   tr.metric-row td:first-child { text-align: left; color: #CCCCCC; font-weight: 600; padding-left: 8px; }
   td.best-val { background: rgba(63, 207, 92, 0.13); }
-  .pct-pill { display: inline-block; margin-left: 4px; padding: 1px 5px; border-radius: 3px; font-size: 10px; font-weight: 700; color: #FFF; }
-  tr.dec-row td { background: #101412; border-bottom: 1px solid #1E2420; padding: 5px 7px; font-size: 11px; line-height: 1.35; vertical-align: top; text-align: left; color: #DCE4DF; }
+  .pct-pill { display: inline-block; margin-left: 4px; padding: 1px 4px; border-radius: 3px; font-size: 9.5px; font-weight: 700; color: #FFF; }
+  tr.dec-row td { background: #101412; border-bottom: 1px solid #1E2420; padding: 4.5px 6px; font-size: 10.5px; line-height: 1.3; vertical-align: top; text-align: left; color: #DCE4DF; }
   tr.dec-row td:first-child { color: #8CE0A3; font-weight: 700; padding-left: 8px; }
   .pos-edge { color: #8CE0A3; font-weight: 700; }
   .neg-edge { color: #F28B82; font-weight: 700; }
-  .muted-note { color: #8E9A92; font-size: 10px; }
+  .muted-note { color: #8E9A92; font-size: 9.5px; }
   .print-only-header, .print-only-footer { display: none; }
   @media print {
-    @page { size: letter portrait; margin: 0.32in; }
+    @page { size: letter portrait; margin: 0.25in; }
     body { background: #FFFFFF !important; color: #141C24 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     .topbar, .controls-bar, .sidebar { display: none !important; }
     .workspace { display: block !important; }
     .main-pane { padding: 0 !important; }
-    .print-only-header { display: flex !important; justify-content: space-between; align-items: center; border-bottom: 2px solid #13294B; padding-bottom: 5px; margin-bottom: 7px; font-size: 10.5px; }
-    .print-only-footer { display: flex !important; justify-content: space-between; font-size: 8.5px; font-weight: 700; color: #526071; border-top: 1px solid #CBD5E1; padding-top: 4px; margin-top: 5px; }
-    .roster-strip { background: #F4F7FA !important; border: 1px solid #CBD5E1 !important; border-left: 3.5px solid #13294B !important; color: #1E293B !important; padding: 5px 9px !important; margin-bottom: 8px !important; font-size: 9.5px !important; }
+    .print-only-header { display: flex !important; justify-content: space-between; align-items: center; border-bottom: 1.5px solid #13294B; padding-bottom: 4px; margin-bottom: 5px; font-size: 10px; }
+    .print-only-footer { display: flex !important; justify-content: space-between; font-size: 8px; font-weight: 700; color: #526071; border-top: 1px solid #CBD5E1; padding-top: 3px; margin-top: 4px; }
+    .roster-strip { background: #F4F7FA !important; border: 1px solid #CBD5E1 !important; border-left: 3px solid #13294B !important; color: #1E293B !important; padding: 4px 7px !important; margin-bottom: 6px !important; font-size: 8.5px !important; line-height: 1.25 !important; }
     .roster-strip strong { color: #13294B !important; }
-    .scope-card { background: #FFFFFF !important; border: 1px solid #CBD5E1 !important; margin-bottom: 0 !important; page-break-inside: avoid; page-break-after: always; }
+    .scope-card { background: #FFFFFF !important; border: 1px solid #CBD5E1 !important; margin-bottom: 0 !important; page-break-after: always; }
     .scope-card:last-child { page-break-after: auto; }
-    .scope-head { background: #13294B !important; color: #FFFFFF !important; padding: 5px 9px !important; font-size: 12px !important; }
-    .scope-head span:last-child { color: #CBD5E1 !important; }
-    table.cmp-tbl { font-size: 10px !important; }
-    table.cmp-tbl th { background: #F8FAFC !important; color: #102033 !important; border-bottom: 1.5px solid #13294B !important; padding: 5px 5px !important; }
-    table.cmp-tbl th:first-child { width: 138px !important; color: #334155 !important; }
-    .comp-badge { background: #E6F4EA !important; color: #134E2A !important; border: 1px solid #81C995 !important; font-size: 9.5px !important; padding: 1px 6px !important; }
-    tr.sec-hdr td { background: #EEF2F6 !important; color: #13294B !important; border-top: 1px solid #CBD5E1 !important; border-bottom: 1px solid #13294B !important; padding: 3px 7px !important; font-size: 9px !important; }
-    tr.metric-row td { border-bottom: 1px solid #E2E8F0 !important; color: #141C24 !important; padding: 2.5px 5px !important; }
+    .scope-head { background: #13294B !important; color: #FFFFFF !important; padding: 4px 8px !important; font-size: 11px !important; }
+    .scope-head span:last-child { color: #CBD5E1 !important; font-size: 9px !important; }
+    table.cmp-tbl { font-size: 8.8px !important; }
+    table.cmp-tbl th { background: #F8FAFC !important; color: #102033 !important; border-bottom: 1.5px solid #13294B !important; padding: 4px 4px !important; }
+    table.cmp-tbl th:first-child { width: 122px !important; color: #334155 !important; }
+    .comp-badge { background: #E6F4EA !important; color: #134E2A !important; border: 1px solid #81C995 !important; font-size: 8.5px !important; padding: 1px 5px !important; margin-top: 2px !important; }
+    tr.sec-hdr td { background: #EEF2F6 !important; color: #13294B !important; border-top: 1px solid #CBD5E1 !important; border-bottom: 1px solid #13294B !important; padding: 2px 6px !important; font-size: 8px !important; }
+    tr.metric-row td { border-bottom: 1px solid #E2E8F0 !important; color: #141C24 !important; padding: 1.8px 4px !important; }
     tr.metric-row td:first-child { color: #334155 !important; }
     td.best-val { background: #E6F4EA !important; }
-    tr.dec-row td { background: #F8FAFC !important; border-bottom: 1px solid #CBD5E1 !important; color: #1E293B !important; padding: 3.5px 6px !important; font-size: 9.5px !important; }
+    .pct-pill { font-size: 8px !important; padding: 0.5px 3.5px !important; }
+    tr.dec-row td { background: #F8FAFC !important; border-bottom: 1px solid #CBD5E1 !important; color: #1E293B !important; padding: 2.5px 4px !important; font-size: 8.2px !important; line-height: 1.22 !important; }
     tr.dec-row td:first-child { color: #13294B !important; }
     .pos-edge { color: #137333 !important; }
     .neg-edge { color: #B31412 !important; }
-    .muted-note { color: #475569 !important; }
+    .muted-note { color: #475569 !important; font-size: 7.8px !important; }
   }
 </style>
 </head>
@@ -114,8 +115,9 @@
   </div>
   <div class="main-pane" id="reportPane"><div style="color:#8A8A8A;font-size:13px;">Loading comparison data...</div></div>
 </div>
+
 <script>
-let allPlayersList = [], traitPools = {}, leagueStrengthMap = {}, teamConfLookup = {};
+let allPlayersList = [], traitPools = {}, leagueStrengthMap = {}, teamConfLookup = {}, glOutcomesByNorm = new Map();
 let selectedIds = [], posFilter = 'All', searchTerm = '';
 
 const LOWER_IS_BETTER = new Set(['tov', 'drtg', 'tov40']);
@@ -374,7 +376,29 @@ function fmtVal(pl, scope, key, val, pct) {
     if (proLgs.length) parts.push(...proLgs);
     return parts.length ? parts.join(' &middot; ') : 'Blended';
   }
-  if (['twoPct', 'rimPct', 'nonRim2Pct', 'threePct', 'ftPct'].includes(key)) return (val * 100).toFixed(1) + '%';
+  if (['twoPct', 'rimPct', 'nonRim2Pct', 'threePct', 'ftPct'].includes(key)) {
+    const s = pl.stats || {}, pro = getProAgg(pl);
+    let m = null, a = null;
+    if (scope === 'college') {
+      if (key === 'twoPct') { m = s.twoPM; a = s.twoPA; }
+      else if (key === 'rimPct') { m = s.rimMakes; a = s.rimAttempts; }
+      else if (key === 'nonRim2Pct') { m = s.nonRim2Makes; a = s.nonRim2Attempts; }
+      else if (key === 'threePct') { m = s.threePM; a = s.threePA; }
+      else if (key === 'ftPct') { m = s.ftMakes; a = s.ftAttempts; }
+    } else if (scope === 'pro' && pro) {
+      if (key === 'twoPct') { m = pro.twoPM; a = pro.twoPA; }
+      else if (key === 'threePct') { m = pro.threePM; a = pro.threePA; }
+      else if (key === 'ftPct') { m = pro.ftm; a = pro.fta; }
+    } else if (scope === 'career') {
+      if (key === 'twoPct') { m = (s.twoPM || 0) + (pro ? pro.twoPM : 0); a = (s.twoPA || 0) + (pro ? pro.twoPA : 0); }
+      else if (key === 'rimPct') { m = s.rimMakes; a = s.rimAttempts; }
+      else if (key === 'nonRim2Pct') { m = s.nonRim2Makes; a = s.nonRim2Attempts; }
+      else if (key === 'threePct') { m = (s.threePM || 0) + (pro ? pro.threePM : 0); a = (s.threePA || 0) + (pro ? pro.threePA : 0); }
+      else if (key === 'ftPct') { m = (s.ftMakes || 0) + (pro ? pro.ftm : 0); a = (s.ftAttempts || 0) + (pro ? pro.fta : 0); }
+    }
+    const maStr = (m != null && a != null && a > 0) ? (' <span class="muted-note">(' + Math.round(m) + '/' + Math.round(a) + ')</span>') : '';
+    return (val * 100).toFixed(1) + '%' + maStr;
+  }
   if (['threePRate', 'ftr', 'dunkRate', 'ts'].includes(key)) return val.toFixed(1) + '%';
   if (PRO_PER40_MAP[key]) {
     const s = pl.stats || {}, pro = getProAgg(pl), p40Key = PRO_PER40_MAP[key];
@@ -449,6 +473,47 @@ function getCompositeProfile(pl, posRel) {
   const avgPct = compiled.length ? Math.round(compiled.reduce((s, x) => s + x.pct, 0) / compiled.length) : null;
   const pctMap = Object.fromEntries(compiled.map(x => [x.k, x.pct]));
   return { compiled, avgPct, pctMap };
+}
+
+function findSimilarGLeagueComps(targetProf, posRel) {
+  if (!targetProf || !targetProf.compiled.length || glOutcomesByNorm.size === 0) return [];
+  const tMap = targetProf.pctMap;
+  const tKeys = Object.keys(tMap);
+  if (tKeys.length < 6) return [];
+
+  const candidates = [];
+  for (const pl of allPlayersList) {
+    if (pl.id === targetProf.pl.id) continue;
+    const gl = glOutcomesByNorm.get(normName(pl.name));
+    if (!gl || gl.min < 150) continue;
+
+    const cProf = getCompositeProfile(pl, posRel);
+    const shared = tKeys.filter(k => cProf.pctMap[k] != null);
+    if (shared.length < 6) continue;
+
+    let sqDiff = 0;
+    for (const k of shared) {
+      const d = (tMap[k] - cProf.pctMap[k]) / 100;
+      sqDiff += d * d;
+    }
+    const rmse = Math.sqrt(sqDiff / shared.length);
+    const sim = Math.max(0, Math.round((1 - rmse) * 100));
+    if (sim < 68) continue;
+
+    const posBonus = pl.position === targetProf.pl.position ? 3 : 0;
+    const sharedHigh = shared
+      .filter(k => tMap[k] >= 70 && cProf.pctMap[k] >= 70)
+      .sort((a, b) => (tMap[b] + cProf.pctMap[b]) - (tMap[a] + cProf.pctMap[a]))[0];
+    const sharedLow = shared
+      .filter(k => tMap[k] <= 35 && cProf.pctMap[k] <= 35)
+      .sort((a, b) => (tMap[a] + cProf.pctMap[a]) - (tMap[b] + cProf.pctMap[b]))[0];
+    const tag = sharedHigh
+      ? ('Both high ' + TRAIT_LABELS[sharedHigh])
+      : (sharedLow ? ('Both low ' + TRAIT_LABELS[sharedLow]) : (pl.position || 'GL'));
+
+    candidates.push({ name: pl.name, sim, score: sim + posBonus, gl, tag });
+  }
+  return candidates.sort((a, b) => b.score - a.score).slice(0, 2);
 }
 
 function renderChips() {
@@ -578,58 +643,61 @@ function renderReport() {
     // Unified Front-Office Decision Summary at bottom of table (single page, zero duplication)
     out.push('<tr class="sec-hdr"><td colspan="' + (selected.length + 1) + '">Front-Office Decision Summary</td></tr>');
 
-    // Row 1: Roster Standing & Positional Comp
-    const bestComp = Math.max(...selectedProfiles.map(s => s.avgPct ?? -1));
-    out.push('<tr class="dec-row"><td>Roster Fit &amp; Comp</td>');
+    // Row 1: Sample Composite Rank + Roster Standing & Positional Comp
+    const sortedSampleComps = selectedProfiles.map(s => s.avgPct).filter(v => v != null).sort((a, b) => b - a);
+    const bestComp = sortedSampleComps.length ? sortedSampleComps[0] : -1;
+    out.push('<tr class="dec-row"><td>Composite &amp; Fit</td>');
     for (const sp of selectedProfiles) {
       const isTop = sp.avgPct != null && sp.avgPct === bestComp && selected.length > 1;
       if (sp.avgPct == null) { out.push('<td>&mdash;</td>'); continue; }
+      const sampleRank = sortedSampleComps.indexOf(sp.avgPct) + 1;
+      const rankTag = sortedSampleComps.length > 1 ? ('<strong>#' + sampleRank + ' of ' + sortedSampleComps.length + '</strong> &middot; ') : '';
       const compTxt = sp.closestComp ? ('Closest ' + (sp.pl.position || 'roster') + ' comp: <strong>' + sp.closestComp.pl.name + '</strong> (' + sp.closestComp.avgPct + ordinalSuffix(sp.closestComp.avgPct) + ')') : '';
-      out.push('<td class="' + (isTop ? 'best-val' : '') + '"><strong>' + sp.avgPct + ordinalSuffix(sp.avgPct) + ' %ile</strong> <span class="muted-note">(Beats ' + sp.beatsCount + '/' + sp.totalRoster + ' active)</span>' + (compTxt ? '<br><span class="muted-note">' + compTxt + '</span>' : '') + '</td>');
+      out.push('<td class="' + (isTop ? 'best-val' : '') + '">' + rankTag + '<strong>' + sp.avgPct + ordinalSuffix(sp.avgPct) + ' %ile</strong><br><span class="muted-note">Beats ' + sp.beatsCount + '/' + sp.totalRoster + ' active roster</span>' + (compTxt ? '<br><span class="muted-note">' + compTxt + '</span>' : '') + '</td>');
     }
     out.push('</tr>');
 
     // Row 2: Top Field Strengths
     out.push('<tr class="dec-row"><td>Top Field Traits</td>');
     for (const sp of selectedProfiles) {
-      const top3 = sp.compiled.slice(0, 3);
+      const top3 = sp.compiled.slice(0, 4);
       out.push('<td>' + (top3.length ? top3.map(t => '<strong>' + t.lbl + '</strong> (' + t.pct + ordinalSuffix(t.pct) + ')').join('<br>') : '&mdash;') + '</td>');
     }
     out.push('</tr>');
 
-    // Row 3: Group Advantage (+) & Key Gap (-)
+    // Row 3 & 4: Natural Group Rank + Actual Stat + Field Percentile
     if (selectedProfiles.length > 1) {
-      out.push('<tr class="dec-row"><td>Group Edge (+)</td>');
-      for (const sp of selectedProfiles) {
-        const others = selectedProfiles.filter(o => o.pl.id !== sp.pl.id);
-        const diffs = Object.entries(TRAIT_LABELS).map(([k, lbl]) => {
+      const rankStats = selectedProfiles.map(sp => {
+        const items = Object.entries(TRAIT_LABELS).map(([k, lbl]) => {
           const myP = sp.pctMap[k];
           if (myP == null) return null;
-          const peerVals = others.map(o => o.pctMap[k]).filter(v => v != null);
-          if (!peerVals.length) return null;
+          const allP = selectedProfiles.map(o => o.pctMap[k]).filter(v => v != null).sort((a, b) => b - a);
+          if (allP.length < 2) return null;
+          const rank = allP.indexOf(myP) + 1;
+          const peerVals = selectedProfiles.filter(o => o.pl.id !== sp.pl.id).map(o => o.pctMap[k]).filter(v => v != null);
           const peerAvg = peerVals.reduce((a, b) => a + b, 0) / peerVals.length;
-          return { lbl, diff: Math.round(myP - peerAvg) };
-        }).filter(Boolean).sort((a, b) => b.diff - a.diff);
+          const rawVal = getStatVal(sp.pl, sc.id, k);
+          const valStr = fmtVal(sp.pl, sc.id, k, rawVal, myP);
+          return { lbl, rank, total: allP.length, myP, gap: myP - peerAvg, valStr };
+        }).filter(Boolean);
+        return { sp, items };
+      });
 
-        const posEdges = diffs.filter(d => d.diff > 0).slice(0, 2);
-        out.push('<td>' + (posEdges.length ? posEdges.map(d => '<span class="pos-edge">' + d.lbl + ' (+' + d.diff + ')</span>').join('<br>') : '<span class="muted-note">No positive edge</span>') + '</td>');
+      out.push('<tr class="dec-row"><td>Group Best</td>');
+      for (const rs of rankStats) {
+        const best = [...rs.items].filter(x => x.gap > 0).sort((a, b) => (a.rank - b.rank) || (b.gap - a.gap)).slice(0, 4);
+        out.push('<td>' + (best.length
+          ? best.map(x => '<span class="pos-edge">#' + x.rank + ' in ' + x.lbl + '</span> <span class="muted-note">(' + x.valStr + ' &middot; ' + x.myP + ordinalSuffix(x.myP) + ')</span>').join('<br>')
+          : '<span class="muted-note">No #1 category</span>') + '</td>');
       }
       out.push('</tr>');
 
-      out.push('<tr class="dec-row"><td>Group Deficit (&minus;)</td>');
-      for (const sp of selectedProfiles) {
-        const others = selectedProfiles.filter(o => o.pl.id !== sp.pl.id);
-        const diffs = Object.entries(TRAIT_LABELS).map(([k, lbl]) => {
-          const myP = sp.pctMap[k];
-          if (myP == null) return null;
-          const peerVals = others.map(o => o.pctMap[k]).filter(v => v != null);
-          if (!peerVals.length) return null;
-          const peerAvg = peerVals.reduce((a, b) => a + b, 0) / peerVals.length;
-          return { lbl, diff: Math.round(myP - peerAvg) };
-        }).filter(Boolean).sort((a, b) => a.diff - b.diff);
-
-        const negEdges = diffs.filter(d => d.diff < 0).slice(0, 2);
-        out.push('<td>' + (negEdges.length ? negEdges.map(d => '<span class="neg-edge">' + d.lbl + ' (' + d.diff + ')</span>').join('<br>') : '<span class="muted-note">No deficit</span>') + '</td>');
+      out.push('<tr class="dec-row"><td>Group Worst</td>');
+      for (const rs of rankStats) {
+        const worst = [...rs.items].filter(x => x.gap < 0).sort((a, b) => (b.rank - a.rank) || (a.gap - b.gap)).slice(0, 4);
+        out.push('<td>' + (worst.length
+          ? worst.map(x => '<span class="neg-edge">' + (x.rank === x.total ? 'Last' : (x.rank + ordinalSuffix(x.rank))) + ' in ' + x.lbl + '</span> <span class="muted-note">(' + x.valStr + ' &middot; ' + x.myP + ordinalSuffix(x.myP) + ')</span>').join('<br>')
+          : '<span class="muted-note">No trailing category</span>') + '</td>');
       }
       out.push('</tr>');
     }
@@ -653,28 +721,65 @@ document.getElementById('allPlayers').addEventListener('change', (e) => { docume
 document.getElementById('clearBtn').addEventListener('click', () => { selectedIds = []; renderChips(); renderList(); renderReport(); });
 document.getElementById('printPdfBtn').addEventListener('click', () => window.print());
 (async function init() {
-try {
-const [idxR, detR, traitR, lsR, tcR] = await Promise.all([
-fetch('data/players_index.json'),
-fetch('data/players_detail.json'),
-fetch('data/team_trait_profiles.json'),
-fetch('data/league_strength.json').catch(() => null),
-fetch('data/team_conf_lookup.json').catch(() => null),
-]);
-if (!idxR.ok || !detR.ok || !traitR.ok) throw new Error('JSON fetch failed');
-const idx = await idxR.json();
-const det = await detR.json();
-const detMap = new Map(det.map(d => [d.id, d]));
-allPlayersList = idx.map(pl => Object.assign({}, pl, detMap.get(pl.id) || {}));
-const trait = await traitR.json();
-traitPools = trait.percentilePools || {};
-if (lsR && lsR.ok) leagueStrengthMap = await lsR.json();
-if (tcR && tcR.ok) teamConfLookup = await tcR.json();
-selectedIds = allPlayersList.slice(0, 3).map(pl => pl.id);
-renderChips(); renderList(); renderReport();
-} catch (err) {
-document.getElementById('reportPane').innerHTML = 'Load error: ' + err.message + '';
-}
+  try {
+    const [idxR, detR, traitR, lsR, tcR, glIdxR, m25R, m26R] = await Promise.all([
+      fetch('data/players_index.json'),
+      fetch('data/players_detail.json'),
+      fetch('data/team_trait_profiles.json'),
+      fetch('data/league_strength.json').catch(() => null),
+      fetch('data/team_conf_lookup.json').catch(() => null),
+      fetch('data/gleague_player_index.json').catch(() => null),
+      fetch('data/mex_data_2025-26.json').catch(() => null),
+      fetch('data/mex_data_2026-27.json').catch(() => null),
+    ]);
+    if (!idxR.ok || !detR.ok || !traitR.ok) throw new Error('JSON fetch failed');
+    const idx = await idxR.json();
+    const det = await detR.json();
+    const detMap = new Map(det.map(d => [d.id, d]));
+    allPlayersList = idx.map(pl => Object.assign({}, pl, detMap.get(pl.id) || {}));
+    const trait = await traitR.json();
+    traitPools = trait.percentilePools || {};
+    if (lsR && lsR.ok) leagueStrengthMap = await lsR.json();
+    if (tcR && tcR.ok) teamConfLookup = await tcR.json();
+
+    const netByNorm = new Map();
+    for (const r of [m25R, m26R]) {
+      if (!r || !r.ok) continue;
+      const j = await r.json();
+      if (Array.isArray(j.onOff)) {
+        for (const o of j.onOff) {
+          const nm = normName(o.name || o.player);
+          const nr = o.onNetRtg ?? o.netRtg ?? o.on_net_rtg;
+          if (nm && nr != null) netByNorm.set(nm, Number(nr));
+        }
+      }
+      if (Array.isArray(j.players)) {
+        for (const pl of j.players) {
+          const nm = normName(pl.PLAYER_NAME || pl.name);
+          const nr = pl.NET_RATING ?? pl.netRtg;
+          if (nm && nr != null && !netByNorm.has(nm)) netByNorm.set(nm, Number(nr));
+        }
+      }
+    }
+
+    if (glIdxR && glIdxR.ok) {
+      const glObj = await glIdxR.json();
+      for (const rec of Object.values(glObj)) {
+        const s = rec.stats || {};
+        const gp = Number(s.gp) || 0, min = Number(s.min) || 0;
+        if (gp <= 0 || min <= 0) continue;
+        const totDre = (Number(s.pts)||0) + 0.2*(Number(s.reb)||0) + 1.7*(Number(s.stl)||0) + 0.535*(Number(s.blk)||0) + 0.5*(Number(s.ast)||0) - 0.9*(Number(s.fga)||0) - 0.35*(Number(s.fta)||0) - 1.4*(Number(s.tov)||0) - 0.136*min;
+        const dre = totDre / gp;
+        const nm = normName(rec.name);
+        glOutcomesByNorm.set(nm, { dre, min, gp, netRtg: netByNorm.get(nm) ?? null });
+      }
+    }
+
+    selectedIds = allPlayersList.slice(0, 3).map(pl => pl.id);
+    renderChips(); renderList(); renderReport();
+  } catch (err) {
+    document.getElementById('reportPane').innerHTML = '<div style="color:#ff8a80;">Load error: ' + err.message + '</div>';
+  }
 })();
 </script>
 </body>

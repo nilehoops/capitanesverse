@@ -8278,5 +8278,13 @@
     "mostRecentTeam": "SXF",
     "hasBartStats": true,
     "totalMinutes": 5
+  },
+  {
+    "name": "Ruben Nembhard Jr.",
+    "norm": "ruben nembhard",
+    "mostRecentYear": 2022,
+    "mostRecentTeam": "CLC",
+    "hasBartStats": true,
+    "totalMinutes": 875
   }
 ]

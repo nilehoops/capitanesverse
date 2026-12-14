@@ -8286,5 +8286,21 @@
     "mostRecentTeam": "CLC",
     "hasBartStats": true,
     "totalMinutes": 875
+  },
+  {
+    "name": "Jordan Dingle",
+    "norm": "jordan dingle",
+    "mostRecentYear": 2027,
+    "mostRecentTeam": "LIN",
+    "hasBartStats": true,
+    "totalMinutes": 14
+  },
+  {
+    "name": "Hakim Hart",
+    "norm": "hakim hart",
+    "mostRecentYear": 2027,
+    "mostRecentTeam": "RCR",
+    "hasBartStats": true,
+    "totalMinutes": 14
   }
 ]

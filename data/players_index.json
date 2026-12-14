@@ -8724,7 +8724,7 @@
     "latino": true,
     "availabilitySimple": "yes",
     "availabilityNote": null,
-    "onRoster": true,
+    "onRoster": false,
     "trainingCampInvite": false,
     "photoUrl": "https://www.proballers.com/media/cache/headshot_600/player/headshot/238558.png"
   },
@@ -8787,7 +8787,7 @@
     "latino": false,
     "availabilitySimple": "yes",
     "availabilityNote": null,
-    "onRoster": false,
+    "onRoster": true,
     "trainingCampInvite": false,
     "photoUrl": "https://www.proballers.com/media/cache/headshot_600/player/headshot/190230.png"
   },

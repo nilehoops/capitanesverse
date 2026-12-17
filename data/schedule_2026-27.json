@@ -313,8 +313,8 @@
       "opp": "MHU",
       "loc": "Home",
       "label": "2026-12-15 \u00b7 MXC vs. MHU",
-      "time": "9:00 pm ET",
-      "future": true
+      "time": "Final",
+      "future": false
     },
     {
       "id": "2052600203",
@@ -322,8 +322,8 @@
       "opp": "MHU",
       "loc": "Home",
       "label": "2026-12-14 \u00b7 MXC vs. MHU",
-      "time": "9:00 pm ET",
-      "future": true
+      "time": "Final",
+      "future": false
     },
     {
       "id": "2052600172",

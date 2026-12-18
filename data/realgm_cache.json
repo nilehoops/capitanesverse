@@ -5934,5 +5934,24 @@
   },
   "shammah scott": {
     "status": "not_found"
+  },
+  "maleeck harden-hayes": {
+    "status": "not_found"
+  },
+  "dain dainja": {
+    "height": "6- 9",
+    "weight": 271,
+    "age": 24.0,
+    "college": "Memphis",
+    "realgmUrl": "https://www.espn.com/nba/player/_/id/4432189/dain-dainja"
+  },
+  "juan reyna": {
+    "status": "not_found"
+  },
+  "alejandro rama": {
+    "height": "6- 1",
+    "weight": 180,
+    "age": 25.0,
+    "realgmUrl": "https://www.espn.com/mens-college-basketball/player/stats/_/id/5180778/alejandro-rama"
   }
 }

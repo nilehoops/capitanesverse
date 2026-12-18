@@ -308,6 +308,24 @@
       "future": true
     },
     {
+      "id": "2022600031",
+      "date": "2026-12-22",
+      "opp": "CLC",
+      "loc": "Away",
+      "label": "2026-12-22 \u00b7 MXC @ CLC",
+      "time": "8:00 pm ET",
+      "future": true
+    },
+    {
+      "id": "2022600016",
+      "date": "2026-12-20",
+      "opp": "WIS",
+      "loc": "Home",
+      "label": "2026-12-20 \u00b7 MXC vs. WIS",
+      "time": "8:30 pm ET",
+      "future": true
+    },
+    {
       "id": "2052600211",
       "date": "2026-12-15",
       "opp": "MHU",

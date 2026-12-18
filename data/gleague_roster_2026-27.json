@@ -41,8 +41,8 @@
       "team": "GBO"
     },
     {
-      "name": "Alejandro Rama",
-      "team": "IWA"
+      "name": "Alex Karaban",
+      "team": "STO"
     },
     {
       "name": "Alex Morales",
@@ -241,6 +241,10 @@
       "team": "CVL"
     },
     {
+      "name": "Chris Cenac Jr.",
+      "team": "MNE"
+    },
+    {
       "name": "Chris Mantis",
       "team": "TEX"
     },
@@ -313,12 +317,8 @@
       "team": "GBO"
     },
     {
-      "name": "DaRon Holmes II",
-      "team": "GRG"
-    },
-    {
-      "name": "Daimion Collins",
-      "team": "AUS"
+      "name": "Dailyn Swain",
+      "team": "WCB"
     },
     {
       "name": "Dajuan Harris",
@@ -429,6 +429,10 @@
       "team": "LIN"
     },
     {
+      "name": "Drew Peterson",
+      "team": "WCB"
+    },
+    {
       "name": "Drew Timme",
       "team": "VAL"
     },
@@ -533,6 +537,10 @@
       "team": "MNE"
     },
     {
+      "name": "Haywood Highsmith",
+      "team": "DEL"
+    },
+    {
       "name": "Houston Mallette",
       "team": "WCB"
     },
@@ -583,6 +591,10 @@
     {
       "name": "Isaiah Carr",
       "team": "CCG"
+    },
+    {
+      "name": "Isaiah Evans",
+      "team": "IWA"
     },
     {
       "name": "Isaiah Stevens",
@@ -691,6 +703,10 @@
     {
       "name": "Jamal Bey",
       "team": "WCB"
+    },
+    {
+      "name": "Jamar Brown",
+      "team": "STO"
     },
     {
       "name": "Jamarion Sharp",
@@ -877,6 +893,10 @@
       "team": "LTN"
     },
     {
+      "name": "Justin Edwards",
+      "team": "DEL"
+    },
+    {
       "name": "Justin Harmon",
       "team": "SLC"
     },
@@ -903,10 +923,6 @@
     {
       "name": "Kasean Pryor",
       "team": "OSC"
-    },
-    {
-      "name": "Kasparas Jaku\u010dionis",
-      "team": "WIS"
     },
     {
       "name": "Keba Keita",
@@ -1105,6 +1121,10 @@
       "team": "RAP"
     },
     {
+      "name": "Markhi Strickland",
+      "team": "MCC"
+    },
+    {
       "name": "Markquis Nowell",
       "team": "LTN"
     },
@@ -1115,6 +1135,10 @@
     {
       "name": "Matt Cross",
       "team": "TEX"
+    },
+    {
+      "name": "Matthew Lane",
+      "team": "LIN"
     },
     {
       "name": "Matthew Murrell",
@@ -1159,6 +1183,10 @@
     {
       "name": "Mohamed Wague",
       "team": "SLC"
+    },
+    {
+      "name": "Mont\u00e9 Morris",
+      "team": "IWA"
     },
     {
       "name": "Myron Amey",
@@ -1553,10 +1581,6 @@
       "team": "SCW"
     },
     {
-      "name": "Tyler Cochran",
-      "team": "DEL"
-    },
-    {
       "name": "Tyler Nickel",
       "team": "WES"
     },
@@ -1656,7 +1680,7 @@
     "aj hoggard": "RAP",
     "aj johnson": "LTN",
     "ak okereke": "CVL",
-    "alejandro rama": "IWA",
+    "alex karaban": "STO",
     "alex morales": "OSC",
     "alex toohey": "SCW",
     "alondes williams": "CCG",
@@ -1705,6 +1729,7 @@
     "chance mcmillian": "SCW",
     "chaney johnson": "LIN",
     "chase ross": "CVL",
+    "chris cenac jr.": "MNE",
     "chris mantis": "TEX",
     "chris ma\u00f1on": "CVL",
     "chris youngblood": "RCR",
@@ -1720,7 +1745,7 @@
     "cris carroll": "DEL",
     "curtis jones": "CLC",
     "d'andre davis": "MNE",
-    "daimion collins": "AUS",
+    "dailyn swain": "WCB",
     "dajuan gordon": "GBO",
     "dajuan harris": "RGV",
     "dalano banton": "TEX",
@@ -1731,7 +1756,6 @@
     "daniel rivera": "MXC",
     "darin green": "TEX",
     "dariq whitehead": "OKL",
-    "daron holmes ii": "GRG",
     "daveon thomas": "CPS",
     "david jones garcia": "AUS",
     "david muoka": "DEL",
@@ -1753,6 +1777,7 @@
     "dominique daniels, jr.": "LTN",
     "drake allen": "MCC",
     "drake powell": "LIN",
+    "drew peterson": "WCB",
     "drew timme": "VAL",
     "duop reath": "VAL",
     "dwight murray, jr.": "LIN",
@@ -1779,6 +1804,7 @@
     "hannes steinbach": "GBO",
     "harrison ingram": "SLC",
     "hayden gray": "MNE",
+    "haywood highsmith": "DEL",
     "houston mallette": "WCB",
     "hunter dickinson": "LTN",
     "hunter sallis": "SDC",
@@ -1792,6 +1818,7 @@
     "isaac jones": "MCC",
     "isaac mckneely": "CPS",
     "isaiah carr": "CCG",
+    "isaiah evans": "IWA",
     "isaiah stevens": "WCB",
     "isaiah wong": "LIN",
     "izaiyah nelson": "OSC",
@@ -1818,6 +1845,7 @@
     "jalen wilson": "CPS",
     "jalon moore": "LTN",
     "jamal bey": "WCB",
+    "jamar brown": "STO",
     "jamarion sharp": "RAP",
     "jameer nelson jr.": "DEL",
     "james karnik": "RCR",
@@ -1865,13 +1893,13 @@
     "jules bernard": "IWA",
     "julian phillips": "RGV",
     "julian reese": "LTN",
+    "justin edwards": "DEL",
     "justin harmon": "SLC",
     "kadary richmond": "CLC",
     "kalifa sakho": "WIS",
     "kam jones": "WIS",
     "kameron warrens": "OKL",
     "kasean pryor": "OSC",
-    "kasparas jaku\u010dionis": "WIS",
     "keba keita": "NOB",
     "kebba njie": "CCG",
     "keenan fitzmorris": "MCC",
@@ -1922,9 +1950,11 @@
     "mark armstrong": "RCR",
     "mark sears": "RCR",
     "markelle fultz": "RAP",
+    "markhi strickland": "MCC",
     "markquis nowell": "LTN",
     "marquel sutton": "WCB",
     "matt cross": "TEX",
+    "matthew lane": "LIN",
     "matthew murrell": "SLC",
     "meechie johnson": "CVL",
     "micah peavy": "OKL",
@@ -1936,6 +1966,7 @@
     "mitchell mascari": "WES",
     "miye oni": "SDC",
     "mohamed wague": "SLC",
+    "mont\u00e9 morris": "IWA",
     "myron amey": "VAL",
     "n'faly dante": "WES",
     "nate bittle": "RAP",
@@ -2034,7 +2065,6 @@
     "ty berry": "WIS",
     "tyler bilodeau": "LIN",
     "tyler burton": "SCW",
-    "tyler cochran": "DEL",
     "tyler nickel": "WES",
     "tyler smith": "RGV",
     "tyon grant-foster": "SXF",
@@ -2060,6 +2090,78 @@
   },
   "nbaReleased": [],
   "transactions": [
+    {
+      "date": "2026-12-16",
+      "team": "MCC",
+      "player": "Caleb Stone-Carrawell",
+      "pid": 1643230,
+      "type": "Waived",
+      "desc": "Waived"
+    },
+    {
+      "date": "2026-12-16",
+      "team": "NOB",
+      "player": "Maleeck Harden-Hayes",
+      "pid": 1643962,
+      "type": "Waived",
+      "desc": "Waived"
+    },
+    {
+      "date": "2026-12-16",
+      "team": "TEX",
+      "player": "Chance Moore",
+      "pid": 1643869,
+      "type": "Waived",
+      "desc": "Waived"
+    },
+    {
+      "date": "2026-12-16",
+      "team": "CCG",
+      "player": "Shammah Scott",
+      "pid": 1643939,
+      "type": "Waived",
+      "desc": "Waived"
+    },
+    {
+      "date": "2026-12-16",
+      "team": "STO",
+      "player": "Jaden Henderson",
+      "pid": 1643958,
+      "type": "Waived",
+      "desc": "Waived"
+    },
+    {
+      "date": "2026-12-16",
+      "team": "LIN",
+      "player": "Dain Dainja",
+      "pid": 1643120,
+      "type": "Buyout",
+      "desc": "Buyout"
+    },
+    {
+      "date": "2026-12-16",
+      "team": "RGV",
+      "player": "TJ Bickerstaff",
+      "pid": 1642511,
+      "type": "Waived",
+      "desc": "Waived"
+    },
+    {
+      "date": "2026-12-16",
+      "team": "MXC",
+      "player": "Juan Reyna",
+      "pid": 1644025,
+      "type": "Waived",
+      "desc": "Waived"
+    },
+    {
+      "date": "2026-12-16",
+      "team": "MHU",
+      "player": "Cameron Parker",
+      "pid": 1642651,
+      "type": "Waivers Cleared",
+      "desc": "Waivers Cleared"
+    },
     {
       "date": "2026-12-15",
       "team": "STO",
@@ -3187,86 +3289,78 @@
       "pid": 1643950,
       "type": "Waived",
       "desc": "Waived"
-    },
-    {
-      "date": "2026-11-12",
-      "team": "MHU",
-      "player": "Jaden Brownell",
-      "pid": 1643892,
-      "type": "Waived",
-      "desc": "Waived"
-    },
-    {
-      "date": "2026-11-12",
-      "team": "WCB",
-      "player": "Lacey James",
-      "pid": 1630732,
-      "type": "Waivers Cleared",
-      "desc": "Waivers Cleared"
-    },
-    {
-      "date": "2026-11-12",
-      "team": "WCB",
-      "player": "Jasman Sangha",
-      "pid": 1643907,
-      "type": "Waivers Cleared",
-      "desc": "Waivers Cleared"
-    },
-    {
-      "date": "2026-11-12",
-      "team": "RAP",
-      "player": "Jasman Sangha",
-      "pid": 1643907,
-      "type": "Waived",
-      "desc": "Waived"
-    },
-    {
-      "date": "2026-11-12",
-      "team": "CPS",
-      "player": "Daveon Thomas",
-      "pid": 1643762,
-      "type": "Waivers Cleared",
-      "desc": "Waivers Cleared"
-    },
-    {
-      "date": "2026-11-12",
-      "team": "RAP",
-      "player": "Daveon Thomas",
-      "pid": 1643762,
-      "type": "Waived",
-      "desc": "Waived"
-    },
-    {
-      "date": "2026-11-12",
-      "team": "MCC",
-      "player": "Brandon Muntu",
-      "pid": 1643872,
-      "type": "Waivers Cleared",
-      "desc": "Waivers Cleared"
-    },
-    {
-      "date": "2026-11-12",
-      "team": "RAP",
-      "player": "Brandon Muntu",
-      "pid": 1643872,
-      "type": "Waived",
-      "desc": "Waived"
-    },
-    {
-      "date": "2026-11-11",
-      "team": "SCW",
-      "player": "Alex Gil-Fernandez",
-      "pid": 1642764,
-      "type": "Waived",
-      "desc": "Waived"
     }
   ],
   "glWaivedPool": [
     {
-      "date": "2026-12-15",
+      "date": "2026-12-16",
+      "team": "MCC",
+      "player": "Caleb Stone-Carrawell",
+      "pid": 1643230,
+      "type": "Waived",
+      "desc": "Waived"
+    },
+    {
+      "date": "2026-12-16",
+      "team": "NOB",
+      "player": "Maleeck Harden-Hayes",
+      "pid": 1643962,
+      "type": "Waived",
+      "desc": "Waived"
+    },
+    {
+      "date": "2026-12-16",
+      "team": "TEX",
+      "player": "Chance Moore",
+      "pid": 1643869,
+      "type": "Waived",
+      "desc": "Waived"
+    },
+    {
+      "date": "2026-12-16",
+      "team": "CCG",
+      "player": "Shammah Scott",
+      "pid": 1643939,
+      "type": "Waived",
+      "desc": "Waived"
+    },
+    {
+      "date": "2026-12-16",
       "team": "STO",
-      "player": "Jamar Brown",
-      "pid": 1643852,
+      "player": "Jaden Henderson",
+      "pid": 1643958,
+      "type": "Waived",
+      "desc": "Waived"
+    },
+    {
+      "date": "2026-12-16",
+      "team": "LIN",
+      "player": "Dain Dainja",
+      "pid": 1643120,
+      "type": "Buyout",
+      "desc": "Buyout"
+    },
+    {
+      "date": "2026-12-16",
+      "team": "RGV",
+      "player": "TJ Bickerstaff",
+      "pid": 1642511,
+      "type": "Waived",
+      "desc": "Waived"
+    },
+    {
+      "date": "2026-12-16",
+      "team": "MXC",
+      "player": "Juan Reyna",
+      "pid": 1644025,
+      "type": "Waived",
+      "desc": "Waived"
+    },
+    {
+      "date": "2026-12-16",
+      "team": "MHU",
+      "player": "Cameron Parker",
+      "pid": 1642651,
       "type": "Waivers Cleared",
       "desc": "Waivers Cleared"
     },
@@ -3277,14 +3371,6 @@
       "pid": 1643928,
       "type": "Waivers Cleared",
       "desc": "Waivers Cleared"
-    },
-    {
-      "date": "2026-12-14",
-      "team": "MHU",
-      "player": "Cameron Parker",
-      "pid": 1642651,
-      "type": "Waived",
-      "desc": "Waived"
     },
     {
       "date": "2026-12-12",
@@ -3379,14 +3465,6 @@
       "team": "SCW",
       "player": "Alex Gil-Fernandez",
       "pid": 1642764,
-      "type": "Waivers Cleared",
-      "desc": "Waivers Cleared"
-    },
-    {
-      "date": "2026-12-08",
-      "team": "CCG",
-      "player": "Markhi Strickland",
-      "pid": 1643638,
       "type": "Waivers Cleared",
       "desc": "Waivers Cleared"
     },
@@ -3495,14 +3573,6 @@
       "desc": "Waivers Cleared"
     },
     {
-      "date": "2026-11-27",
-      "team": "MCC",
-      "player": "Caleb Stone-Carrawell",
-      "pid": 1643230,
-      "type": "Waivers Cleared",
-      "desc": "Waivers Cleared"
-    },
-    {
       "date": "2026-11-26",
       "team": "WCB",
       "player": "Lacey James",
@@ -3539,14 +3609,6 @@
       "team": "SXF",
       "player": "A.J. Staton-McCray",
       "pid": 1643894,
-      "type": "Waivers Cleared",
-      "desc": "Waivers Cleared"
-    },
-    {
-      "date": "2026-11-21",
-      "team": "RGV",
-      "player": "TJ Bickerstaff",
-      "pid": 1642511,
       "type": "Waivers Cleared",
       "desc": "Waivers Cleared"
     },
@@ -3600,6 +3662,14 @@
     },
     {
       "date": "2026-11-09",
+      "team": "IWA",
+      "player": "Alejandro Rama",
+      "pid": 1643933,
+      "type": "Waivers Cleared",
+      "desc": "Waivers Cleared"
+    },
+    {
+      "date": "2026-11-09",
       "team": "WCB",
       "player": "Giddy Potts",
       "pid": 1630948,
@@ -3617,14 +3687,6 @@
     {
       "date": "2026-11-07",
       "team": "CCG",
-      "player": "Shammah Scott",
-      "pid": 1643939,
-      "type": "Waivers Cleared",
-      "desc": "Waivers Cleared"
-    },
-    {
-      "date": "2026-11-07",
-      "team": "CCG",
       "player": "Lydell Elmore",
       "pid": 1630809,
       "type": "Waivers Cleared",
@@ -3635,14 +3697,6 @@
       "team": "GBO",
       "player": "Pierre Crockrell II",
       "pid": 1642623,
-      "type": "Waivers Cleared",
-      "desc": "Waivers Cleared"
-    },
-    {
-      "date": "2026-11-07",
-      "team": "TEX",
-      "player": "Chance Moore",
-      "pid": 1643869,
       "type": "Waivers Cleared",
       "desc": "Waivers Cleared"
     },
@@ -3784,14 +3838,6 @@
     },
     {
       "date": "2026-11-06",
-      "team": "STO",
-      "player": "Jaden Henderson",
-      "pid": 1643958,
-      "type": "Waivers Cleared",
-      "desc": "Waivers Cleared"
-    },
-    {
-      "date": "2026-11-06",
       "team": "SBL",
       "player": "Tyrese Hunter",
       "pid": 1643214,
@@ -3907,14 +3953,6 @@
       "team": "OSC",
       "player": "Anthony Cambo",
       "pid": 1643951,
-      "type": "Waivers Cleared",
-      "desc": "Waivers Cleared"
-    },
-    {
-      "date": "2026-11-05",
-      "team": "TEX",
-      "player": "Matthew Lane",
-      "pid": 1643978,
       "type": "Waivers Cleared",
       "desc": "Waivers Cleared"
     },
@@ -4131,6 +4169,14 @@
       "team": "SXF",
       "player": "Masai Olowokere",
       "pid": 1643971,
+      "type": "Waivers Cleared",
+      "desc": "Waivers Cleared"
+    },
+    {
+      "date": "2026-11-01",
+      "team": "DEL",
+      "player": "Tyler Cochran",
+      "pid": 1643993,
       "type": "Waivers Cleared",
       "desc": "Waivers Cleared"
     },

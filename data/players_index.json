@@ -3777,7 +3777,7 @@
     "latino": false,
     "availabilitySimple": "yes",
     "availabilityNote": null,
-    "onRoster": false,
+    "onRoster": true,
     "trainingCampInvite": false,
     "photoUrl": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5107797.png",
     "photoAttempted": true

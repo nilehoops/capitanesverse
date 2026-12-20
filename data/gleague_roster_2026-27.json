@@ -193,6 +193,10 @@
       "team": "RGV"
     },
     {
+      "name": "Caleb Stone-Carrawell",
+      "team": "RAP"
+    },
+    {
       "name": "Cam Carter",
       "team": "OSC"
     },
@@ -323,6 +327,10 @@
     {
       "name": "DaJuan Gordon",
       "team": "GBO"
+    },
+    {
+      "name": "DaRon Holmes II",
+      "team": "GRG"
     },
     {
       "name": "Dajuan Harris",
@@ -965,10 +973,6 @@
       "team": "SXF"
     },
     {
-      "name": "Kevin McCullar Jr.",
-      "team": "RAP"
-    },
-    {
       "name": "Keylan Boone",
       "team": "RGV"
     },
@@ -1605,10 +1609,6 @@
       "team": "SXF"
     },
     {
-      "name": "Tyreke Key",
-      "team": "RAP"
-    },
-    {
       "name": "Tyson Degenhart",
       "team": "RAP"
     },
@@ -1733,6 +1733,7 @@
     "caleb houstan": "RCR",
     "caleb love": "DEL",
     "caleb mcconnell": "RGV",
+    "caleb stone-carrawell": "RAP",
     "cam carter": "OSC",
     "cam christie": "SDC",
     "cam whitmore": "GRG",
@@ -1773,6 +1774,7 @@
     "daniel rivera": "MXC",
     "darin green": "TEX",
     "dariq whitehead": "OKL",
+    "daron holmes ii": "GRG",
     "daveon thomas": "CPS",
     "david jones garcia": "AUS",
     "david muoka": "DEL",
@@ -1926,7 +1928,6 @@
     "keon johnson": "CPS",
     "keonte jones": "GRG",
     "keshad johnson": "SXF",
-    "kevin mccullar jr.": "RAP",
     "keylan boone": "RGV",
     "keyshawn bryant": "CPS",
     "khalifa diop": "CLC",
@@ -2087,7 +2088,6 @@
     "tyler nickel": "WES",
     "tyler smith": "RGV",
     "tyon grant-foster": "SXF",
-    "tyreke key": "RAP",
     "tyson degenhart": "RAP",
     "ugonna onyenso": "MCC",
     "viktor lakhin": "STO",
@@ -3312,14 +3312,6 @@
     }
   ],
   "glWaivedPool": [
-    {
-      "date": "2026-12-18",
-      "team": "MCC",
-      "player": "Caleb Stone-Carrawell",
-      "pid": 1643230,
-      "type": "Waivers Cleared",
-      "desc": "Waivers Cleared"
-    },
     {
       "date": "2026-12-18",
       "team": "NOB",

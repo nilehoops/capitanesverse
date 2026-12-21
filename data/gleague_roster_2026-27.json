@@ -125,14 +125,6 @@
       "team": "STO"
     },
     {
-      "name": "Blake Wesley",
-      "team": "SDC"
-    },
-    {
-      "name": "Bogoljub Markovi\u0107",
-      "team": "WIS"
-    },
-    {
       "name": "Boopie Miller",
       "team": "GRG"
     },
@@ -905,10 +897,6 @@
       "team": "LTN"
     },
     {
-      "name": "Justin Edwards",
-      "team": "DEL"
-    },
-    {
       "name": "Justin Harmon",
       "team": "SLC"
     },
@@ -1609,6 +1597,10 @@
       "team": "SXF"
     },
     {
+      "name": "Tyreke Key",
+      "team": "RAP"
+    },
+    {
       "name": "Tyson Degenhart",
       "team": "RAP"
     },
@@ -1717,8 +1709,6 @@
     "ben saraf": "LIN",
     "bez mbeng": "SXF",
     "blake hinson": "STO",
-    "blake wesley": "SDC",
-    "bogoljub markovi\u0107": "WIS",
     "boopie miller": "GRG",
     "braden smith": "NOB",
     "brendan hausen": "MHU",
@@ -1912,7 +1902,6 @@
     "jules bernard": "IWA",
     "julian phillips": "RGV",
     "julian reese": "LTN",
-    "justin edwards": "DEL",
     "justin harmon": "SLC",
     "kadary richmond": "CLC",
     "kalifa sakho": "WIS",
@@ -2088,6 +2077,7 @@
     "tyler nickel": "WES",
     "tyler smith": "RGV",
     "tyon grant-foster": "SXF",
+    "tyreke key": "RAP",
     "tyson degenhart": "RAP",
     "ugonna onyenso": "MCC",
     "viktor lakhin": "STO",
@@ -2110,6 +2100,22 @@
   },
   "nbaReleased": [],
   "transactions": [
+    {
+      "date": "2026-12-19",
+      "team": "IWA",
+      "player": "Alejandro Rama",
+      "pid": 1643933,
+      "type": "Waivers Cleared",
+      "desc": "Waivers Cleared"
+    },
+    {
+      "date": "2026-12-19",
+      "team": "DEL",
+      "player": "Tyler Cochran",
+      "pid": 1643993,
+      "type": "Waivers Cleared",
+      "desc": "Waivers Cleared"
+    },
     {
       "date": "2026-12-18",
       "team": "MCC",
@@ -3293,25 +3299,25 @@
       "pid": 1642511,
       "type": "Waivers Cleared",
       "desc": "Waivers Cleared"
-    },
-    {
-      "date": "2026-11-14",
-      "team": "RAP",
-      "player": "TJ Bickerstaff",
-      "pid": 1642511,
-      "type": "Waived",
-      "desc": "Waived"
-    },
-    {
-      "date": "2026-11-14",
-      "team": "MCC",
-      "player": "Brandon Muntu",
-      "pid": 1643872,
-      "type": "Waivers Cleared",
-      "desc": "Waivers Cleared"
     }
   ],
   "glWaivedPool": [
+    {
+      "date": "2026-12-19",
+      "team": "IWA",
+      "player": "Alejandro Rama",
+      "pid": 1643933,
+      "type": "Waivers Cleared",
+      "desc": "Waivers Cleared"
+    },
+    {
+      "date": "2026-12-19",
+      "team": "DEL",
+      "player": "Tyler Cochran",
+      "pid": 1643993,
+      "type": "Waivers Cleared",
+      "desc": "Waivers Cleared"
+    },
     {
       "date": "2026-12-18",
       "team": "NOB",
@@ -3343,22 +3349,6 @@
       "pid": 1644025,
       "type": "Waivers Cleared",
       "desc": "Waivers Cleared"
-    },
-    {
-      "date": "2026-12-17",
-      "team": "IWA",
-      "player": "Alejandro Rama",
-      "pid": 1643933,
-      "type": "Waived",
-      "desc": "Waived"
-    },
-    {
-      "date": "2026-12-17",
-      "team": "DEL",
-      "player": "Tyler Cochran",
-      "pid": 1643993,
-      "type": "Waived",
-      "desc": "Waived"
     },
     {
       "date": "2026-12-16",

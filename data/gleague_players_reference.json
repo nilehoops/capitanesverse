@@ -8302,5 +8302,21 @@
     "mostRecentTeam": "RCR",
     "hasBartStats": true,
     "totalMinutes": 14
+  },
+  {
+    "name": "Jamar Brown",
+    "norm": "jamar brown",
+    "mostRecentYear": 2027,
+    "mostRecentTeam": "STO",
+    "hasBartStats": true,
+    "totalMinutes": 4
+  },
+  {
+    "name": "Paul Otieno",
+    "norm": "paul otieno",
+    "mostRecentYear": 2027,
+    "mostRecentTeam": "MXC",
+    "hasBartStats": true,
+    "totalMinutes": 19
   }
 ]

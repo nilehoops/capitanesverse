@@ -113,10 +113,6 @@
       "team": "LIN"
     },
     {
-      "name": "Ben Saraf",
-      "team": "LIN"
-    },
-    {
       "name": "Bez Mbeng",
       "team": "SXF"
     },
@@ -143,10 +139,6 @@
     {
       "name": "Brooks Barnhizer",
       "team": "OKL"
-    },
-    {
-      "name": "Bruce Thornton",
-      "team": "RGV"
     },
     {
       "name": "Bryce Harris",
@@ -325,6 +317,10 @@
       "team": "GRG"
     },
     {
+      "name": "Daimion Collins",
+      "team": "AUS"
+    },
+    {
       "name": "Dajuan Harris",
       "team": "RGV"
     },
@@ -427,14 +423,6 @@
     {
       "name": "Drake Allen",
       "team": "MCC"
-    },
-    {
-      "name": "Drake Powell",
-      "team": "LIN"
-    },
-    {
-      "name": "Drew Peterson",
-      "team": "WCB"
     },
     {
       "name": "Drew Timme",
@@ -877,10 +865,6 @@
       "team": "MNE"
     },
     {
-      "name": "Joshua Jefferson",
-      "team": "LIN"
-    },
-    {
       "name": "Josiah Allick",
       "team": "GBO"
     },
@@ -959,6 +943,10 @@
     {
       "name": "Keshad Johnson",
       "team": "SXF"
+    },
+    {
+      "name": "Kevion Nolan",
+      "team": "SDC"
     },
     {
       "name": "Keylan Boone",
@@ -1706,7 +1694,6 @@
     "barry evans": "CCG",
     "basheer jihad": "MCC",
     "ben humrichous": "LIN",
-    "ben saraf": "LIN",
     "bez mbeng": "SXF",
     "blake hinson": "STO",
     "boopie miller": "GRG",
@@ -1714,7 +1701,6 @@
     "brendan hausen": "MHU",
     "brice williams": "MCC",
     "brooks barnhizer": "OKL",
-    "bruce thornton": "RGV",
     "bryce harris": "RGV",
     "bryce hopkins": "GRG",
     "bryson warren": "MCC",
@@ -1754,6 +1740,7 @@
     "cris carroll": "DEL",
     "curtis jones": "CLC",
     "d'andre davis": "MNE",
+    "daimion collins": "AUS",
     "dajuan gordon": "GBO",
     "dajuan harris": "RGV",
     "dalano banton": "TEX",
@@ -1785,8 +1772,6 @@
     "dj rodman": "LIN",
     "dominique daniels, jr.": "LTN",
     "drake allen": "MCC",
-    "drake powell": "LIN",
-    "drew peterson": "WCB",
     "drew timme": "VAL",
     "duop reath": "VAL",
     "dwight murray, jr.": "LIN",
@@ -1897,7 +1882,6 @@
     "jorge diaz-graham": "TEX",
     "josh dix": "OKL",
     "josh roberts": "MNE",
-    "joshua jefferson": "LIN",
     "josiah allick": "GBO",
     "jules bernard": "IWA",
     "julian phillips": "RGV",
@@ -1917,6 +1901,7 @@
     "keon johnson": "CPS",
     "keonte jones": "GRG",
     "keshad johnson": "SXF",
+    "kevion nolan": "SDC",
     "keylan boone": "RGV",
     "keyshawn bryant": "CPS",
     "khalifa diop": "CLC",
@@ -2100,6 +2085,46 @@
   },
   "nbaReleased": [],
   "transactions": [
+    {
+      "date": "2026-12-20",
+      "team": "WCB",
+      "player": "Lacey James",
+      "pid": 1630732,
+      "type": "Waivers Cleared",
+      "desc": "Waivers Cleared"
+    },
+    {
+      "date": "2026-12-20",
+      "team": "RAP",
+      "player": "Lacey James",
+      "pid": 1630732,
+      "type": "Waived",
+      "desc": "Waived"
+    },
+    {
+      "date": "2026-12-20",
+      "team": "IWA",
+      "player": "Jordan Derkack",
+      "pid": 1643934,
+      "type": "Waivers Cleared",
+      "desc": "Waivers Cleared"
+    },
+    {
+      "date": "2026-12-20",
+      "team": "RAP",
+      "player": "Jordan Derkack",
+      "pid": 1643934,
+      "type": "Waived",
+      "desc": "Waived"
+    },
+    {
+      "date": "2026-12-20",
+      "team": "WES",
+      "player": "Symir Torrence",
+      "pid": 1643189,
+      "type": "Waivers Cleared",
+      "desc": "Waivers Cleared"
+    },
     {
       "date": "2026-12-19",
       "team": "IWA",
@@ -2350,7 +2375,7 @@
     },
     {
       "date": "2026-12-12",
-      "team": "BHM",
+      "team": "SDC",
       "player": "Kevion Nolan",
       "pid": 1642058,
       "type": "Waivers Cleared",
@@ -3259,25 +3284,19 @@
       "pid": 1643638,
       "type": "Waived",
       "desc": "Waived"
-    },
+    }
+  ],
+  "glWaivedPool": [
     {
-      "date": "2026-11-15",
-      "team": "RGV",
-      "player": "Bryson Tucker",
-      "pid": 1643904,
+      "date": "2026-12-20",
+      "team": "WCB",
+      "player": "Lacey James",
+      "pid": 1630732,
       "type": "Waivers Cleared",
       "desc": "Waivers Cleared"
     },
     {
-      "date": "2026-11-15",
-      "team": "WCB",
-      "player": "Russel Tchewa",
-      "pid": 1642574,
-      "type": "Waived",
-      "desc": "Waived"
-    },
-    {
-      "date": "2026-11-14",
+      "date": "2026-12-20",
       "team": "IWA",
       "player": "Jordan Derkack",
       "pid": 1643934,
@@ -3285,23 +3304,13 @@
       "desc": "Waivers Cleared"
     },
     {
-      "date": "2026-11-14",
-      "team": "RAP",
-      "player": "Jordan Derkack",
-      "pid": 1643934,
-      "type": "Waived",
-      "desc": "Waived"
-    },
-    {
-      "date": "2026-11-14",
-      "team": "STO",
-      "player": "TJ Bickerstaff",
-      "pid": 1642511,
+      "date": "2026-12-20",
+      "team": "WES",
+      "player": "Symir Torrence",
+      "pid": 1643189,
       "type": "Waivers Cleared",
       "desc": "Waivers Cleared"
-    }
-  ],
-  "glWaivedPool": [
+    },
     {
       "date": "2026-12-19",
       "team": "IWA",
@@ -3395,14 +3404,6 @@
       "team": "MXC",
       "player": "Esteban Ezequiel Roacho Amador",
       "pid": 1643336,
-      "type": "Waivers Cleared",
-      "desc": "Waivers Cleared"
-    },
-    {
-      "date": "2026-12-12",
-      "team": "BHM",
-      "player": "Kevion Nolan",
-      "pid": 1642058,
       "type": "Waivers Cleared",
       "desc": "Waivers Cleared"
     },
@@ -3504,14 +3505,6 @@
     },
     {
       "date": "2026-12-04",
-      "team": "IWA",
-      "player": "Jordan Derkack",
-      "pid": 1643934,
-      "type": "Waivers Cleared",
-      "desc": "Waivers Cleared"
-    },
-    {
-      "date": "2026-12-04",
       "team": "OKL",
       "player": "Yusuf Mohamed",
       "pid": 1643966,
@@ -3563,14 +3556,6 @@
       "team": "CCG",
       "player": "Lahat Thioune",
       "pid": 1643308,
-      "type": "Waivers Cleared",
-      "desc": "Waivers Cleared"
-    },
-    {
-      "date": "2026-11-26",
-      "team": "WCB",
-      "player": "Lacey James",
-      "pid": 1630732,
       "type": "Waivers Cleared",
       "desc": "Waivers Cleared"
     },

@@ -313,10 +313,6 @@
       "team": "GBO"
     },
     {
-      "name": "DaRon Holmes II",
-      "team": "GRG"
-    },
-    {
       "name": "Daimion Collins",
       "team": "AUS"
     },
@@ -515,10 +511,6 @@
     {
       "name": "Hank Morgan",
       "team": "MNE"
-    },
-    {
-      "name": "Hannes Steinbach",
-      "team": "GBO"
     },
     {
       "name": "Harrison Ingram",
@@ -1027,10 +1019,6 @@
     {
       "name": "Lester Quinones",
       "team": "SXF"
-    },
-    {
-      "name": "Liam McNeeley",
-      "team": "GBO"
     },
     {
       "name": "Liam Robbins",
@@ -1751,7 +1739,6 @@
     "daniel rivera": "MXC",
     "darin green": "TEX",
     "dariq whitehead": "OKL",
-    "daron holmes ii": "GRG",
     "daveon thomas": "CPS",
     "david jones garcia": "AUS",
     "david muoka": "DEL",
@@ -1795,7 +1782,6 @@
     "guy ragland jr.": "DEL",
     "hakim hart": "RCR",
     "hank morgan": "MNE",
-    "hannes steinbach": "GBO",
     "harrison ingram": "SLC",
     "hayden gray": "MNE",
     "haywood highsmith": "DEL",
@@ -1922,7 +1908,6 @@
     "lawson lovering": "MHU",
     "leaky black": "STO",
     "lester quinones": "SXF",
-    "liam mcneeley": "GBO",
     "liam robbins": "WES",
     "lj cryer": "SCW",
     "logan johnson": "MNE",

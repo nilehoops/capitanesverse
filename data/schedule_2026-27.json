@@ -313,8 +313,8 @@
       "opp": "CLC",
       "loc": "Away",
       "label": "2026-12-22 \u00b7 MXC @ CLC",
-      "time": "8:00 pm ET",
-      "future": true
+      "time": "Final",
+      "future": false
     },
     {
       "id": "2022600016",

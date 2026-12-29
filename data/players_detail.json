@@ -63896,7 +63896,29 @@
       "highSchool": null,
       "currentStatus": null
     },
-    "proStints": null,
+    "proStints": [
+      {
+        "league": "Mexican LNBP",
+        "team": "SOL",
+        "season": "2026-27",
+        "leagueStrengthPctile": 0.692,
+        "pts40": 13.168411037107518,
+        "orb40": 1.2940057088487156,
+        "drb40": 6.013320647002854,
+        "ast40": 2.8163653663177923,
+        "tov40": 0.9134157944814463,
+        "stl40": 1.9029495718363463,
+        "blk40": 0.8372978116079923,
+        "3p_pct": 0.469,
+        "ft_pct": 0.65,
+        "2p_pct": 0.7183098591549296,
+        "asttov": 3.0833333333333335,
+        "3par": 0.3106796116504854,
+        "fta_rate": 0.3883495145631068,
+        "mins": 525.5,
+        "per": null
+      }
+    ],
     "videos": [],
     "dataGapNote": null
   }

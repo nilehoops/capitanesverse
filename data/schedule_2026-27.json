@@ -295,8 +295,8 @@
       "opp": "VAL",
       "loc": "Home",
       "label": "2026-12-29 \u00b7 MXC vs. VAL",
-      "time": "6:00 pm ET",
-      "future": true
+      "time": "Final",
+      "future": false
     },
     {
       "id": "2022600039",

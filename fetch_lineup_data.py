@@ -157,7 +157,7 @@ def discover_teams():
     global ACTIVE_SEASON_TYPE
     print("Discovering G League teams...")
 
-    for season_type in ("Showcase", "Regular+Season"):
+    for season_type in ("Regular+Season", "Showcase"):
         url = (
             "https://stats.nba.com/stats/leaguedashlineups"
             f"?LeagueID=20&Season={SEASON}&SeasonType={season_type}"
@@ -180,7 +180,7 @@ def discover_teams():
                     t_list = fd.get("teams") if isinstance(fd, dict) else (list(fd.values()) if isinstance(fd, dict) else fd)
                     seen = {str(t.get("abbrev") or t.get("TEAM_ABBREVIATION")): int(t.get("id") or t.get("TEAM_ID")) for t in (t_list or []) if (t.get("abbrev") or t.get("TEAM_ABBREVIATION")) and (t.get("id") or t.get("TEAM_ID"))}
                     if "MXC" in seen:
-                        ACTIVE_SEASON_TYPE = "Showcase" if SEASON == "2026-27" else "Regular+Season"
+                        ACTIVE_SEASON_TYPE = "Regular+Season"
                         print(f"  Loaded {len(seen)} teams from {fallback_p} ({ACTIVE_SEASON_TYPE})")
                         return seen, seen["MXC"]
             raise

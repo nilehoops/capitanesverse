@@ -1,5 +1,4 @@
 import json
-import datetime
 from nba_api.stats.endpoints import scheduleleaguev2, leaguegamefinder
 
 SEASON = "2026-27"
@@ -15,45 +14,61 @@ try:
         is_home = int(r["homeTeam_teamId"]) == MXC_ID
         opp = str(r["awayTeam_teamTricode"] if is_home else r["homeTeam_teamTricode"])
         gdate = str(r.get("gameDateEst") or r.get("gameDateUTC") or "")[:10]
-        status = int(r.get("gameStatus") or 1)  # 1 = Scheduled, 2 = Live, 3 = Final
+        status = int(r.get("gameStatus") or 1)
         gid = str(r.get("gameId") or "")
         loc = "Home" if is_home else "Away"
         sep = "vs." if is_home else "@"
         tip = str(r.get("gameStatusText") or "")
+        h_sc = r.get("homeTeam_score")
+        a_sc = r.get("awayTeam_score")
+        mxc_sc = int(h_sc if is_home else a_sc) if status == 3 and h_sc is not None and a_sc is not None and str(h_sc) != "" else None
+        opp_sc = int(a_sc if is_home else h_sc) if status == 3 and h_sc is not None and a_sc is not None and str(a_sc) != "" else None
         games_out.append({
             "id": gid,
             "date": gdate,
             "opp": opp,
             "loc": loc,
-            "label": f"{gdate} · MXC {sep} {opp}",
+            "label": f"{gdate} ? MXC {sep} {opp}",
             "time": tip,
-            "future": status != 3
+            "future": status != 3,
+            "mxcScore": mxc_sc,
+            "oppScore": opp_sc
         })
 except Exception as e:
     print(f"ScheduleLeagueV2 note: {e}")
 
-# Also cross-check LeagueGameFinder for any scheduled/played rows
 try:
     gdf = leaguegamefinder.LeagueGameFinder(league_id_nullable=LEAGUE_ID, season_nullable=SEASON, team_id_nullable=MXC_ID).get_data_frames()[0]
-    seen = {g["id"] for g in games_out}
+    by_id = {g["id"]: g for g in games_out}
     for _, r in gdf.iterrows():
         gid = str(r["GAME_ID"])
-        if gid in seen:
-            continue
         mu = str(r["MATCHUP"])
         is_home = "vs." in mu
         opp = mu.split()[-1]
         gdate = str(r["GAME_DATE"])[:10]
         wl = str(r["WL"] or "").strip()
-        games_out.append({
-            "id": gid,
-            "date": gdate,
-            "opp": opp,
-            "loc": "Home" if is_home else "Away",
-            "label": f"{gdate} · {mu}",
-            "time": "",
-            "future": wl == ""
-        })
+        pts = int(r["PTS"]) if r.get("PTS") is not None and str(r.get("PTS")) != "" else None
+        pm = float(r["PLUS_MINUS"]) if r.get("PLUS_MINUS") is not None and str(r.get("PLUS_MINUS")) != "" else None
+        opp_pts = int(round(pts - pm)) if (pts is not None and pm is not None) else None
+        if gid in by_id:
+            if wl:
+                by_id[gid]["future"] = False
+            if pts is not None:
+                by_id[gid]["mxcScore"] = pts
+            if opp_pts is not None:
+                by_id[gid]["oppScore"] = opp_pts
+        else:
+            games_out.append({
+                "id": gid,
+                "date": gdate,
+                "opp": opp,
+                "loc": "Home" if is_home else "Away",
+                "label": f"{gdate} ? {mu}",
+                "time": "FINAL" if wl else "",
+                "future": wl == "",
+                "mxcScore": pts,
+                "oppScore": opp_pts
+            })
 except Exception as e:
     print(f"LeagueGameFinder note: {e}")
 

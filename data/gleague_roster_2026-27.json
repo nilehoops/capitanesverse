@@ -37,10 +37,6 @@
       "team": "IWA"
     },
     {
-      "name": "Alex Gil-Fernandez",
-      "team": "SCW"
-    },
-    {
       "name": "Alex Morales",
       "team": "OSC"
     },
@@ -143,10 +139,6 @@
     {
       "name": "Brooks Barnhizer",
       "team": "OKL"
-    },
-    {
-      "name": "Bruce Thornton",
-      "team": "RGV"
     },
     {
       "name": "Bryce Harris",
@@ -391,6 +383,10 @@
     {
       "name": "Dennis Smith Jr.",
       "team": "SXF"
+    },
+    {
+      "name": "Dereck Lively II",
+      "team": "TEX"
     },
     {
       "name": "Devin Carter",
@@ -677,6 +673,10 @@
       "team": "LTN"
     },
     {
+      "name": "Jamal Bey",
+      "team": "LTN"
+    },
+    {
       "name": "Jamar Brown",
       "team": "STO"
     },
@@ -937,10 +937,6 @@
       "team": "CPS"
     },
     {
-      "name": "Khalifa Diop",
-      "team": "CLC"
-    },
-    {
       "name": "Khamari McGriff",
       "team": "MHU"
     },
@@ -1147,6 +1143,10 @@
     {
       "name": "Mont\u00e9 Morris",
       "team": "IWA"
+    },
+    {
+      "name": "Moussa Ciss\u00e9",
+      "team": "TEX"
     },
     {
       "name": "N'Faly Dante",
@@ -1433,6 +1433,10 @@
       "team": "SLC"
     },
     {
+      "name": "Tarik Biberovi\u0107",
+      "team": "TEX"
+    },
+    {
       "name": "Taye Fields",
       "team": "DEL"
     },
@@ -1651,7 +1655,6 @@
     "aj johnson": "LTN",
     "ak okereke": "CVL",
     "alejandro rama": "IWA",
-    "alex gil-fernandez": "SCW",
     "alex morales": "OSC",
     "alex toohey": "SCW",
     "alondes williams": "CCG",
@@ -1678,7 +1681,6 @@
     "brendan hausen": "MHU",
     "brice williams": "MCC",
     "brooks barnhizer": "OKL",
-    "bruce thornton": "RGV",
     "bryce harris": "RGV",
     "bryce hopkins": "GRG",
     "bryson warren": "MCC",
@@ -1737,6 +1739,7 @@
     "deandre williams": "SDC",
     "deivon smith": "SCW",
     "dennis smith jr.": "SXF",
+    "dereck lively ii": "TEX",
     "devin carter": "MNE",
     "devon higgs": "CPS",
     "dillon jones": "DEL",
@@ -1810,6 +1813,7 @@
     "jalen warley": "NOB",
     "jalen wilson": "CPS",
     "jalon moore": "LTN",
+    "jamal bey": "LTN",
     "jamar brown": "STO",
     "jamarion sharp": "RAP",
     "jameer nelson jr.": "DEL",
@@ -1875,7 +1879,6 @@
     "kevion nolan": "SDC",
     "keylan boone": "RGV",
     "keyshawn bryant": "CPS",
-    "khalifa diop": "CLC",
     "khamari mcgriff": "MHU",
     "kira lewis jr.": "MHU",
     "kj martin": "IWA",
@@ -1929,6 +1932,7 @@
     "miye oni": "SDC",
     "mohamed wague": "SLC",
     "mont\u00e9 morris": "IWA",
+    "moussa ciss\u00e9": "TEX",
     "n'faly dante": "WES",
     "nate bittle": "RAP",
     "nate johnson": "OKL",
@@ -1999,6 +2003,7 @@
     "taelon peter": "AUS",
     "tamar bates": "SLC",
     "tanner holden": "SLC",
+    "tarik biberovi\u0107": "TEX",
     "taye fields": "DEL",
     "taylor funk": "SLC",
     "tayton conerway": "STO",
@@ -2055,6 +2060,70 @@
   },
   "nbaReleased": [],
   "transactions": [
+    {
+      "date": "2026-12-29",
+      "team": "IWA",
+      "player": "Johnny Davis",
+      "pid": 1631098,
+      "type": "Traded",
+      "desc": "Traded"
+    },
+    {
+      "date": "2026-12-29",
+      "team": "IWA",
+      "player": "Johni Broome",
+      "pid": 1641780,
+      "type": "Traded",
+      "desc": "Traded"
+    },
+    {
+      "date": "2026-12-29",
+      "team": "WIS",
+      "player": "Jules Bernard",
+      "pid": 1631262,
+      "type": "Traded",
+      "desc": "Traded"
+    },
+    {
+      "date": "2026-12-29",
+      "team": "VAL",
+      "player": "Myron Amey",
+      "pid": 1643950,
+      "type": "Waived",
+      "desc": "Waived"
+    },
+    {
+      "date": "2026-12-29",
+      "team": "CCG",
+      "player": "Jeriah Coleman",
+      "pid": 1643924,
+      "type": "Waivers Cleared",
+      "desc": "Waivers Cleared"
+    },
+    {
+      "date": "2026-12-29",
+      "team": "MCC",
+      "player": "Shammah Scott",
+      "pid": 1643939,
+      "type": "Waivers Cleared",
+      "desc": "Waivers Cleared"
+    },
+    {
+      "date": "2026-12-29",
+      "team": "OKL",
+      "player": "Jaehshon Thomas",
+      "pid": 1643938,
+      "type": "Waived",
+      "desc": "Waived"
+    },
+    {
+      "date": "2026-12-29",
+      "team": "MHU",
+      "player": "Abou Ousmane",
+      "pid": 1643223,
+      "type": "Waived",
+      "desc": "Waived"
+    },
     {
       "date": "2026-12-28",
       "team": "BHM",
@@ -2457,7 +2526,7 @@
     },
     {
       "date": "2026-12-11",
-      "team": "MXC",
+      "team": "OKL",
       "player": "Tae Dozier",
       "pid": 1643860,
       "type": "Waivers Cleared",
@@ -3190,73 +3259,49 @@
       "pid": 1643928,
       "type": "Waivers Cleared",
       "desc": "Waivers Cleared"
-    },
-    {
-      "date": "2026-11-21",
-      "team": "MCC",
-      "player": "Conor Enright",
-      "pid": 1643928,
-      "type": "Waived",
-      "desc": "Waived"
-    },
-    {
-      "date": "2026-11-21",
-      "team": "WIS",
-      "player": "Kalifa Sakho",
-      "pid": 1643697,
-      "type": "Waivers Cleared",
-      "desc": "Waivers Cleared"
-    },
-    {
-      "date": "2026-11-21",
-      "team": "VAL",
-      "player": "Myron Amey",
-      "pid": 1643950,
-      "type": "Waivers Cleared",
-      "desc": "Waivers Cleared"
-    },
-    {
-      "date": "2026-11-21",
-      "team": "STO",
-      "player": "TJ Bickerstaff",
-      "pid": 1642511,
-      "type": "Waivers Cleared",
-      "desc": "Waivers Cleared"
-    },
-    {
-      "date": "2026-11-21",
-      "team": "RAP",
-      "player": "TJ Bickerstaff",
-      "pid": 1642511,
-      "type": "Waived",
-      "desc": "Waived"
-    },
-    {
-      "date": "2026-11-20",
-      "team": "SXF",
-      "player": "Jemel Jones",
-      "pid": 1643975,
-      "type": "Waivers Cleared",
-      "desc": "Waivers Cleared"
-    },
-    {
-      "date": "2026-11-19",
-      "team": "CCG",
-      "player": "Kalifa Sakho",
-      "pid": 1643697,
-      "type": "Waived",
-      "desc": "Waived"
-    },
-    {
-      "date": "2026-11-19",
-      "team": "VAL",
-      "player": "Myron Amey",
-      "pid": 1643950,
-      "type": "Waived",
-      "desc": "Waived"
     }
   ],
   "glWaivedPool": [
+    {
+      "date": "2026-12-29",
+      "team": "VAL",
+      "player": "Myron Amey",
+      "pid": 1643950,
+      "type": "Waived",
+      "desc": "Waived"
+    },
+    {
+      "date": "2026-12-29",
+      "team": "CCG",
+      "player": "Jeriah Coleman",
+      "pid": 1643924,
+      "type": "Waivers Cleared",
+      "desc": "Waivers Cleared"
+    },
+    {
+      "date": "2026-12-29",
+      "team": "MCC",
+      "player": "Shammah Scott",
+      "pid": 1643939,
+      "type": "Waivers Cleared",
+      "desc": "Waivers Cleared"
+    },
+    {
+      "date": "2026-12-29",
+      "team": "OKL",
+      "player": "Jaehshon Thomas",
+      "pid": 1643938,
+      "type": "Waived",
+      "desc": "Waived"
+    },
+    {
+      "date": "2026-12-29",
+      "team": "MHU",
+      "player": "Abou Ousmane",
+      "pid": 1643223,
+      "type": "Waived",
+      "desc": "Waived"
+    },
     {
       "date": "2026-12-28",
       "team": "BHM",
@@ -3286,14 +3331,6 @@
       "team": "MCC",
       "player": "Caleb Stone-Carrawell",
       "pid": 1643230,
-      "type": "Waivers Cleared",
-      "desc": "Waivers Cleared"
-    },
-    {
-      "date": "2026-12-28",
-      "team": "BHM",
-      "player": "Jamal Bey",
-      "pid": 1641924,
       "type": "Waivers Cleared",
       "desc": "Waivers Cleared"
     },
@@ -3334,14 +3371,6 @@
       "team": "NOB",
       "player": "Maleeck Harden-Hayes",
       "pid": 1643962,
-      "type": "Waivers Cleared",
-      "desc": "Waivers Cleared"
-    },
-    {
-      "date": "2026-12-18",
-      "team": "MCC",
-      "player": "Shammah Scott",
-      "pid": 1643939,
       "type": "Waivers Cleared",
       "desc": "Waivers Cleared"
     },
@@ -3402,16 +3431,8 @@
       "desc": "Waivers Cleared"
     },
     {
-      "date": "2026-12-12",
-      "team": "MHU",
-      "player": "Abou Ousmane",
-      "pid": 1643223,
-      "type": "Waivers Cleared",
-      "desc": "Waivers Cleared"
-    },
-    {
       "date": "2026-12-11",
-      "team": "MXC",
+      "team": "OKL",
       "player": "Tae Dozier",
       "pid": 1643860,
       "type": "Waivers Cleared",
@@ -3450,18 +3471,18 @@
       "desc": "Waivers Cleared"
     },
     {
-      "date": "2026-12-06",
-      "team": "SBL",
-      "player": "Cheikh Mbacke Diong",
-      "pid": 1642631,
+      "date": "2026-12-08",
+      "team": "SCW",
+      "player": "Alex Gil-Fernandez",
+      "pid": 1642764,
       "type": "Waivers Cleared",
       "desc": "Waivers Cleared"
     },
     {
-      "date": "2026-12-05",
-      "team": "VAL",
-      "player": "Myron Amey",
-      "pid": 1643950,
+      "date": "2026-12-06",
+      "team": "SBL",
+      "player": "Cheikh Mbacke Diong",
+      "pid": 1642631,
       "type": "Waivers Cleared",
       "desc": "Waivers Cleared"
     },
@@ -4070,14 +4091,6 @@
       "team": "LIN",
       "player": "Cedric Mbiaba",
       "pid": 1643847,
-      "type": "Waivers Cleared",
-      "desc": "Waivers Cleared"
-    },
-    {
-      "date": "2026-11-02",
-      "team": "CCG",
-      "player": "Jeriah Coleman",
-      "pid": 1643924,
       "type": "Waivers Cleared",
       "desc": "Waivers Cleared"
     },

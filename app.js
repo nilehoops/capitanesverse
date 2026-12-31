@@ -5653,7 +5653,7 @@ const gameDate = g.date || (dateMatch ? dateMatch.at(1) : '');
     const gTovs = (sc && Array.isArray(sc.turnovers) ? sc.turnovers : new Array()).filter(t => t.gid === gid);
 
     if (!gPoss.length && !gShots.length) {
-      let mPts = '?', oPts = '?', stTxt = 'FINAL', statLine = '', leaderLine = '', mxcIsHome = String(g.loc || '').toLowerCase() === 'home';
+      let mPts = (g.mxcScore != null ? g.mxcScore : '?'), oPts = (g.oppScore != null ? g.oppScore : '?'), stTxt = (g.time || 'FINAL'), statLine = '', leaderLine = '', mxcIsHome = String(g.loc || '').toLowerCase() === 'home';
       try {
         const [sbResp, bxResp] = await Promise.all([
           typeof nbaFetch === 'function' && gameDate

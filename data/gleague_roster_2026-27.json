@@ -385,10 +385,6 @@
       "team": "SXF"
     },
     {
-      "name": "Dereck Lively II",
-      "team": "TEX"
-    },
-    {
       "name": "Devin Carter",
       "team": "MNE"
     },
@@ -869,10 +865,6 @@
       "team": "SLC"
     },
     {
-      "name": "Justin Lee Wilson",
-      "team": "OKL"
-    },
-    {
       "name": "KJ Martin",
       "team": "IWA"
     },
@@ -1143,10 +1135,6 @@
     {
       "name": "Mont\u00e9 Morris",
       "team": "IWA"
-    },
-    {
-      "name": "Moussa Ciss\u00e9",
-      "team": "TEX"
     },
     {
       "name": "N'Faly Dante",
@@ -1431,10 +1419,6 @@
     {
       "name": "Tanner Holden",
       "team": "SLC"
-    },
-    {
-      "name": "Tarik Biberovi\u0107",
-      "team": "TEX"
     },
     {
       "name": "Taye Fields",
@@ -1739,7 +1723,6 @@
     "deandre williams": "SDC",
     "deivon smith": "SCW",
     "dennis smith jr.": "SXF",
-    "dereck lively ii": "TEX",
     "devin carter": "MNE",
     "devon higgs": "CPS",
     "dillon jones": "DEL",
@@ -1863,7 +1846,6 @@
     "julian phillips": "RGV",
     "julian reese": "LTN",
     "justin harmon": "SLC",
-    "justin lee wilson": "OKL",
     "kadary richmond": "CLC",
     "kalifa sakho": "WIS",
     "kam jones": "WIS",
@@ -1932,7 +1914,6 @@
     "miye oni": "SDC",
     "mohamed wague": "SLC",
     "mont\u00e9 morris": "IWA",
-    "moussa ciss\u00e9": "TEX",
     "n'faly dante": "WES",
     "nate bittle": "RAP",
     "nate johnson": "OKL",
@@ -2003,7 +1984,6 @@
     "taelon peter": "AUS",
     "tamar bates": "SLC",
     "tanner holden": "SLC",
-    "tarik biberovi\u0107": "TEX",
     "taye fields": "DEL",
     "taylor funk": "SLC",
     "tayton conerway": "STO",
@@ -3851,6 +3831,14 @@
       "team": "RAP",
       "player": "Jalen Celestine",
       "pid": 1643719,
+      "type": "Waivers Cleared",
+      "desc": "Waivers Cleared"
+    },
+    {
+      "date": "2026-11-05",
+      "team": "OKL",
+      "player": "Justin Lee Wilson",
+      "pid": 1643946,
       "type": "Waivers Cleared",
       "desc": "Waivers Cleared"
     },
